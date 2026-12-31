@@ -32,6 +32,8 @@ Corrected (script `build/fix/fix1.js`, `fix2.js`):
 
 - Later the same day 199 more sentences for the words after the beginner list (`fix/ex3.txt`, `fix3.js`), with 286 tap meanings.
 
+- A speech recognizer (Whisper) listened to all 1,395 sentences that were recorded for this game and wrote down what it heard. Apart from numbers written as digits it understood all but a handful word for word. Three unclear lines were recorded again (`asr/redo.py`). Real sound-alikes such as 색의 and 세계 stay as they are.
+
 **Not done:** no native speaker has read the text written for this game. The voices are synthetic. If a sentence sounds odd to a teacher, the teacher is right.
 
 ## What the game can and cannot do for TOPIK II

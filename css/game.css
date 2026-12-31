@@ -354,7 +354,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sheet .btn.dk,.sheet .btn.dk:hover{border-image:none;box-shadow:inset 0 0 0 1.5px #85705f;border-radius:4px;filter:none}
 #top .fl{color:#d8ccc0;margin-left:calc(var(--u)*8)}.short #top .fl{display:none}
 /* spoken story lines: the one being read glows, the button plays it again */
-.tx1.vo{position:relative;padding-left:max(38px,calc(var(--u)*46))}.tx1.vo>.ib{position:absolute;left:0;top:.05em}.tx1{transition:text-shadow .3s}.tx1.rd,.stt.rd{text-shadow:0 0 14px #ffb48a88,0 1px 4px #000}.tx1.rd>.ib{background:var(--blood);box-shadow:0 0 0 2px #e2434b88}
+.tx1.vo{position:relative;padding-left:max(38px,calc(var(--u)*46))}.tx1.vo>.ib{position:absolute;left:0;top:.05em}.tx1{transition:text-shadow .3s}.tx1.rd{text-shadow:0 0 14px #ffb48a88,0 1px 4px #000}.stt.rd .K{color:#ffe9d2}.tx1.rd>.ib{background:var(--blood);box-shadow:0 0 0 2px #e2434b88}
 .mem p .ib{float:left;margin:.1em .5em .1em 0}
 .hawk{position:absolute;z-index:6;right:36%;top:calc(var(--u)*92 + env(safe-area-inset-top));width:max-content;max-width:min(24%,calc(var(--u)*380));min-height:0;padding:.7em 1.2em .8em;pointer-events:none}
 .tall .hawk{left:auto;right:3vw;top:calc(var(--relh,calc(var(--u)*190)) + var(--u)*8 + env(safe-area-inset-top));max-width:62vw}.short .hawk{left:auto;right:2vw;top:56px;max-width:32vw;padding:.4em 1em}
@@ -377,3 +377,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #app:not(.tall):not(.short) .endp.ww{width:min(94vw,calc(var(--u)*1240));display:grid;grid-template-columns:1.05fr 1fr;gap:calc(var(--u)*20) calc(var(--u)*24);align-items:stretch}#app:not(.tall):not(.short) .endp.ww>.ttl,#app:not(.tall):not(.short) .endp.ww>.act{grid-column:1/-1}#app:not(.tall):not(.short) .endp.ww>.rows,#app:not(.tall):not(.short) .endp.ww>.opn{grid-column:1}#app:not(.tall):not(.short) .endp.ww>.metw{grid-column:2;grid-row:2/4;justify-content:center;gap:.8em}#app:not(.tall):not(.short) .endp.ww>.metw>div{gap:9px 10px}
 .tall .endp{gap:14px}.tall .endp .metw{padding:.5em .5em .7em}.short .endp .metw{background:none;border:0;padding:0}.short .endp .metw em{display:none}
 .short.endst #rel,.tall.endst #rel,.tall.endst #pots{display:none}
+/* words over a painting stand on a dark foot */
+.stp::after{content:'';position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(#0000,#070505b8 46%,#070505ee)}.stt{background:none}.stt .K{font-size:.8em;line-height:1.5;color:#efe3d3}.stt .E{line-height:1.4}.tall .stt .K{font-size:.86em}
+/* a page on top of a page: only the top one shows */
+#modal>*:nth-last-child(n+2){opacity:0;pointer-events:none;transition:opacity .2s}

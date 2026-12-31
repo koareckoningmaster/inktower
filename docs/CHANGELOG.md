@@ -9,6 +9,7 @@
 - Drawn moves and living paintings now have exactly the light and color of the still pictures, so nothing jumps when a move begins. The goblin fire is flame all the way.
 - The last page of a climb lists the words you met, the missed ones first. Tap one to hear it.
 - 199 more example sentences with voices: every one of the first 1,500 words has one now.
+- A speech recognizer listened to all 1,395 sentences recorded for the game. Three unclear ones were recorded again.
 - Fixed: aiming a card at most enemies did not show what it would take.
 - “Show carved” in every card list shows what each card would become.
 - A record of the last 24 climbs with who ended them, the relics and the deck. It is shared between devices.

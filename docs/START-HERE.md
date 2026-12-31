@@ -65,6 +65,7 @@ The `t/` folder has the browser robots (Playwright). They play in a real browser
 | `view.py size name act:enemies:kind mode` | one picture of a fight (plain, hover, aim, tip, end) |
 | `rooms.py size room[:act] …` | one picture of any room, page or question |
 | `film.py`, `dom.py`, `chest.py` | a strip of pictures of a movement |
+| `asr/hear.py`, `asr/redo.py` | a speech recognizer listens to new recordings, and unclear lines are recorded again |
 | `rec.py`, `mus.py` | record what comes out of the speakers, and check that songs play to the end |
 
 **A mistake that only shows while a finger drags a card is invisible to a robot that calls functions.** Run `hand.py` before every push, and let `push.sh` check for undefined names.
