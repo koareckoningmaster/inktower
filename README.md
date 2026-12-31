@@ -21,7 +21,7 @@ A Korean card-battle roguelike for the browser. You climb a tower that erased th
 | Sound effects | recorded with ElevenLabs (elevenlabs.io), mixed for this game by `tools/sfx/mix.py` | |
 | Pictures | made with ChatGPT, then cut out and colored by hand-written tools | |
 | Animation | drawn from those pictures with Higgsfield, then cut out, timed and colored by hand-written tools | |
-| Fonts | Hahmlet, IBM Plex Sans KR | SIL Open Font License 1.1 |
+| Fonts | Hahmlet, IBM Plex Sans KR, Noto Emoji (one-color signs) | SIL Open Font License 1.1 |
 | Reading the connect code | jsQR (`lib/jsQR.js`) | Apache License 2.0 |
 | Drawing the connect code | uqr (`lib/uqr.mjs`) | MIT |
 

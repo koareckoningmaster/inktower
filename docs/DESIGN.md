@@ -52,6 +52,7 @@ The three spirits between the acts are 산신령 (the mountain spirit with the a
 - Fighters have feet on the arena floor; `art.json` stores where the feet are.
 - Dark things close to the eye (ropes, reeds, beams) stand in front of every arena, `stage.front()`.
 - Bars, plates, ribbons, scrolls and tooltips are painted parts, cut by `gpt/p3fx.py ui`. Text on them is bone white with an ink edge.
+- No colored emoji. Signs inside study texts are printed in one color (`font/inkemoji.woff2`, made by `build/inkemoji.py`), icons in the interface are painted.
 - Pictures are ordered in packs from ChatGPT. The prompts and the scripts that cut out, color and pack them are on the `source` branch.
 
 ## Motion
