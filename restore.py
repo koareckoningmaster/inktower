@@ -15,4 +15,9 @@ n=0
 for f in glob.glob(H+'/originals/**/*.webp',recursive=True):
     r=os.path.relpath(f,H+'/originals')[:-5]+'.png';o=os.path.join(G,'gpt',r);os.makedirs(os.path.dirname(o),exist_ok=True)
     if not os.path.exists(o):Image.open(f).save(o);n+=1
+# pictures of pack 3 that are already in src are stored once
+import json
+for r in json.load(open(H+'/originals/p3_index.json')):
+    o=os.path.join(G,'gpt/p3',r);q=os.path.join(G,'gpt/src',os.path.basename(r))
+    if not os.path.exists(o) and os.path.exists(q):os.makedirs(os.path.dirname(o),exist_ok=True);shutil.copy2(q,o)
 print('ready in',G,'·',n,'pictures turned back into PNG')
