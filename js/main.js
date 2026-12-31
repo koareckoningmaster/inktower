@@ -60,7 +60,7 @@ MT.quit=()=>{MT.saveRun();MT.tok=(MT.tok||0)+1;if(MT.bt)MT.bt.stopAll();MT.roomK
 /* ---------- start ---------- */
 const j=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
 MT.boot=async()=>{const [D,aud,sfx,units,masks,art,songs]=await Promise.all(['data/study.json','data/aud.json','data/sfx.json','img/units.json','img/masks.json','data/art.json','data/songs.json'].map(j));
-  MT.DATA=D;MT.UNITS=units;MT.MASKS=masks||{};const a=art||{};MT.TONE=a.tone||{};MT.HAS=Object.fromEntries((a.ui||[]).map(n=>[n,1]));MT.HASC=new Set(a.c||[]);MT.HASB=new Set(a.bg||[]);MT.HASE=new Set(a.ev||[]);MT.WPIC=a.w||{};MT.GPIC=a.g||{};MT.FLIP=a.flip||{};if(a.pose)MT.POSE=a.pose;if(songs){MT.SONGS=songs.songs;MT.MUSIC=songs.pools}
+  MT.DATA=D;MT.UNITS=units;MT.MASKS=masks||{};const a=art||{};MT.TONE=a.tone||{};MT.HAS=Object.fromEntries((a.ui||[]).map(n=>[n,1]));MT.HASC=new Set(a.c||[]);MT.HASB=new Set(a.bg||[]);MT.HASE=new Set(a.ev||[]);MT.WPIC=a.w||{};MT.GPIC=a.g||{};MT.FLIP=a.flip||{};MT.BITS=a.bits;if(a.pose)MT.POSE=a.pose;if(songs){MT.SONGS=songs.songs;MT.MUSIC=songs.pools}
   MT.A.index(aud||{},sfx||{});MT.stage=new MT.Stage($('#stage'));MT.S=new MT.Study(D,store,{});MT.size();MT.apply();addEventListener('resize',()=>{clearTimeout(MT.rz);MT.rz=setTimeout(MT.size,60)});
   addEventListener('pointerdown',e=>{MT.touch=e.pointerType!=='mouse';MT.A.unlock();MT.A.sfxLoad()},{passive:true,capture:true});
   if(document.fonts&&document.fonts.load)await Promise.race([Promise.all([document.fonts.load('800 20px Hahmlet','가'),document.fonts.load('400 20px PlexKR','가'),document.fonts.load('600 20px PlexKR','가')]),new Promise(r=>setTimeout(r,2500))]);
