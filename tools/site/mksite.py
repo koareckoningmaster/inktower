@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Copies the finished game into the website folder and writes sw.js, the list of every file with the fingerprint of its contents.
+   python3 mksite.py [game folder] [website folder]"""
+import hashlib,json,os,shutil,sys,datetime
+HERE=os.path.dirname(os.path.abspath(__file__))
+SRC=sys.argv[1] if len(sys.argv)>1 else '/home/claude/g/app';DST=sys.argv[2] if len(sys.argv)>2 else '/home/claude/inktower'
+SKIP={'.DS_Store','sw.js'};KEEP={'.git','.nojekyll','README.md','CLAUDE.md','docs','tools','LICENSES.md'}
+files=[]
+for d,_,fs in os.walk(SRC):
+    for f in fs:
+        if f in SKIP or f.startswith('.') or f.endswith(('.map','.py','.log')):continue
+        files.append(os.path.relpath(os.path.join(d,f),SRC).replace(os.sep,'/'))
+files.sort();core={};media={};want=set(files)
+def is_core(p):
+    return p=='index.html' or p.endswith(('.js','.mjs','.css','.json','.woff2','.webmanifest')) or p.startswith('img/icon-')
+for p in files:
+    b=open(os.path.join(SRC,p),'rb').read();h=hashlib.sha256(b).hexdigest()[:10]
+    if p.endswith('LICENSE.txt') or p=='img/share.jpg':pass
+    elif is_core(p):core[p]=h
+    else:media[p]=[h,len(b)]
+    q=os.path.join(DST,p);os.makedirs(os.path.dirname(q),exist_ok=True)
+    if not os.path.exists(q) or open(q,'rb').read()!=b:open(q,'wb').write(b)
+# files the game no longer has
+for d,ds,fs in os.walk(DST,topdown=True):
+    if d==DST:ds[:]=[x for x in ds if x not in KEEP];fs=[f for f in fs if f not in KEEP and f!='sw.js']
+    for f in fs:
+        p=os.path.relpath(os.path.join(d,f),DST).replace(os.sep,'/')
+        if p not in want:os.remove(os.path.join(DST,p));print('removed',p)
+sig=hashlib.sha256(json.dumps([core,media],sort_keys=True).encode()).hexdigest()[:8]
+ver=datetime.date.today().strftime('%Y%m%d')+'-'+sig
+t=open(os.path.join(HERE,'sw.tmpl.js'),encoding='utf-8').read().replace('__VER__',ver).replace('__CORE__',json.dumps(core,ensure_ascii=False,separators=(',',':'))).replace('__MEDIA__',json.dumps(media,ensure_ascii=False,separators=(',',':')))
+open(os.path.join(DST,'sw.js'),'w',encoding='utf-8').write(t);open(os.path.join(DST,'.nojekyll'),'w').write('')
+print(ver,len(core),'core',round(sum(os.path.getsize(os.path.join(SRC,p)) for p in core)/1e6,2),'MB,',len(media),'media',round(sum(v[1] for v in media.values())/1e6,1),'MB')
