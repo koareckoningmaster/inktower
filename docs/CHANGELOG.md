@@ -1,5 +1,15 @@
 # Changelog
 
+## December 31, 2026 · spoken story and comfort
+
+- Every line of the story is spoken: the spirits, the narrator, the peddler, the hero's memories and all events (89 lines, each speaker with a voice of its own). The line being read lights up, and a button plays it again.
+- The peddler talks: when you come in, buy, haggle, run out of gold and leave.
+- Draw on the map with a brush to plan your road. Undo and clear are next to it, and the lines are kept with the climb.
+- “Show carved” in every card list shows what each card would become.
+- A record of the last 24 climbs with who ended them, the relics and the deck. It is shared between devices.
+- The End turn button counts the turns and, under the mouse, says how many cards you can still play and how many sentences are left. The three card piles explain themselves.
+- A small “Saved” sign when the climb is safe, keys printed where they work, and a list of all keys in the settings.
+
 ## December 31, 2026 · new sound
 
 - Every sound effect is new: 86 sounds with 321 takes, mixed from 44 recordings of paper, wood, silk strings, blades, claws, ink and drums. Nothing is synthesized any more.
