@@ -33,7 +33,8 @@ async def main(size):
             if st['modal']:
                 await shot('modal '+(await pg.locator('#modal').inner_text())[:80].replace('\n',' / '))
                 if await pg.locator('#modal .shw').count():await tap('#modal .shw',0,900)
-                elif not await tap('#modal .btn.big',0,1400):await tap('#modal .btn',0,1400)
+                elif not await tap('#modal .btn.big',0,1400):
+                    if not await tap('#modal .op',0,1400):await tap('#modal .btn',0,1400)
                 continue
             if await pg.locator('.stn').count():await shot('story');await tap('.stn',0,900);continue
             if st['at']=='spirit':

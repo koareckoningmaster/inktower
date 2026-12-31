@@ -31,5 +31,5 @@ pip install pillow numpy scipy opencv-python-headless supertonic playwright && p
 ## What is not here
 
 - **The recorded sound effects themselves.** The finished ones are in the game (`audio/sfx.mp3`, cut points in `data/sfx.json`). The rules of ElevenLabs do not allow handing recordings on by themselves, so they stay in the owner's account. `sfx/mix.py` names every take it uses.
-- **The TOPIK app**, whose lessons, voices and order the game uses: repository `koareckoningmaster`, folder `topik/`. `build/unpack.py` reads the voices from there.
+- **The TOPIK app**, whose lessons, voices and order the game uses: repository [`koareckoningmaster/topik`](https://github.com/koareckoningmaster/topik). `build/unpack.py` reads the voices from a copy in `/home/claude/koareckoningmaster/topik`.
 - **Keys and links of the services.** None are needed to build the game from these files.

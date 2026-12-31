@@ -9,7 +9,7 @@ from scipy import ndimage as nd
 import cv2
 cv2.setNumThreads(1)
 from cut import frames
-import tint
+import tint,wisp
 G='/home/claude/g/';A=G+'app/img/a/';C={c['id']:c for c in json.load(open(G+'anim/clips.json'))};LAY=json.load(open(G+'anim/layout.json'))
 MK=json.load(open(G+'anim/marks.json')) if os.path.exists(G+'anim/marks.json') else {}
 UH={'en_wisp':215,'en_egg':318,'en_water':300,'en_post':392,'en_shoe':262,'en_scare':352,'el_dog':318,'el_wrestler':408,'boss_jangsanbeom':420,'boss_imugi':440,'en_bride':322,'en_noble':338,'en_sack':330,'en_dark':430,'en_tigerghost':342,'en_rat':306,'el_exec':408,'el_yeongno':372,'boss_jeongisu':436,'boss_gumiho':462,'en_soldier':334,'en_historian':352,'en_lady':342,'en_bell':396,'en_haetae':330,'en_painter':344,'el_bulgasari':410,'el_gangcheori':410,'boss_mukwang':500,'hero_idle':350}
@@ -48,6 +48,7 @@ def finish(c,al,glow,unit,k,fire,fade):
     elif fire:
         w=ss(a[...,1]-a[...,2],14,60)[...,None];b2=tint.recolor(a,col,1,1.18);a=b2*(1-w)+a*w
     else:a=tint.recolor(a,col,1,1.18)
+    if unit=='en_wisp':a=wisp.ice(a)
     x=a/255;x=np.clip(x*1.10+.012,0,1);x=x+(x-.5)*.10*np.clip(x*4,0,1);a=np.clip(x*255,0,255)
     solid=np.where(glow>0,0,al);hard=solid>.45;W=max(1.5,(5.2 if unit.startswith(('boss_','el_')) else 4.8)*k)
     d=cv2.distanceTransform((~hard).astype('uint8'),cv2.DIST_L2,5);rng=np.random.default_rng(7);wob=cv2.GaussianBlur(rng.standard_normal(al.shape).astype('float32'),(0,0),5);wob=wob/(np.abs(wob).max()+1e-6)*.8
@@ -112,9 +113,38 @@ def pack(R,W=2048,pad=3):
         H=y+h;s=WW*H*(1 if H<=2048 else 1.6)
         if best is None or s<best[0]:best=(s,WW,H,pos)
     return best[1:]
+def tone(F0,n):
+    """the video service deepens the shadows and lifts the lights a little. The first frame is the picture that was sent, so the figure's own tones tell how to undo it"""
+    f=G+f'anim/start/{n}_a.png'
+    if not os.path.exists(f):return None
+    H,W=F0.shape[:2];st=np.asarray(Image.open(f).convert('RGB').resize((W,H),Image.LANCZOS));ca,aa,_=key(F0,False);cb,ab,_=key(st,False);m=(cv2.erode(((aa>.98)&(ab>.98)).astype('uint8'),np.ones((5,5),'uint8'))>0)
+    if m.sum()<4000:return None
+    q=np.concatenate([np.linspace(1,9,17),np.linspace(10,98,89),[98.8,99.4,99.8]]);v=np.arange(256.);u,i=np.unique(np.round(np.percentile(ca[m],q),1),return_inverse=True);y=np.percentile(cb[m],q);y=np.maximum.accumulate(np.array([y[i==k].mean() for k in range(len(u))]))
+    t=np.interp(v,u,y,left=y[0],right=y[-1]);t=np.convolve(np.pad(t,8,'edge'),np.ones(17)/17,'valid');return np.clip(t,v-26,v+26)
+LV=np.array([12,28,48,76,108,144,184,222,250.])
+def greys(rgb,al,w):
+    """the shade of ink, grey and bone at nine steps of light: how much green and blue there is for each red. None where there is too little of it"""
+    m=cv2.erode((al>.97).astype('uint8'),np.ones((2*w+1,2*w+1),'uint8'))>0;c=rgb[m].astype('float32');mx=c.max(1);sat=(mx-c.min(1))/(mx+4);k=(sat<.36)&(c[:,2]<=c[:,0]+10);c=c[k];mx=mx[k]
+    if len(c)<max(900,.10*m.sum()):return None
+    R=[]
+    for a,b in zip(np.r_[4,(LV[1:]+LV[:-1])/2],np.r_[(LV[1:]+LV[:-1])/2,256]):
+        q=c[(mx>=a)&(mx<b)];R.append((q[:,1].mean()/max(1,q[:,0].mean()),q[:,2].mean()/max(1,q[:,0].mean())) if len(q)>60 else (np.nan,np.nan))
+    R=np.array(R)
+    for z in range(2):
+        g=np.isfinite(R[:,z]);R[:,z]=np.interp(LV,LV[g],R[g,z]) if g.sum()>1 else np.nan
+    return R if np.isfinite(R).all() else None
+_ST={}
+def stillshade(unit):
+    if unit not in _ST:im=np.asarray(Image.open(G+f'app/img/u/{unit}.webp').convert('RGBA')).astype('float32');_ST[unit]=greys(im[...,:3],im[...,3]/255,6)
+    return _ST[unit]
+def shade(rgb,K):
+    """gives ink, grey and bone the shade they have in the still. Cloth and light in the accent color stay as they are"""
+    mx=rgb.max(-1);w=1-ss((mx-rgb.min(-1))/(mx+4),.30,.46);o=rgb.copy()
+    for z in (0,1):o[...,z+1]=rgb[...,z+1]*(1+(np.interp(mx,LV,K[:,z])-1)*w)
+    return np.clip(o,0,255)
 def do(n,q=66):
     c=C[n];L=LAY[n];unit=c['unit'] if not c['unit'].startswith('hero') else 'hero_idle';hero=unit.startswith('hero');f=G+f'anim/v/{n}.mp4'
-    F=frames(f);N,H,W=F.shape[:3];kind='atk' if '_atk' in n or n in('hero_stab','hero_spin','hero_throw','hero_ink') else 'die' if n.endswith('_die') else 'run' if n.endswith('_run') else 'cast'
+    F=frames(f);N,H,W=F.shape[:3];TN=tone(F[0],n);kind='atk' if '_atk' in n or n in('hero_stab','hero_spin','hero_throw','hero_ink') else 'die' if n.endswith('_die') else 'run' if n.endswith('_run') else 'cast'
     mk=dict(MK.get(n,{}));kx,ky=W/L['W'],H/L['H'];foot=(L['x']*kx,L['y']*ky);h0=L['h']*ky;z=BD(unit)/h0;fire=n in FIRE;P,D,TM=plan(F,n,mk,hero)
     U=json.load(open(G+'app/img/units.json'))[unit];still=U[1]/U[4]*1.0 # full-size body in the still
     area=0
@@ -126,13 +156,21 @@ def do(n,q=66):
     out=[];rect=[]
     # soft borders, so nothing ends in a straight cut
     bx=np.minimum(np.arange(W),np.arange(W)[::-1])/20.;by=np.minimum(np.arange(H)/20.,(np.arange(H)[::-1])/14.);SOFT={'en_lady_atk':110,'boss_jeongisu_atk':130,'el_gangcheori_atk':120,'boss_gumiho_atk2':150,'en_painter_atk':70,'en_wisp_atk':60,'en_historian_atk':70,'en_bell_cast':170,'en_lady_cast':50,'boss_mukwang_cast':90,'en_dark_cast':50,'boss_gumiho_cast':40}.get(n,24);bx=np.minimum(np.arange(W)/SOFT,np.arange(W)[::-1]/(SOFT if n.endswith('_cast') else 24.));fade=np.clip(np.minimum(bx[None,:],by[:,None]),0,1);fade=fade*fade*(3-2*fade);fd=cv2.resize(fade.astype('float32'),(round(W*z),round(H*z)),interpolation=cv2.INTER_LINEAR) if z!=1 else fade
+    KS=[];FR=[];a0=stillshade(unit)
     for i in P:
-        co,al,gl=key(F[i],fire);al=clean(al,c.get('keep') or mk.get('keep'));gl=np.where(al>0,gl,0);al=al*fade;gl=gl*fade
+        co,al,gl=key(F[i],fire);co=co if TN is None else np.interp(co,np.arange(256.),TN).astype('float32');al=clean(al,c.get('keep') or mk.get('keep'));gl=np.where(al>0,gl,0);al=al*fade;gl=gl*fade
         if n=='en_bell_cast': # the sound is lighter than the bell
             _,lb,st,_c=cv2.connectedComponentsWithStats((al>.4).astype('uint8'),connectivity=8);big=1+int(np.argmax(st[1:,4]));al=np.where((lb==big)|(al<=.4),al,al*.5)
         if z!=1:
             sz=(round(W*z),round(H*z));pm=cv2.resize(np.dstack([co*al[...,None],al]).astype('float32'),sz,interpolation=cv2.INTER_AREA if z<1 else cv2.INTER_CUBIC);al2=np.clip(pm[...,3],0,1);co=pm[...,:3]/np.maximum(al2,.02)[...,None];gl=cv2.resize(gl.astype('float32'),sz,interpolation=cv2.INTER_LINEAR);al=al2
         rgb,o=finish(np.clip(co,0,255),al,np.where(gl>.02,al,0),unit,body/U[1],fire,fd)
+        # the green shine is strong in the first frame and fades, so every frame is measured by itself
+        a1=greys(rgb,al,4) if a0 is not None else None;FR.append((rgb.astype('float32'),o));KS.append(None if a1 is None else np.clip(a0/a1,.80,1.16))
+    KK=[k for k in KS if k is not None]
+    for i,(rgb,o) in enumerate(FR):
+        if len(KK)>=3:
+            w=[(1 if i==j else .12 if KS[i] is not None else 1,k) for j,k in enumerate(KS) if k is not None and abs(i-j)<=(1 if KS[i] is not None else 4)] or [(1,KK[0])];rgb=shade(rgb,sum(a*k for a,k in w)/sum(a for a,_ in w))
+        FR[i]=None
         ys,xs=np.where(o>.05)
         if len(ys)<30:out.append(None);rect.append((2,2,0,0));continue
         x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;out.append(np.dstack([rgb,o*255])[y0:y1,x0:x1].astype('uint8'));rect.append((x1-x0,y1-y0,x0-foot[0]*z,y1-foot[1]*z))
