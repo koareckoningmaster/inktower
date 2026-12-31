@@ -1,5 +1,20 @@
 # Changelog
 
+## December 31, 2026 · painted interface
+
+- Every bar, plate, ribbon, ring, scroll and tooltip is painted: health bars, the strip at the top, choice plates with a round picture slot, arrow plates for “go on” and “back”, title ribbons, the turn banners, the map as a real scroll with a paper boat that sails to the next stop.
+- 26 painted hit effects, one kind for every enemy move, and 256 loose pieces (petals, leaves, wood, stone, water, embers) that fly off what was hit.
+- Dark things close to the eye frame every arena and move with the view.
+- The screen changes under brush strokes. Cards that vanish burn away. Gold, relics and items fly to their place and the numbers count up.
+- While you aim, the health bar shows what the card would take, with a red cross when it is enough.
+- After a fight the loot board lists the words you met; tap one to hear it. The strip shows the floor.
+- Card names are bone letters with an ink edge, readable on every plate.
+
+## December 31, 2026 · drawn animation
+
+- 109 drawn clips: the hero's twelve moves, and attacks, power moves and defeats of all 29 enemies.
+- Living paintings for the title, the campfire, the peddler, victory and defeat; a chest that really opens.
+
 ## December 31, 2026 · balance and facts
 
 **Balance**

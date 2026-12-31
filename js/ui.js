@@ -13,6 +13,7 @@ MT.langUp=quiet=>{const l=MT.lang(),b=document.body,old=b.dataset.l;if(old===l)r
 /* ---------- icons cut from the sheets ---------- */
 const AT={s:['icons_status',6,4],t:['icons_status_2',6,4],m:['icons_map',4,2],n:['icons_map_2',4,2],a:['relics_1',6,4],b:['relics_2',6,4],p:['potions',4,4]};
 MT.ic=(a,i,c)=>{const [n,w,h]=AT[a],x=i%w,y=Math.floor(i/w);return `<span class="i ${c||''}" style="background-image:url(img/ui/${n}.webp);background-size:${w*100}% ${h*100}%;background-position:${(x/(w-1)*100).toFixed(2)}% ${(y/(h-1)*100).toFixed(2)}%"></span>`};
+MT.uic=(n,c)=>`<span class="i ui ${c||''}" style="background-image:url(img/ui/i_${n}.webp)"></span>`;
 MT.icon=(k,c)=>{const I={cards:0,discard:1,ash:2,map:3,book:4,cog:5,coin:6,heart:7,hat:8,cal:9,horn:10,mute:11,knife:12,seal:13,open:14,lock:15,foot:16,hand:17,laurel:18,brush:19,sun:20,moon:21,stairs:22,eye:23};return MT.ic('t',I[k],c)};
 MT.icRelic=id=>{const a=MT.RELIC_ART[0].indexOf(id);return a>=0?MT.ic('a',a):MT.ic('b',Math.max(0,MT.RELIC_ART[1].indexOf(id)))};
 MT.icPot=id=>MT.ic('p',MT.POTION_ART.indexOf(id));

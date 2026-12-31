@@ -143,6 +143,7 @@ class Study{
   async word(f,c){if(!c.ask||f.wLeft<=0||c.w==null)return this.linkUp(f,c),null;c.ask=0;f.wLeft--;const i=c.w,src=c.src||c;let res;
     if(!this.S.w[i]&&!this.basic(i)){const k=await this.ui.meet(i);this.met(i,k==='known');src.wc=0;res='met'}
     else{const q=this.wordQ(i,src.wc||0);const due=!!this.S.w[i]&&this.S.w[i].d<=this.today,first=!this.S.w[i];const a=await this.ui.askWord(q);if(a==null)return null;this.ansWord(i,a);if(a){src.wc=(src.wc||0)+1;/* a word that was due, or a quick check, is won with one right answer; a brand-new word takes two */if(due||first||src.wc>=2)await this.finish(f,c,src)}else src.wc=0;res=a?'right':'wrong'}
+    {const M=f.metw=f.metw||[];const o=M.find(x=>x[0]===i);if(o)o[1]=res==='right'?o[1]:0;else M.push([i,res==='met'?2:res==='right'?1:0])}
     c.wc=src.wc;this.linkUp(f,c);return res}
   /* a word answered twice in one run is won back: the card gets a mark, and a new word takes its place */
   async finish(f,c,src){const i=src.w;src.lv=Math.min(3,(src.lv||0)+1);c.lv=src.lv;(f.run.wdone=f.run.wdone||[]).push(i);f.run.stats.words++;src.w=this.give(f.run,{maxNew:5});src.wc=0;c.w=src.w;c.wc=0;c.done1=1;if(this.ui.won)await this.ui.won(i,c)}
