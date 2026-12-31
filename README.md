@@ -5,8 +5,9 @@ A Korean card-battle roguelike for the browser. You climb a tower that erased th
 **Play:** https://koareckoningmaster.github.io/inktower/
 
 - Three acts, one hero, ink, type blocks and paper.
-- Starts at beginner level and works up to TOPIK II level 4: 46 foundation steps, 14 listening scenes, 50 grammar stories, 42 question types and about 1,000 words, all with voices.
+- Starts at beginner level and works up to TOPIK II level 4: 46 foundation steps, 14 listening scenes, 50 grammar stories, 42 question types and a list of 3,100 words, all with voices.
 - Works on phones, tablets and computers. Add it to the Home Screen (iPhone: Share, then Add to Home Screen) and it runs full screen and without internet.
+- A gentle climb for relaxed days and ten harder levels for later.
 - No tracking, no ads, no accounts. Progress stays on the device. If you connect your own GitHub key, it is shared between your devices through a secret gist on your own account.
 
 ## Where things come from

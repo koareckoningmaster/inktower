@@ -10,9 +10,9 @@ rel('shoes','짚신','Straw Shoes','C','전투를 시작할 때 민첩을 1 얻�
 rel('coins','엽전 꾸러미','String of Coins','C','금화를 120 얻는다.','Gain 120 gold.',{get:run=>{run.gold+=120}});
 rel('ricecake','떡','Rice Cakes','C','최대 체력이 8 늘어난다.','Raise your max HP by 8.',{get:run=>MT.addMax(run,8)});
 rel('bandage','붕대','Bandage','C','전투를 시작할 때 체력을 2 회복한다.','Recover 2 HP at the start of each fight.',{onStart:g=>g.heal(2)});
-rel('umbrella','우산','Umbrella','C','전투를 시작할 때 방어를 9 얻는다.','Start each fight with 9 Block.',{onTurnStart:t1(g=>g.block(9,{raw:1}))});
+rel('umbrella','우산','Umbrella','C','전투를 시작할 때 방어를 10 얻는다.','Start each fight with 10 Block.',{onTurnStart:t1(g=>g.block(10,{raw:1}))});
 rel('bells','방울','Shaman Bells','U','내 차례에 카드를 버릴 때마다 무작위 적에게 피해를 3 준다.','Every card you discard on your turn deals 3 damage to a random enemy.',{onDiscard:g=>g.alive().length?g.hurt(g.d.pick(g.alive()),3,{}):0});
-rel('tag','호패','Name Tag','C','강적이나 우두머리와 싸울 때 힘을 1 얻고 시작한다.','Start fights against elites and bosses with 1 Strength.',{onStart:g=>g.kind!=='enemy'&&g.pow(g.P,'str',1)});
+rel('tag','호패','Name Tag','C','강적이나 우두머리와 싸울 때 힘을 2 얻고 시작한다.','Start fights against elites and bosses with 2 Strength.',{onStart:g=>g.kind!=='enemy'&&g.pow(g.P,'str',2)});
 rel('needles','바늘쌈','Packet of Needles','C','가시를 3 얻고 전투를 시작한다.','Start each fight with 3 Thorns.',{onStart:g=>g.pow(g.P,'thorns',3)});
 rel('notes','메모지','Sticky Notes','C','오답이 나와도 방어를 5 얻는다. 실수에서 배운다.','A wrong answer still gives 5 Block. You learn from mistakes.',{onWrong:g=>g.block(5,{raw:1})});
 rel('earphones','이어폰','Earphones','C','글자를 보지 않고 듣기만으로 맞히면 각인을 1 더 얻는다.','Get an answer right by ear alone and gain 1 more Imprint.',{onRight:(g,r,a)=>a.kind==='ear'&&g.imprint(1)});
@@ -21,7 +21,7 @@ rel('talisman','부적','Paper Talisman','U','전투마다 첫 번째 나쁜 효
 rel('glass','모래시계','Hourglass','U','턴을 시작할 때마다 모든 적에게 피해를 3 준다.','Deal 3 damage to all enemies at the start of each turn.',{onTurnStart:async g=>{for(const e of g.alive())await g.hurt(e,3,{})}});
 rel('lens','돋보기','Magnifying Glass','U','정답을 맞힌 턴에는 공격 피해가 2 늘어난다.','On turns with a right answer, attacks deal 2 more damage.',{cardDmg:(g,r,v)=>g.t.right?v+2:v});
 rel('scissors','가위','Taffy Scissors','U','내 차례에 카드를 버릴 때마다 방어를 3 얻는다.','Gain 3 Block for every card you discard on your turn.',{onDiscard:g=>g.block(3,{raw:1})});
-rel('mask','하회탈','Hahoe Mask','U','공격 카드를 10장 쓸 때마다 그 공격의 피해가 두 배가 된다.','Every 10th attack card deals double damage.',{cardDmg:(g,r,v,a)=>r.n===9&&!(a.c&&MT.def(a.c).token)?v*2:v,onPlay:(g,r,a)=>{if(MT.def(a.c).t==='A'&&!MT.def(a.c).token)r.n=(r.n+1)%10}});
+rel('mask','하회탈','Hahoe Mask','U','공격 카드를 10장 쓸 때마다 그 공격의 피해가 두 배가 된다.','Every 10th attack card deals double damage.',{cardDmg:(g,r,v)=>r.n===9?v*2:v,onPlay:(g,r,a)=>{if(MT.def(a.c).t==='A')r.n=((r.n||0)+1)%10}});
 rel('lantern','청사초롱','Silk Lantern','U','첫 턴에 기운을 1 더 얻는다.','Gain 1 more energy on the first turn.',{onTurnStart:t1(g=>g.energy(1))});
 rel('herbs','한약','Herbal Medicine','U','물건을 쓸 때마다 체력을 5 회복한다.','Recover 5 HP whenever you use an item.',{onPotion:g=>g.heal(5)});
 rel('key','열쇠','Fish-Lock Key','U','보물 상자에서 유물을 하나 더 얻는다.','Treasure chests give 1 more relic.');
@@ -37,7 +37,7 @@ rel('tigerclaw','호랑이 발톱','Tiger Claw','R','전투를 시작할 때 힘
 rel('turtle','거북 등껍질','Turtle Shell','R','턴이 시작돼도 방어가 10까지 남는다.','Up to 10 Block stays when a new turn starts.',{keepBlock:(g,r,v)=>Math.max(v,10)});
 rel('pearl','여의주','Dragon’s Pearl','R','전투마다 처음 쓰는 카드를 한 번 더 쓴다.','The first card you play each fight is played one more time.',{replay:(g,r,v)=>g.tot.played===1?v+1:v});
 rel('ginseng','산삼','Wild Ginseng','R','쓰러지면 한 번 체력 절반으로 되살아난다.','If you fall, come back once with half your HP.',{onDying:(g,r,v)=>{if(v)return v;if(r.used)return v;r.used=1;g.run.hp=Math.floor(g.run.maxHp/2);return '산삼'}});
-rel('silverknife','은장도','Silver Knife','R','한 턴에 공격 카드를 3장 쓸 때마다 힘을 1 얻는다.','Every 3 attack cards in one turn give 1 Strength.',{onPlay:(g,r,a)=>MT.def(a.c).t==='A'&&!MT.def(a.c).token&&g.t.atk%3===0?g.pow(g.P,'str',1):0});
+rel('silverknife','은장도','Silver Knife','R','한 턴에 공격 카드를 3장 쓸 때마다 힘을 1 얻는다.','Every 3 attack cards in one turn give 1 Strength.',{onPlay:(g,r,a)=>MT.def(a.c).t==='A'&&g.t.atk%3===0?g.pow(g.P,'str',1):0});
 rel('zither','거문고','Geomungo','R','한 턴에 스킬 카드를 3장 쓸 때마다 모든 적에게 피해를 7 준다.','Every 3 skill cards in one turn deal 7 damage to all enemies.',{onPlay:async(g,r,a)=>{if(MT.def(a.c).t==='S'&&g.t.skill%3===0)for(const e of g.alive())await g.hurt(e,7,{})}});
 rel('brazier','화로','Brazier','R','쉬는 곳에서 카드를 2장 새길 수 있다.','At rest sites you can engrave 2 cards.');
 rel('cloth','보자기','Wrapping Cloth','S','물건을 2개 더 들고 다닐 수 있다.','Carry 2 more items.',{get:run=>{run.potions.push(null,null)}});

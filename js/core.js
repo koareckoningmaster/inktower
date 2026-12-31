@@ -18,11 +18,17 @@ let UID=1;const uid=()=>'c'+(UID++).toString(36)+Math.floor(Math.random()*1296).
 MT.uid=uid;
 
 /* ---------- the run ---------- */
+/* ---------- how hard the tower is: every level adds one rule to the ones before it. −1 is the gentle climb ---------- */
+MT.LEVELS=[['보통','The normal climb'],['강적이 더 자주 나온다','More elites on the map'],['적의 체력이 10% 늘어난다','Enemies have 10% more HP'],['적의 공격이 10% 강해진다','Enemies hit 10% harder'],['금화를 25% 적게 얻는다','You find 25% less gold'],['덱에 걱정 1장을 넣고 시작한다','You start with a Worry in your deck'],['강적이 10% 더 강해진다','Elites get 10% more HP and hit 10% harder'],['쉴 때 체력을 덜 회복한다','Resting heals 22% of your HP instead of 30%'],['막이 바뀔 때 잃은 체력의 80%만 돌아온다','Between acts only 80% of your lost HP comes back'],['우두머리가 10% 더 강해진다','Bosses get 10% more HP and hit 10% harder'],['모든 적이 힘을 1 가지고 싸운다','Every enemy starts with 1 Strength']];
+MT.EASY=['순한 탑','The gentle climb: enemies hit 25% softer'];
+MT.restHeal=run=>Math.floor(run.maxHp*((run.stage||0)>=7?.22:.3))+(MT.has(run,'scarf')?12:0);
+MT.actHeal=run=>MT.heal(run,Math.ceil((run.maxHp-run.hp)*((run.stage||0)>=8?.8:1)));
+MT.lootGold=(run,n)=>(run.stage||0)>=4?Math.round(n*.75):n;
 MT.newRun=(seed,o)=>{
   const run={v:1,seed:String(seed),act:1,floor:0,hp:70,maxHp:70,gold:99,deck:[],relics:[],potions:[null,null,null],rng:{},pity:-2,potChance:40,removeCost:75,removed:0,
     seen:{fights:[],elites:[],events:[]},stats:{right:0,wrong:0,fights:0,elites:0,bosses:0,words:0,dmg:0,turns:0,time:0},stage:(o&&o.stage)||0,at:'start',started:Date.now()};
   STREAMS.forEach(k=>run.rng[k]=hash(seed+'|'+k));
-  for(const id of MT.STARTER)run.deck.push(MT.mkCard(id));
+  for(const id of MT.STARTER)run.deck.push(MT.mkCard(id));if(run.stage>=5)run.deck.push(MT.mkCard('worry'));
   const bossRng=new Rng(seed+'|boss');run.bosses=[1,2,3].map(a=>bossRng.pick(MT.ENC[a].boss));
   MT.gainRelic(run,'knife',1);
   return run};
@@ -32,6 +38,7 @@ MT.mkCard=(id,up)=>({u:uid(),id,up:up?1:0,en:null,w:null,wc:0,lv:0});
 MT.def=c=>MT.CARDS[c.id];
 /* a number printed on a card, with its upgrade */
 MT.val=(c,k)=>{const d=MT.def(c);return c.up&&d.u&&d.u[k]!=null?d.u[k]:d[k]};
+MT.WORD={d:6,n:0};
 MT.cost=c=>{const v=MT.val(c,'c');return v};
 MT.has=(run,id)=>run.relics.some(r=>r.id===id);
 MT.gainRelic=(run,id,quiet)=>{if(MT.has(run,id))return;const r={id,n:0};run.relics.push(r);const d=MT.RELICS[id];if(d.get)d.get(run,r);if(!quiet)run.stats.relics=(run.stats.relics||0)+1};
@@ -71,11 +78,11 @@ class Fight{
     if(h==='onTurnEnd')for(const c of this.hand.slice()){const f=MT.def(c).held;if(f)await f(this,c)}}
   mod(h,v,a){for(const r of this.run.relics){const f=MT.RELICS[r.id][h];if(f)v=f(this,r,v,a)}for(const k in this.P.pw){const f=MT.POWERS[k]&&MT.POWERS[k][h];if(f)v=f(this,this.P,v,a,this.P.pw[k])}return v}
 
-  spawn(id,quiet,at){const def=MT.ENEMIES[id];const lo=def.hp[0],hi=def.hp[1];let hp=this.d.int(lo,hi);const s=this.run.stage||0;if(s>=2)hp=Math.round(hp*1.1);
-    const e={uid:'e'+(this.eid=(this.eid||0)+1),id,def,hp,maxHp:hp,block:0,pw:{...(def.pw||{})},n:0,mem:{},hist:[],hits:0};if(at==null)this.E.push(e);else this.E.splice(at,0,e);if(def.init)def.init(this,e);if(!quiet){this.plan(e);this.fx('spawn',{e})}return e}
+  spawn(id,quiet,at){const def=MT.ENEMIES[id];const lo=def.hp[0],hi=def.hp[1];let hp=this.d.int(lo,hi);const s=this.run.stage||0;hp=Math.round(hp*(s>=2?1.1:1)*((s>=6&&this.kind==='elite')||(s>=9&&this.kind==='boss')?1.1:1));
+    const e={uid:'e'+(this.eid=(this.eid||0)+1),id,def,hp,maxHp:hp,block:0,pw:{...(def.pw||{})},n:0,mem:{},hist:[],hits:0};if(s>=10)e.pw.str=(e.pw.str||0)+1;if(at==null)this.E.push(e);else this.E.splice(at,0,e);if(def.init)def.init(this,e);if(!quiet){this.plan(e);this.fx('spawn',{e})}return e}
   plan(e){const id=e.def.ai(this,e);e.move=id;e.hist.push(id);const m=e.def.moves[id];e.int={...m,id};if(m.setup)m.setup(this,e)}
   intentDmg(e){const m=e.int;if(!m||m.d==null)return null;const base=typeof m.d==='function'?m.d(this,e):m.d;return {n:this.calcE(e,base),h:typeof m.h==='function'?m.h(this,e):(m.h||1)}}
-  calcE(e,base){const s=this.run.stage||0;let n=base*(s>=3?1.1:1)+(e.pw.str||0);if(e.pw.weak)n*=.75;if(this.P.pw.vuln)n*=1.5;if(e.half)n*=.5;return Math.max(0,Math.floor(n))}
+  calcE(e,base){const s=this.run.stage||0;let n=base*(s<0?.75:s>=3?1.1:1)*((s>=6&&this.kind==='elite')||(s>=9&&this.kind==='boss')?1.1:1)+(e.pw.str||0);if(e.pw.weak)n*=.75;if(this.P.pw.vuln)n*=1.5;if(e.half)n*=.5;return Math.max(0,Math.floor(n))}
 
   async start(){const r=this.run;this.maxEn=3+(r.relics.reduce((s,x)=>s+(MT.RELICS[x.id].en||0),0));
     const deck=this.d.shuffle(r.deck.map(c=>({...c,src:c,g:0,k:0})));const first=deck.filter(c=>this.innate(c)),rest=deck.filter(c=>!this.innate(c));this.draw=rest.concat(first);
@@ -90,14 +97,16 @@ class Fight{
     await this.drawN(Math.max(0,this.mod('drawCount',5,{})+extra-(this.P.pw.grab||0)));if(this.P.pw.grab)this.setPow(this.P,'grab',0);
     await this.emit('onTurnStart');if(this.over)return;this.ready=true;this.fx('ready',{})}
   endTurn(){if(this.phase!=='me'||!this.ready||this.over)return;this.ready=false;return this.push(()=>this.finishTurn())}
-  async finishTurn(){this.phase='foe';await this.emit('onTurnEnd');if(this.over)return;
+  async finishTurn(){this.phase='foe';await this.emit('onTurnEnd');if(this.over)return;for(const l of [this.hand,this.disc,this.draw])for(const c of l)if(c.free)delete c.free;/* “costs 0 this turn” ends here */
     const kept=[],out=[];for(const c of this.hand){if(this.keeps(c)||(this.t.keepAll&&!MT.def(c).eth&&!c.eth))kept.push(c);else out.push(c)}
     for(const c of kept){c.keep=0;if(c.en==='b2g15'&&!c.almost){c.almost=1;c.k-=1}}
     this.hand=kept;for(const c of out){if(MT.def(c).eth||c.eth){this.gone.push(c)}else this.disc.push(c)}if(out.length)await this.fx('discardHand',{cards:out});
-    this.tick(this.P);await this.fx('turn',{me:0});
+    /* what is already on you runs down after the enemies have acted; what they add now stays whole for your next turn */
+    const had=['weak','vuln','frail','fog'].filter(k=>this.P.pw[k]);await this.fx('turn',{me:0});
     for(const e of this.alive()){if(!e.pw.stay)e.block=0}
     for(const e of this.alive()){if(this.over)return;await this.soak(e);if(this.over)return;if(e.hp<=0)continue;if(e.pw.stun){this.setPow(e,'stun',0);await this.fx('say',{e,k:'기절',e2:'Stunned'});this.after(e);continue}
       await this.act(e);if(this.over)return;this.after(e)}
+    for(const k of had)if(this.P.pw[k])this.setPow(this.P,k,this.P.pw[k]-1);if(this.P.pw.strdown){this.setPow(this.P,'str',(this.P.pw.str||0)+this.P.pw.strdown);this.setPow(this.P,'strdown',0)}
     for(const e of this.alive())this.plan(e);
     await this.emit('onRoundEnd');if(this.over)return;await this.turnStart()}
   /* ink soaks in at the start of its owner's turn */
@@ -173,9 +182,9 @@ class Fight{
   async usePotion(i,t){const id=this.run.potions[i];if(!id||this.over)return;const p=MT.POTIONS[id];if(p.tg&&!t){const a=this.alive();if(a.length===1)t=a[0];else return}this.run.potions[i]=null;return this.push(async()=>{await this.fx('potion',{id,t});await p.use(this,t);await this.emit('onPotion',{id});if(!this.over&&!this.alive().length)await this.win()})}
   choose(o){return this.ui.choose(o)}
 
-  /* ---------- letters: two or three type blocks that spell a real word ---------- */
+  /* ---------- letters: two or three type blocks that spell a real word: MT.WORD.d damage to everyone, MT.WORD.n cards ---------- */
   async types(n){for(const k of n===4?[2,2]:n>4?[3,n-3]:[n]){const w=this.study&&k>1?this.study.spell(k):null;const syl=w?w.syl:null,g='s'+(this.sg=(this.sg||0)+1);for(let i=0;i<k;i++)await this.add('type','hand',1,{set:{syl:syl?syl[i]:this.d.pick([...'먹글말뜻힘꿈빛길']),sw:w,si:i,sg:g,sn:w?w.syl.length:0}})}}
-  async typed(c){this.t.types++;this.tot.types++;const s=this.spelling=this.spelling&&this.spelling.g===c.sg?this.spelling:{g:c.sg,at:0};if(c.sw&&c.si===s.at){s.at++;if(s.at===c.sn){this.spelling=null;this.t.words++;this.tot.words++;await this.fx('spelled',{w:c.sw});if(this.study)this.study.spelled(c.sw,true);const n=6+(this.P.pw.trad||0);for(const e of this.alive())await this.hurt(e,n,{});await this.emit('onWord',{});if(!this.over)await this.drawN(1)}}else if(c.sw){if(this.study&&s.at!==-1)this.study.spelled(c.sw,false);s.at=-1}}
+  async typed(c){this.t.types++;this.tot.types++;const s=this.spelling=this.spelling&&this.spelling.g===c.sg?this.spelling:{g:c.sg,at:0};if(c.sw&&c.si===s.at){s.at++;if(s.at===c.sn){this.spelling=null;this.t.words++;this.tot.words++;await this.fx('spelled',{w:c.sw});if(this.study)this.study.spelled(c.sw,true);const n=MT.WORD.d+(this.P.pw.trad||0);for(const e of this.alive())await this.hurt(e,n,{});await this.emit('onWord',{});if(!this.over&&MT.WORD.n)await this.drawN(MT.WORD.n)}}else if(c.sw){if(this.study&&s.at!==-1)this.study.spelled(c.sw,false);s.at=-1}}
 
   /* ---------- answers ---------- */
   async right(kind){this.t.right++;this.tot.right++;this.run.stats.right++;await this.emit('onRight',{kind})}

@@ -14,10 +14,10 @@ card('guard','막기','Block','blocking (막다: to block)','S','B',1,{b:5,u:{b:
 card('smear','먹칠','Smear Ink','smearing with ink','A','B',0,{tg:1,d:3,m:1,u:{d:4,m:2},x:'피해를 {d} 준다. 적을 {m}턴 동안 약화시킨다.',xe:'Deal {d} damage. The enemy is Weak for {m} turn(s).',play:async(g,c,t)=>{await g.hit(c,t);await g.pow(t,'weak',MT.val(c,'m'))}});
 card('quit','포기','Give Up','giving up','S','B',1,{b:8,u:{b:11},x:'방어를 {b} 얻는다. 카드 1장을 포기하고 버린다.',xe:'Gain {b} Block. Give up on 1 card and discard it.',play:async(g,c)=>{await g.cardBlock(c);await drop(g,1,1,'포기할 카드를 고르세요.','Choose a card to give up.')}});
 /* ---------- common attacks ---------- */
-card('carve','새기기','Engrave','engraving (새기다: to carve)','A','C',1,{tg:1,d:7,m:1,u:{d:10},x:'피해를 {d} 준다. 각인을 {m} 얻는다.',xe:'Deal {d} damage. Gain {m} Imprint.',play:async(g,c,t)=>{await g.hit(c,t);await g.imprint(MT.val(c,'m'))}});
+card('carve','새기기','Engrave','engraving (새기다: to carve)','A','C',1,{tg:1,d:8,m:1,u:{d:11},x:'피해를 {d} 준다. 각인을 {m} 얻는다.',xe:'Deal {d} damage. Gain {m} Imprint.',play:async(g,c,t)=>{await g.hit(c,t);await g.imprint(MT.val(c,'m'))}});
 card('stab','찌르기','Stab','stabbing (찌르다: to stab)','A','C',1,{tg:1,d:6,m:3,u:{d:8,m:4},x:'피해를 {d} 준다. 먹을 {m} 바른다.',xe:'Deal {d} damage. Apply {m} Ink.',play:async(g,c,t)=>{await g.hit(c,t);await g.pow(t,'ink',MT.val(c,'m'))}});
-card('chain','연속','In a Row','one after another','A','C',1,{tg:1,d:4,m:2,u:{d:7},x:'피해를 {d} 준다. 활자를 {m}개 만든다.',xe:'Deal {d} damage. Make {m} type blocks.',play:async(g,c,t)=>{await g.hit(c,t);if(!g.over)await g.types(MT.val(c,'m'))}});
-card('spread','확산','Spread','spreading out','A','C',2,{sly:1,d:4,m:3,u:{d:6,m:4},x:'몰래. 모든 적에게 피해를 {d} 주고 먹을 {m} 바른다.',xe:'Sneaky. Deal {d} damage and apply {m} Ink to all enemies.',play:async(g,c)=>{await g.all(c);await g.powAll('ink',MT.val(c,'m'))}});
+card('chain','연속','In a Row','one after another','A','C',1,{tg:1,d:3,m:2,u:{d:6},x:'피해를 {d} 준다. 활자를 {m}개 만든다.',xe:'Deal {d} damage. Make {m} type blocks.',play:async(g,c,t)=>{await g.hit(c,t);if(!g.over)await g.types(MT.val(c,'m'))}});
+card('spread','확산','Spread','spreading out','A','C',2,{sly:1,d:5,m:4,u:{d:7,m:5},x:'몰래. 모든 적에게 피해를 {d} 주고 먹을 {m} 바른다.',xe:'Sneaky. Deal {d} damage and apply {m} Ink to all enemies.',play:async(g,c)=>{await g.all(c);await g.powAll('ink',MT.val(c,'m'))}});
 card('press','압박','Pressure','pressure','A','C',1,{tg:1,d:8,m:1,u:{d:10,m:2},x:'피해를 {d} 준다. 적을 {m}턴 동안 약화시킨다.',xe:'Deal {d} damage. The enemy is Weak for {m} turn(s).',play:async(g,c,t)=>{await g.hit(c,t);await g.pow(t,'weak',MT.val(c,'m'))}});
 card('ruin','파괴','Destroy','destruction','A','C',2,{tg:1,d:11,m:2,u:{d:14,m:3},x:'피해를 {d} 준다. 적은 {m}턴 동안 취약해진다.',xe:'Deal {d} damage. The enemy is Vulnerable for {m} turns.',play:async(g,c,t)=>{await g.hit(c,t);await g.pow(t,'vuln',MT.val(c,'m'))}});
 card('ambush','기습','Surprise Attack','surprise attack','A','C',2,{sly:1,tg:1,d:12,u:{d:16},x:'몰래. 피해를 {d} 준다.',xe:'Sneaky. Deal {d} damage.',play:(g,c,t)=>g.hit(c,t)});
@@ -36,7 +36,7 @@ card('watch','관찰','Observe','observation','S','C',0,{m:3,u:{m:5},x:'뽑을 �
 card('yield','양보','Give Way','giving way to someone','S','C',1,{sly:1,b:7,u:{b:10},x:'몰래. 방어를 {b} 얻는다.',xe:'Sneaky. Gain {b} Block.',play:(g,c)=>g.cardBlock(c)});
 card('store','저장','Store','storing, saving','S','C',1,{b:4,m:4,u:{b:6,m:6},x:'방어를 {b} 얻는다. 다음 턴에 쓸 방어도 {m} 저장한다.',xe:'Gain {b} Block. Store {m} more for next turn.',play:async(g,c)=>{await g.cardBlock(c);g.next.block+=MT.val(c,'m')}});
 /* ---------- uncommon attacks ---------- */
-card('shock','충격','Impact','shock, impact','A','U',2,{tg:1,d:16,u:{d:21},x:'적의 방어를 모두 없애고 피해를 {d} 준다.',xe:'Remove all of the enemy’s Block, then deal {d} damage.',play:async(g,c,t)=>{t.block=0;await g.hit(c,t)}});
+card('shock','충격','Impact','shock, impact','A','U',2,{tg:1,d:18,u:{d:24},x:'적의 방어를 모두 없애고 피해를 {d} 준다.',xe:'Remove all of the enemy’s Block, then deal {d} damage.',play:async(g,c,t)=>{t.block=0;await g.hit(c,t)}});
 card('bleed','번짐','Ink Bleed','spreading of ink (번지다: to spread)','A','U',1,{tg:1,d:4,ex:1,u:{c:0},x:'피해를 {d} 준다. 적에게 묻은 먹이 두 배가 된다. 소멸.',xe:'Deal {d} damage. The Ink on the enemy doubles. Vanishes.',play:async(g,c,t)=>{await g.hit(c,t);if(t.hp>0&&t.pw.ink)await g.pow(t,'ink',t.pw.ink)}});
 card('repeat','반복','Repeat','repetition','A','U',1,{tg:1,d:6,rep:1,u:{d:8},x:'피해를 {d} 준다. 한 번 더 반복한다.',xe:'Deal {d} damage. Repeat it once.',play:(g,c,t)=>g.hit(c,t)});
 card('increase','증가','Increase','increase','A','U',1,{tg:1,d:8,m:5,u:{d:10,m:7},x:'피해를 {d} 준다. 이번 턴에 버린 카드 1장마다 피해가 {m} 증가한다.',xe:'Deal {d} damage. It increases by {m} for each card you discarded this turn.',base:(g,c)=>g.t.disc*MT.val(c,'m'),show:(g,c)=>MT.val(c,'d'),play:(g,c,t)=>g.hit(c,t)});
@@ -44,20 +44,20 @@ card('rubbing','탁본','Ink Rubbing','an ink rubbing of a carving','A','U',1,{t
 card('print','인쇄','Print','printing','A','U',1,{tg:1,d:5,u:{d:8},x:'피해를 {d} 준다. 이번 턴에 쓴 활자 수만큼 반복한다.',xe:'Deal {d} damage. Repeat for each type block played this turn.',play:(g,c,t)=>g.hits(c,t,1+g.t.types)});
 card('burst','폭발','Explosion','explosion','A','U',2,{d:9,m:5,noimp:1,u:{d:12,m:7},x:'각인을 모두 쓴다. 모든 적에게 피해를 {d} 주고, 각인 1개마다 {m} 더 준다.',xe:'Use up all Imprints. Deal {d} damage to all enemies, plus {m} per Imprint.',play:async(g,c)=>{const n=g.imp;g.imp=0;g.fx('imprint',{n:-n});await g.all(c,{add:n*MT.val(c,'m')})}});
 card('sever','단절','Sever','a break in a connection','A','U',2,{tg:1,d:13,u:{d:18},x:'적의 방어와 힘을 없애고 피해를 {d} 준다.',xe:'Remove the enemy’s Block and Strength, then deal {d} damage.',play:async(g,c,t)=>{t.block=0;if((t.pw.str||0)>0)g.setPow(t,'str',0);await g.hit(c,t)}});
-card('venture','모험','Adventure','adventure, risk','A','U',1,{tg:1,d:15,u:{d:20},x:'피해를 {d} 준다. 뽑을 카드 더미에 실수를 1장 섞는다.',xe:'Deal {d} damage. Shuffle a Mistake into your draw pile.',play:async(g,c,t)=>{await g.hit(c,t);if(!g.over)await g.add('slip','draw',1)}});
+card('venture','모험','Adventure','adventure, risk','A','U',1,{tg:1,d:16,u:{d:22},x:'피해를 {d} 준다. 뽑을 카드 더미에 실수를 1장 섞는다.',xe:'Deal {d} damage. Shuffle a Mistake into your draw pile.',play:async(g,c,t)=>{await g.hit(c,t);if(!g.over)await g.add('slip','draw',1)}});
 card('dare','도전','Challenge','challenge','A','U',2,{tg:1,d:13,m:8,u:{d:16,m:11},x:'피해를 {d} 준다. 적의 체력이 나보다 많으면 {m} 더 준다.',xe:'Deal {d} damage. If the enemy has more HP than you, {m} more.',play:(g,c,t)=>g.hit(c,t,{add:t.hp>g.run.hp?MT.val(c,'m'):0})});
 card('speed','속도','Speed','speed','A','U',0,{tg:1,d:4,u:{d:7},x:'피해를 {d} 준다. 카드를 1장 뽑는다.',xe:'Deal {d} damage. Draw 1 card.',play:async(g,c,t)=>{await g.hit(c,t);if(!g.over)await g.drawN(1)}});
 /* ---------- uncommon skills ---------- */
-card('review','복습','Review','going over again','S','U',1,{u:{c:0},x:'버린 카드 1장을 다시 손에 넣는다.',xe:'Take 1 card from your discard pile back into your hand.',need:g=>g.disc.length>0,play:async(g,c)=>{if(!g.disc.length)return;const p=await g.choose({list:g.disc,n:1,min:1,k:'다시 손에 넣을 카드를 고르세요.',e:'Choose a card to take back.',why:'take'});for(const x of p){g.disc.splice(g.disc.indexOf(x),1);g.hand.push(x);await g.fx('toHand',{cards:[x]})}}});
+card('review','복습','Review','going over again','S','U',1,{b:4,u:{b:7},x:'방어를 {b} 얻는다. 버린 카드 1장을 다시 손에 넣는다.',xe:'Gain {b} Block. Take 1 card from your discard pile back into your hand.',play:async(g,c)=>{await g.cardBlock(c);if(!g.disc.length)return;const p=await g.choose({list:g.disc,n:1,min:1,k:'다시 손에 넣을 카드를 고르세요.',e:'Choose a card to take back.',why:'take'});for(const x of p){g.disc.splice(g.disc.indexOf(x),1);g.hand.push(x);await g.fx('toHand',{cards:[x]})}}});
 card('analyze','분석','Analyze','analysis','S','U',1,{tg:1,m:2,n:1,u:{m:3,n:2},x:'적은 {m}턴 동안 취약해진다. 카드를 {n}장 뽑는다.',xe:'The enemy is Vulnerable for {m} turns. Draw {n} card(s).',play:async(g,c,t)=>{await g.pow(t,'vuln',MT.val(c,'m'));await g.drawN(MT.val(c,'n'))}});
 card('deal','협상','Negotiate','negotiation','S','U',2,{tg:1,b:13,m:4,u:{b:17,m:6},x:'방어를 {b} 얻는다. 이번 턴 동안 적의 힘을 {m} 낮춘다.',xe:'Gain {b} Block. Lower the enemy’s Strength by {m} this turn.',play:async(g,c,t)=>{await g.cardBlock(c);await g.pow(t,'str',-MT.val(c,'m'));t.pw.strdown=(t.pw.strdown||0)+MT.val(c,'m')}});
 card('save','절약','Save Up','saving, not wasting','S','U',1,{sly:1,m:1,u:{m:2},x:'몰래. 기운을 {m} 얻는다. 카드를 1장 뽑는다.',xe:'Sneaky. Gain {m} energy. Draw 1 card.',play:async(g,c)=>{g.energy(MT.val(c,'m'));await g.drawN(1)}});
 card('refill','보충','Refill','adding what is missing','S','U',1,{m:6,u:{m:8},x:'손에 카드가 {m}장이 될 때까지 뽑는다.',xe:'Draw until you have {m} cards in hand.',play:(g,c)=>g.drawN(Math.max(0,MT.val(c,'m')-g.hand.length))});
 card('calm','침착','Composure','calmness, composure','S','U',2,{sly:1,b:12,u:{b:16},x:'몰래. 방어를 {b} 얻는다.',xe:'Sneaky. Gain {b} Block.',play:(g,c)=>g.cardBlock(c)});
 card('remove','제거','Remove','removal','S','U',0,{m:2,u:{m:3},x:'손에 있는 카드를 {m}장까지 제거한다. 1장마다 카드를 1장 뽑는다.',xe:'Remove up to {m} cards from your hand (they vanish). Draw 1 card for each.',play:async(g,c)=>{if(!g.hand.length)return;const p=await g.choose({list:g.hand,n:MT.val(c,'m'),min:0,k:'제거할 카드를 고르세요.',e:'Choose cards to remove.',why:'exhaust'});for(const x of p)await g.exhaust(x);if(p.length)await g.drawN(p.length)}});
-card('copy','복사','Copy','copying','S','U',1,{u:{c:0},x:'손에 있는 카드 1장을 복사한다. 복사한 카드는 한 번 쓰면 소멸한다.',xe:'Copy a card in your hand. The copy vanishes after one use.',play:async(g,c)=>{if(!g.hand.length)return;const p=await g.choose({list:g.hand,n:1,min:1,k:'복사할 카드를 고르세요.',e:'Choose a card to copy.',why:'copy'});for(const x of p)await g.add(x.id,g.hand.length<10?'hand':'disc',1,{up:x.up,set:{en:x.en,lv:x.lv,ex1:1}})}});
+card('copy','복사','Copy','copying','S','U',1,{u:{c:0},x:'손에 있는 카드 1장을 복사한다. 복사한 카드는 이번 턴에 비용이 0이고, 한 번 쓰면 소멸한다.',xe:'Copy a card in your hand. The copy costs 0 this turn and vanishes after one use.',play:async(g,c)=>{if(!g.hand.length)return;const p=await g.choose({list:g.hand,n:1,min:1,k:'복사할 카드를 고르세요.',e:'Choose a card to copy.',why:'copy'});for(const x of p)await g.add(x.id,g.hand.length<10?'hand':'disc',1,{up:x.up,set:{en:x.en,lv:x.lv,ex1:1,free:1}})}});
 card('change','변화','Change','change','S','U',0,{ex:1,u:{ex:0},x:'손에 있는 카드를 모두 버리고 그만큼 새로 뽑는다. 소멸.',xe:'Discard your whole hand and draw that many new cards. Vanishes.',ux:'손에 있는 카드를 모두 버리고 그만큼 새로 뽑는다.',uxe:'Discard your whole hand and draw that many new cards.',play:async(g)=>{const l=g.hand.slice();for(const x of l)if(g.hand.includes(x)&&!g.over)await g.discard(x);if(!g.over)await g.drawN(l.length)}});
-card('comfort','위로','Comfort','comfort, consolation','S','U',1,{m:5,ex:1,u:{m:8},x:'체력을 {m} 회복한다. 소멸.',xe:'Recover {m} HP. Vanishes.',play:(g,c)=>g.heal(MT.val(c,'m'))});
+card('comfort','위로','Comfort','comfort, consolation','S','U',1,{m:4,ex:1,u:{m:6},x:'체력을 {m} 회복한다. 소멸.',xe:'Recover {m} HP. Vanishes.',play:(g,c)=>g.heal(MT.val(c,'m'))});
 card('unite','협력','Cooperate','cooperation','S','U',1,{b:5,u:{b:7},x:'손에 있는 카드 종류 하나마다 방어를 {b} 얻는다.',xe:'Gain {b} Block for each card type in your hand.',play:async(g,c)=>{const n=new Set(g.hand.map(x=>MT.def(x).t)).size;for(let i=0;i<Math.max(1,n);i++)await g.cardBlock(c)}});
 /* ---------- uncommon powers ---------- */
 const pw=(id,k,e,we,r,c,p,o)=>card(id,k,e,we,'P',r,c,{...o,play:(g,x)=>g.pow(g.P,p,MT.val(x,'m')||1)});
@@ -66,11 +66,11 @@ pw('cloud','먹구름','Dark Clouds','dark rain clouds','U',1,'cloud',{m:2,u:{m:
 pw('curious','호기심','Curiosity','curiosity','U',1,'curious',{m:1,u:{c:0},x:'턴마다 처음 정답을 맞히면 카드를 {m}장 뽑는다.',xe:'The first right answer each turn draws {m} card.'});
 pw('confident','자신감','Confidence','self-confidence','U',1,'confident',{m:4,u:{m:6},x:'정답을 맞힐 때마다 방어를 {m} 얻는다.',xe:'Every right answer gives {m} Block.'});
 pw('order','질서','Order','order','U',2,'order',{m:1,u:{c:1},x:'턴을 시작할 때마다 활자를 2개 만든다.',xe:'At the start of each turn, make 2 type blocks.'});
-pw('tradition','전통','Tradition','tradition','U',1,'trad',{m:3,u:{m:5},x:'활자가 피해를 {m} 더 준다.',xe:'Type blocks deal {m} more damage.'});
+pw('tradition','전통','Tradition','tradition','U',1,'trad',{m:4,u:{m:6},x:'활자가 피해를 {m} 더 준다.',xe:'Type blocks deal {m} more damage.'});
 pw('revenge','복수','Revenge','revenge','U',1,'revenge',{m:4,u:{m:6},x:'버려진 카드가 복수한다. 카드를 버릴 때마다 무작위 적에게 피해를 {m} 준다.',xe:'Discarded cards take revenge. Each one deals {m} damage to a random enemy.'});
 pw('influence','영향','Influence','influence, effect','U',1,'influence',{m:1,u:{m:2},x:'먹을 바를 때마다 {m} 더 바른다.',xe:'Whenever you apply Ink, apply {m} more.'});
 /* ---------- rare ---------- */
-card('overcome','극복','Overcome','overcoming','A','R',4,{tg:1,d:28,u:{d:36},cheap:g=>g.t.disc,x:'피해를 {d} 준다. 이번 턴에 버린 카드 1장마다 비용이 1 줄어든다.',xe:'Deal {d} damage. Costs 1 less for each card you discarded this turn.',play:(g,c,t)=>g.hit(c,t)});
+card('overcome','극복','Overcome','overcoming','A','R',4,{tg:1,d:32,u:{d:42},cheap:g=>g.t.disc,x:'피해를 {d} 준다. 이번 턴에 버린 카드 1장마다 비용이 1 줄어든다.',xe:'Deal {d} damage. Costs 1 less for each card you discarded this turn.',play:(g,c,t)=>g.hit(c,t)});
 card('complete','완성','Completion','completion','A','R',2,{tg:1,d:5,u:{d:7},x:'이번 전투에서 맞힌 정답 하나마다 피해를 {d} 준다. (최대 8번)',xe:'Deal {d} damage for each right answer this fight. (up to 8)',base:(g,c)=>MT.val(c,'d')*(Math.max(1,Math.min(8,g.tot.right))-1),show:(g,c)=>MT.val(c,'d'),play:(g,c,t)=>g.hit(c,t)});
 card('climax','절정','Climax','climax, peak','A','R',1,{tg:1,d:6,u:{d:8},x:'이번 턴에 쓴 공격 하나마다 피해를 {d} 준다.',xe:'Deal {d} damage for each attack you played this turn.',play:(g,c,t)=>g.hits(c,t,Math.max(1,g.t.atk))});
 card('shower','소나기','Sudden Shower','a sudden rain shower','A','R','X',{d:6,u:{d:9},x:'남은 기운을 모두 쓴다. 기운 1마다 모든 적에게 피해를 {d} 주고 먹을 1 바른다.',xe:'Use all your energy. For each, deal {d} damage and apply 1 Ink to all enemies.',play:async(g,c)=>{for(let i=0;i<(c.x||0)&&!g.over;i++){await g.all(c);await g.powAll('ink',1)}}});
@@ -80,21 +80,21 @@ card('memory','기억','Memory','memory','S','R',1,{u:{c:0},x:'이번 전투에�
 card('hush','침묵','Silence','silence','S','R',2,{tg:1,ex:1,u:{c:1},x:'적을 침묵시킨다. 그 적은 다음 행동을 하지 못한다. 소멸.',xe:'Silence an enemy. It can’t act next turn. Vanishes.',play:(g,c,t)=>g.pow(t,'stun',1)});
 pw('predict','예측','Prediction','prediction','R',1,'predict',{m:1,u:{c:0},x:'턴을 시작할 때마다 카드를 1장 더 뽑고 1장 버린다.',xe:'At the start of each turn, draw 1 more card, then discard 1.'});
 pw('grow','성장','Growth','growth','R',2,'grow',{m:1,u:{c:1},x:'턴을 시작할 때마다 힘을 1 얻는다.',xe:'At the start of each turn, gain 1 Strength.'});
-card('passion','열정','Passion','passion','P','R',2,{m:1,u:{n:1},x:'턴마다 기운을 1 더 얻는다. 턴을 시작할 때 체력을 1 잃는다.',xe:'Gain 1 more energy each turn. Lose 1 HP at the start of each turn.',ux:'턴마다 기운을 1 더 얻는다.',uxe:'Gain 1 more energy each turn.',play:(g,c)=>g.pow(g.P,c.up?'passion2':'passion',1)});
+card('passion','열정','Passion','passion','P','R',1,{m:1,u:{n:1},x:'턴마다 기운을 1 더 얻는다. 턴을 시작할 때 체력을 1 잃는다.',xe:'Gain 1 more energy each turn. Lose 1 HP at the start of each turn.',ux:'턴마다 기운을 1 더 얻는다.',uxe:'Gain 1 more energy each turn.',play:(g,c)=>g.pow(g.P,c.up?'passion2':'passion',1)});
 pw('sure','확신','Certainty','certainty','R',2,'sure',{m:1,u:{c:1},x:'각인이 카드를 두 배로 강하게 만든다.',xe:'Imprints make cards twice as strong (instead of 50%).'});
-pw('endure','인내','Endurance','patience, endurance','R',1,'endure',{m:10,u:{m:18},x:'턴이 시작돼도 방어가 {m}까지 사라지지 않는다.',xe:'Up to {m} Block stays when a new turn starts.'});
-pw('hope','희망','Hope','hope','R',3,'hope',{m:1,u:{c:2},x:'이번 전투에서 쓰러지면 한 번 체력 20으로 다시 일어난다.',xe:'If you fall in this fight, get up once with 20 HP.'});
+pw('endure','인내','Endurance','patience, endurance','R',1,'endure',{m:10,u:{m:18},x:'턴이 시작돼도 방어가 {m}까지 남는다.',xe:'Up to {m} Block stays when a new turn starts.'});
+pw('hope','희망','Hope','hope','R',2,'hope',{m:1,u:{c:1},x:'이번 전투에서 쓰러지면 한 번 체력 20으로 다시 일어난다.',xe:'If you fall in this fight, get up once with 20 HP.'});
 card('perfect','완벽','Perfection','perfection','S','R',2,{m:2,ex:1,u:{m:3},x:'완벽하게 피한다. 다음 공격 {m}번을 맞지 않는다. 소멸.',xe:'A perfect dodge. The next {m} hits miss you. Vanishes.',play:(g,c)=>g.pow(g.P,'slip',MT.val(c,'m'))});
 card('free','해방','Liberation','liberation','S','R',1,{ex:1,u:{c:0},x:'카드를 2장 뽑는다. 이번 턴 동안 모든 카드에 ‘몰래’가 붙는다. 소멸.',xe:'Draw 2 cards. For this turn, every card is Sneaky. Vanishes.',play:async g=>{await g.drawN(2);await g.pow(g.P,'freed',1)}});
 /* ---------- idioms and sayings ---------- */
 const idi=(id,k,e,we,lit,t,c,o)=>card(id,k,e,we,t,'N',c,{neutral:1,lit,...o});
 idi('widefoot','발이 넓다','Wide Feet','to know a lot of people','“feet are wide”','S',1,{m:3,u:{m:4},x:'아는 사람이 많다. 카드를 {m}장 뽑는다.',xe:'You know a lot of people. Draw {m} cards.',play:(g,c)=>g.drawN(MT.val(c,'m'))});
-idi('bighand','손이 크다','Big Hands','to be generous','“hand is big”','S',1,{ex:1,u:{c:0},x:'이번 턴에 다음 카드를 한 번 더 쓴다. 소멸.',xe:'Your next card this turn is played one more time. Vanishes.',play:async(g)=>{g.P.pw.twice=(g.P.pw.twice||0)+1;await g.fx('pow',{x:g.P,k:'twice',n:1})}});
+idi('bighand','손이 크다','Big Hands','to be generous','“hand is big”','S',0,{ex:1,u:{ex:0},x:'이번 턴에 다음 카드를 한 번 더 쓴다. 소멸.',xe:'Your next card this turn is played one more time. Vanishes.',ux:'이번 턴에 다음 카드를 한 번 더 쓴다.',uxe:'Your next card this turn is played one more time.',play:async(g)=>{g.P.pw.twice=(g.P.pw.twice||0)+1;await g.fx('pow',{x:g.P,k:'twice',n:1})}});
 idi('thinear','귀가 얇다','Thin Ears','to be easily persuaded','“ears are thin”','S',0,{tg:1,m:1,u:{m:2},x:'적이 쉽게 속는다. {m}턴 동안 약화되고 취약해진다.',xe:'The enemy is easily fooled. Weak and Vulnerable for {m} turn(s).',play:async(g,c,t)=>{await g.pow(t,'weak',MT.val(c,'m'));await g.pow(t,'vuln',MT.val(c,'m'))}});
 idi('grit','이를 갈다','Grit Your Teeth','to be determined to win or get even','“grind one’s teeth”','P',1,{m:2,u:{m:3},x:'힘을 {m} 얻는다.',xe:'Gain {m} Strength.',play:(g,c)=>g.pow(g.P,'str',MT.val(c,'m'))});
 idi('wall','담을 쌓다','Build a Wall','to cut off contact','“build a wall”','S',2,{b:17,u:{b:23},x:'방어를 {b} 얻는다. 이번 턴에는 카드를 더 뽑을 수 없다.',xe:'Gain {b} Block. You can’t draw more cards this turn.',play:async(g,c)=>{await g.cardBlock(c);g.P.pw.nodraw=1}});
 idi('handsoff','손을 떼다','Hands Off','to quit, wash your hands of it','“take one’s hands off”','S',1,{b:4,u:{b:6},x:'손에 있는 카드를 모두 버린다. 1장마다 방어를 {b} 얻는다.',xe:'Discard your whole hand. Gain {b} Block for each card.',play:async(g,c)=>{for(const x of g.hand.slice()){if(!g.hand.includes(x)||g.over)continue;await g.cardBlock(c);await g.discard(x)}}});
-idi('heat','열을 올리다','Turn Up the Heat','to put great effort into something','“raise the heat”','S',0,{m:2,ex:1,u:{m:3},x:'체력을 3 잃고 기운을 {m} 얻는다. 소멸.',xe:'Lose 3 HP and gain {m} energy. Vanishes.',play:async(g,c)=>{await g.loseHp(3);g.energy(MT.val(c,'m'))}});
+idi('heat','열을 올리다','Turn Up the Heat','to put great effort into something','“raise the heat”','S',0,{m:2,u:{m:3},x:'체력을 3 잃고 기운을 {m} 얻는다.',xe:'Lose 3 HP and gain {m} energy.',play:async(g,c)=>{await g.loseHp(3);g.energy(MT.val(c,'m'))}});
 idi('dust','티끌 모아 태산','Dust to Mountain','many small things add up','“gather dust, get a great mountain”','P',2,{m:1,u:{c:1},x:'카드를 쓸 때마다 방어를 {m} 얻는다.',xe:'Every card you play gives {m} Block.',play:(g,c)=>g.pow(g.P,'dust',MT.val(c,'m'))});
 idi('barn','소 잃고 외양간 고친다','Fix the Barn','acting too late','“lose the cow, then fix the barn”','S',1,{b:6,m:10,u:{b:8,m:14},x:'방어를 {b} 얻는다. 지난 턴에 체력을 잃었으면 {m} 더 얻는다.',xe:'Gain {b} Block. If you lost HP last turn, {m} more.',play:(g,c)=>g.cardBlock(c,{n:g.num(c,'b')+(g.t.lost?MT.val(c,'m'):0)})});
 idi('porridge','식은 죽 먹기','Cold Porridge','very easy','“eating cold porridge”','A',0,{tg:1,d:6,ret:1,u:{d:9},x:'아주 쉽다. 피해를 {d} 준다. 턴이 끝나도 손에 남는다.',xe:'Very easy. Deal {d} damage. Stays in your hand at end of turn.',play:(g,c,t)=>g.hit(c,t)});
@@ -114,16 +114,16 @@ card('falter','주춤','Falter','hesitating, holding back for a moment','S','C',
 card('oneafter','잇따라','One After Another','one after another','A','U',1,{tg:1,d:5,m:3,u:{d:7,m:4},x:'피해를 {d} 준다. 이번 턴에 먼저 쓴 카드 1장마다 피해가 {m} 늘어난다.',xe:'Deal {d} damage, plus {m} for each card you already played this turn.',base:(g,c)=>Math.max(0,g.t.played-(c.res?1:0))*MT.val(c,'m'),show:(g,c)=>MT.val(c,'d'),play:(g,c,t)=>g.hit(c,t)});
 card('surge','급증','Sudden Increase','a sudden, sharp increase','S','U',1,{tg:1,m:4,n:4,u:{m:5,n:6},x:'먹을 {m} 바른다. 먹이 이미 묻어 있으면 {n} 더 바른다.',xe:'Apply {m} Ink. If the enemy already has Ink on it, {n} more.',play:(g,c,t)=>g.pow(t,'ink',MT.val(c,'m')+(t.pw.ink?MT.val(c,'n'):0))});
 card('dodge','회피','Evasion','avoiding, evasion','S','C',1,{b:6,m:5,u:{b:8,m:7},x:'방어를 {b} 얻는다. 이번 턴에 공격하지 않았으면 {m} 더 얻는다.',xe:'Gain {b} Block. If you have not attacked this turn, {m} more.',play:(g,c)=>g.cardBlock(c,{n:g.num(c,'b')+(g.t.atk?0:MT.val(c,'m'))})});
-card('trap','함정','Trap','a trap','S','U',1,{m:7,u:{m:10},x:'함정을 놓는다. 다음 내 차례까지 적이 공격할 때마다 피해를 {m} 준다.',xe:'Set a trap. Until your next turn, every attack on you costs the enemy {m} HP.',play:(g,c)=>g.pow(g.P,'trap',MT.val(c,'m'))});
-card('shadow','그림자','Shadow','a shadow','S','U',1,{m:3,u:{m:5},x:'카드를 1장 뽑는다. 이번 턴에 카드를 버릴 때마다 방어를 {m} 얻는다.',xe:'Draw 1 card. This turn, every card you discard gives {m} Block.',play:async(g,c)=>{await g.pow(g.P,'shade',MT.val(c,'m'));await g.drawN(1)}});
+card('trap','함정','Trap','a trap','S','U',1,{m:10,u:{m:14},x:'함정을 놓는다. 다음 내 차례까지 적이 공격할 때마다 피해를 {m} 준다.',xe:'Set a trap. Until your next turn, every attack on you costs the enemy {m} HP.',play:(g,c)=>g.pow(g.P,'trap',MT.val(c,'m'))});
+card('shadow','그림자','Shadow','a shadow','S','U',0,{m:3,u:{m:5},x:'카드를 1장 뽑는다. 이번 턴에 카드를 버릴 때마다 방어를 {m} 얻는다.',xe:'Draw 1 card. This turn, every card you discard gives {m} Block.',play:async(g,c)=>{await g.pow(g.P,'shade',MT.val(c,'m'));await g.drawN(1)}});
 card('trick','속임수','Trickery','a trick, deception','S','C',1,{b:6,m:1,u:{m:2},x:'방어를 {b} 얻는다. 활자를 {m}개 만든다.',xe:'Gain {b} Block. Make {m} type block(s).',play:async(g,c)=>{await g.cardBlock(c);await g.types(MT.val(c,'m'))}});
 card('smoke','연막','Smoke Screen','a smoke screen','S','U',1,{b:4,m:1,u:{b:6,m:2},x:'방어를 {b} 얻는다. 모든 적을 {m}턴 동안 약화시킨다.',xe:'Gain {b} Block. All enemies are Weak for {m} turn(s).',play:async(g,c)=>{await g.cardBlock(c);await g.powAll('weak',MT.val(c,'m'))}});
-card('hidden','암기','By Heart','memorizing; in martial-arts stories 암기 is also a hidden weapon','S','U',1,{m:2,n:2,u:{m:3},x:'활자를 {m}개 만든다. 이번 턴에 정답을 맞혔으면 {n}개 더 만든다.',xe:'Make {m} type blocks. If you got an answer right this turn, {n} more.',play:(g,c)=>g.types(MT.val(c,'m')+(g.t.right?MT.val(c,'n'):0))});
+card('hidden','암기','By Heart','memorizing; in martial-arts stories 암기 is also a hidden weapon','S','U',1,{m:2,n:1,u:{m:3},x:'활자를 {m}개 만든다. 이번 턴에 정답을 맞혔으면 카드를 {n}장 뽑는다.',xe:'Make {m} type blocks. If you got an answer right this turn, draw {n} card.',play:async(g,c)=>{await g.types(MT.val(c,'m'));if(g.t.right)await g.drawN(MT.val(c,'n'))}});
 card('edit','편집','Editing','editing','S','C',0,{m:2,u:{m:3},x:'카드를 {m}장까지 버리고, 버린 만큼 뽑는다.',xe:'Discard up to {m} cards, then draw that many.',play:async(g,c)=>{const p=await drop(g,MT.val(c,'m'),0);if(!g.over&&p.length)await g.drawN(p.length)}});
 card('proof','교정','Proofreading','proofreading, correcting','S','U',1,{m:2,u:{m:3},x:'손에 있는 실수, 상태, 저주 카드를 모두 지운다. 카드를 {m}장 뽑는다.',xe:'Erase every Mistake, Status and Curse in your hand. Draw {m} cards.',play:async(g,c)=>{for(const x of g.hand.slice())if('XC'.includes(MT.def(x).t))await g.exhaust(x);await g.drawN(MT.val(c,'m'))}});
 card('draft','초안','First Draft','a first draft','S','C',1,{b:4,m:2,u:{b:7},x:'방어를 {b} 얻는다. 다음 턴에 카드를 {m}장 더 뽑는다.',xe:'Gain {b} Block. Next turn you draw {m} more cards.',play:async(g,c)=>{await g.cardBlock(c);g.next.draw+=MT.val(c,'m')}});
 card('hurry','재촉','Hurry Up!','urging someone to be quick','S','U',0,{m:2,n:3,u:{n:2},x:'카드를 {n}장 버리고 기운을 {m} 얻는다.',xe:'Discard {n} cards and gain {m} energy.',play:async(g,c)=>{const n=MT.val(c,'n');await drop(g,n,n);if(!g.over)g.energy(MT.val(c,'m'))}});
-card('reverse','역전','Comeback','turning the tables','S','U',1,{tg:1,m:3,ex:1,u:{c:0},x:'각인을 1 얻는다. 적보다 체력이 적으면 {m} 더 얻는다. 소멸.',xe:'Gain 1 Imprint. If you have less HP than the enemy, {m} more. Vanishes.',play:(g,c,t)=>g.imprint(1+(t&&t.hp>g.run.hp?MT.val(c,'m'):0))});
+card('reverse','역전','Comeback','turning the tables','S','U',1,{tg:1,n:2,m:2,ex:1,u:{n:3},x:'각인을 {n} 얻는다. 적보다 체력이 적으면 {m} 더 얻는다. 소멸.',xe:'Gain {n} Imprints. If you have less HP than the enemy, {m} more. Vanishes.',play:(g,c,t)=>g.imprint(MT.val(c,'n')+(t&&t.hp>g.run.hp?MT.val(c,'m'):0))});
 pw('infiltrate','침투','Infiltration','seeping in, getting inside','U',1,'seep',{m:2,u:{m:3},x:'카드를 버릴 때마다 무작위 적에게 먹을 {m} 바른다.',xe:'Every card you discard puts {m} Ink on a random enemy.'});
 /* ---------- status and curses ---------- */
 const bad=(id,k,e,we,t,c,o)=>card(id,k,e,we,t,'Z',c,{neutral:1,play(){},...o});
@@ -184,7 +184,7 @@ count:{k:'아흔아홉',e:'Ninety-Nine',x:'양반을 {n}명 먹었다. 백 명�
 eyes:{k:'세 번째 눈',e:'Third Eye',x:'한 턴에 카드를 4장보다 많이 쓰면 그때마다 힘을 1 얻는다.',xe:'After your 4th card in a turn, it gains 1 Strength per card.'},
 sash:{k:'샅바',e:'Wrestling Sash',x:'한 턴에 피해를 {n} 넘게 주면 넘어져서 기절한다.',xe:'Deal more than {n} damage in one turn and it falls, stunned.'},
 looming:{k:'커지는 그림자',e:'Growing Shadow',x:'쳐다볼수록 커진다. 이 적을 공격할 때마다 힘이 1 늘어난다.',xe:'The more you look, the bigger it gets. Each attack on it gives it 1 Strength.'},
-copycat:{k:'둔갑',e:'Shapeshifter',x:'네가 준 가장 큰 피해를 그대로 따라 한다.',xe:'It copies the biggest hit you dealt last turn.'},
+copycat:{k:'둔갑',e:'Shapeshifter',x:'지난 턴에 네가 준 가장 큰 피해를 그대로 따라 한다.',xe:'It copies the biggest hit you dealt last turn.'},
 sack:{k:'망태기',e:'Net Sack',x:'카드를 {n}장 훔쳤다. 피해를 20 주면 돌려준다.',xe:'Stole {n} card(s). Deal 20 damage to get them back.'},
 whisper:{k:'속삭임',e:'Whisper',x:'계획을 말로만 알려 준다. 듣고 알아맞혀야 한다.',xe:'It only tells you its plan out loud. Listen and work it out.'},
 record:{k:'기록',e:'Records',x:'네가 가장 많이 쓴 카드 종류를 기록한다. 지금까지 {n}장.',xe:'It records the card type you use most. {n} so far.'},
@@ -198,7 +198,7 @@ MT.KEYS={
 몰래:{e:'Sneaky',x:'내 차례에 이 카드를 버리면 기운을 쓰지 않고 저절로 쓰인다.',xe:'“secretly”. Throw this card away on your turn and it plays itself for free.'},
 소멸:{e:'Vanish',x:'이번 전투 동안 덱에서 사라진다.',xe:'Gone for the rest of this fight.'},
 각인:{e:'Imprint',x:'정답을 맞히면 얻는다. 다음 공격이나 방어 카드의 효과가 50% 커진다.',xe:'You get these for right answers. Each one makes your next attack or block card 50% stronger.'},
-활자:{e:'Type Block',x:'비용이 0인 작은 공격 카드다. 순서대로 쓰면 낱말이 완성된다.',xe:'A small attack that costs 0. Play them in order to spell a word: 6 damage to all enemies and draw 1 card.'},
+활자:{e:'Type Block',x:'비용이 0인 작은 공격 카드다. 순서대로 쓰면 낱말이 완성되고, 모든 적이 피해를 6 받는다.',xe:'A small attack that costs 0. Play them in order to spell a word: the word deals 6 damage to all enemies.'},
 방어:{e:'Block',x:'다음 내 차례까지 피해를 막아 준다.',xe:'Stops damage until your next turn.'},
 실수:{e:'Mistake',x:'아무 효과도 없는 나쁜 카드다.',xe:'A bad card that does nothing.'}};
 /* ---------- grammar engravings: each rule is written with the grammar it teaches ---------- */
@@ -225,16 +225,16 @@ b1g17:{x:'체력이 절반보다 적으면 효과가 6 커진다.',xe:'If your H
 b1g18:{x:'언제 쓰든지 효과가 3 커진다.',xe:'No matter when you play it, the effect grows by 3.',plus:()=>3},
 b1g19:{x:'효과가 2 커지는 데다가 카드도 1장 뽑는다.',xe:'The effect grows by 2, and on top of that you draw a card.',plus:()=>2,run:g=>g.drawN(1)},
 b1g20:{x:'기운을 쓰는 대신에 체력을 3 잃는다.',xe:'Instead of using energy, you lose 3 HP.'},
-b1g21:{x:'기운이 없어도 쓸 수 있다. (모자란 기운 1마다 체력 -2)',xe:'You can play it even if you have no energy. (−2 HP per missing energy)',plus:()=>1},
+b1g21:{x:'기운이 없어도 쓸 수 있다. (+1, 모자란 기운 1마다 체력 -2)',xe:'You can play it even if you have no energy. (+1; −2 HP per missing energy)',plus:()=>1},
 b1g22:{x:'이 카드를 쓰는 김에 방어도 4 얻는다.',xe:'While you’re at it, you gain 4 Block too.',run:g=>g.block(4,{raw:1})},
-b1g23:{x:'적에게 맞는 바람에 이 카드가 손으로 튀어나온다.',xe:'Because an enemy suddenly hits you, this card pops back into your hand.',plus:()=>1},
-b1g24:{x:'손에 든 채로 다음 턴을 맞는다.',xe:'You meet the next turn still holding it.',plus:()=>1},
+b1g23:{x:'적에게 맞는 바람에 이 카드가 손으로 튀어나온다. (+1)',xe:'Because an enemy suddenly hits you, this card pops back into your hand. (+1)',plus:()=>1},
+b1g24:{x:'손에 든 채로 다음 턴을 맞는다. (+1)',xe:'You meet the next turn still holding it. (+1)',plus:()=>1},
 b2g0:{x:'각인이 있는 덕분에 기운을 1 돌려받는다.',xe:'Thanks to an Imprint, you get 1 energy back.',run:(g,c)=>{if(c.hot)g.energy(1)}},
 b2g1:{x:'다음 카드가 강해지도록 각인을 1 얻는다.',xe:'So that the next card gets stronger, you gain 1 Imprint.',run:g=>g.imprint(1)},
 b2g2:{x:'적이 공격하지 않길래 더 세게 썼다. (+5)',xe:'I saw the enemy wasn’t attacking, so I used it harder. (+5)',plus:g=>foeAtk(g)?0:5},
 b2g3:{x:'약해지더라도 이 카드의 효과는 줄지 않는다. (+2)',xe:'Even if you are weakened, this card’s effect doesn’t shrink. (+2)',plus:()=>2},
-b2g4:{x:'자꾸 쓰다 보면 비용이 줄어든다. (두 번마다 -1)',xe:'If you keep using it, its cost goes down. (−1 every two plays)',plus:()=>1},
-b2g5:{x:'미리 준비해 놓아서 첫 손에 들어온다.',xe:'It was prepared ahead of time, so it comes in your first hand.',plus:()=>1},
+b2g4:{x:'자꾸 쓰다 보면 비용이 줄어든다. (+1, 두 번 쓸 때마다 비용 -1)',xe:'If you keep using it, its cost goes down. (+1; costs 1 less every two plays)',plus:()=>1},
+b2g5:{x:'미리 준비해 놓아서 첫 손에 들어온다. (+1)',xe:'It was prepared ahead of time, so it comes in your first hand. (+1)',plus:()=>1},
 b2g6:{x:'다음 턴에 카드를 1장 더 뽑기로 했다.',xe:'You decided to draw 1 more card next turn.',run:g=>{g.next.draw++}},
 b2g7:{x:'기운 1만 내면 된다. (비용이 1 이하이면 +3)',xe:'You just have to pay 1 energy. (+3 if it already costs 1 or less)',plus:(g,c)=>{const v=MT.val(c,'c');return v!=='X'&&v<=1?3:0}},
 b2g8:{x:'적을 떨게 해서 힘을 1 낮춘다.',xe:'It makes the enemy tremble and lose 1 Strength.',run:(g,c,t)=>g.pow(tOr(g,t),'str',-1)},
@@ -244,7 +244,7 @@ b2g11:{x:'적이 먹에 젖어 있으면 카드를 1장 뽑는다.',xe:'If the e
 b2g12:{x:'턴이 지나면서 점점 강해져 간다. (턴마다 +1)',xe:'It keeps getting stronger as the turns go by. (+1 per turn)',plus:g=>Math.min(9,g.turn)},
 b2g13:{x:'한 장을 써도 두 장을 쓴 셈이다. (+2)',xe:'Playing one basically counts as playing two. (+2)',plus:()=>2},
 b2g14:{x:'지금까지 모아 온 각인만큼 강해진다. (1개마다 +2)',xe:'It gets stronger by the Imprints you have been collecting. (+2 each)',plus:g=>g.imp*2},
-b2g15:{x:'버려질 뻔했지만 손에 남는다. (전투마다 한 번, 비용 -1)',xe:'It was almost discarded, but it stays in your hand. (once per fight, costs 1 less)',plus:()=>1},
+b2g15:{x:'버려질 뻔했지만 손에 남는다. (+1, 전투마다 한 번, 비용 -1)',xe:'It was almost discarded, but it stays in your hand. (+1; once per fight, costs 1 less)',plus:()=>1},
 b2g16:{x:'적들이 겁을 먹었나 보다. (모든 적에게 약화 1)',xe:'The enemies must be scared. (1 Weak to all)',run:g=>g.powAll('weak',1)},
 b2g17:{x:'많이 맞은 적은 쓰러지기 마련이다. (맞은 횟수만큼 +1, 최대 8)',xe:'An enemy that’s been hit a lot is bound to fall. (+1 per hit taken, up to 8)',plus:(g,c,t)=>t?Math.min(8,t.hits||0):0},
 b2g18:{x:'적이 힘을 모으는 모양이다. 공격하지 않을 때 방어를 6 얻는다.',xe:'It looks like the enemy is gathering strength. When it isn’t attacking, gain 6 Block.',run:g=>!foeAtk(g)&&g.block(6,{raw:1})},

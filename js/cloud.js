@@ -32,7 +32,7 @@ MT.mergeSave=(a,b,id,bid)=>{if(!b||!b.up)return a;if(!a||!a.up){const o=JSON.par
     s.set=((q.set||{}).at||0)>((p.set||{}).at||0)?q.set:p.set||q.set;s.st=Math.min(p.st||Infinity,q.st||Infinity);if(!isFinite(s.st))delete s.st;
     /* every device keeps its own diary; the others' are kept beside it, so a day is the sum of them all */
     s.d=p.d||{};s.dx=each(p.dx,q.dx,days);if(bid)s.dx[bid]=days(s.dx[bid],q.d);delete s.dx[id]}
-  const m=o.meta={...(b.meta||{}),...(a.meta||{})};m.by=each((a.meta||{}).by,(b.meta||{}).by,most);m.best=Math.max((a.meta||{}).best||0,(b.meta||{}).best||0);if((a.meta||{}).taught||(b.meta||{}).taught)m.taught=1;
+  const m=o.meta={...(b.meta||{}),...(a.meta||{})};m.by=each((a.meta||{}).by,(b.meta||{}).by,most);m.best=Math.max((a.meta||{}).best||0,(b.meta||{}).best||0);m.top=Math.max((a.meta||{}).top||0,(b.meta||{}).top||0);if((a.meta||{}).taught||(b.meta||{}).taught)m.taught=1;
   o.set={...(b.set||{}),...(a.set||{})};if((b.nameAt||0)>(a.nameAt||0)){o.set.name=(b.set||{}).name||'';o.nameAt=b.nameAt}return o};
 /* how much he earned is counted by device and added up */
 MT.tally=()=>{const m=box().meta,s={pts:0,runs:0,wins:0};if(!m.by)return;for(const d in m.by)for(const k in s)s[k]+=m.by[d][k]||0;Object.assign(m,s)};
