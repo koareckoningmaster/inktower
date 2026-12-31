@@ -12,9 +12,11 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.o
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith(P)&&n!==C0&&n!==C1)await caches.delete(n);const c=await caches.open(C1),ok=new Set(Object.entries(MEDIA).map(([p,m])=>key(p,m[0])));for(const r of await c.keys())if(!ok.has(r.url))await c.delete(r);await self.clients.claim()})()));
 const going={};
 const media=p=>{const k=key(p,MEDIA[p][0]);return going[k]=going[k]||(async()=>{const c=await caches.open(C1);let r=await c.match(k);if(r)return r;r=await pull(p,MEDIA[p][0]);try{await c.put(k,r.clone())}catch(e){}return r})().finally(()=>{delete going[k]})};
+/* films are asked for in pieces */
+const part=async(r,q)=>{const m=/bytes=(\d+)-(\d*)/.exec(q.headers.get('range')||'');if(!m)return r.clone();const b=await r.clone().arrayBuffer(),a=+m[1],z=m[2]?Math.min(+m[2],b.byteLength-1):b.byteLength-1;return new Response(b.slice(a,z+1),{status:206,headers:{'Content-Type':r.headers.get('Content-Type')||'video/mp4','Content-Range':`bytes ${a}-${z}/${b.byteLength}`,'Content-Length':String(z-a+1),'Accept-Ranges':'bytes'}})};
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(base))return;let p;try{p=decodeURIComponent(new URL(q.url).pathname.slice(root.length))}catch(x){return}if(p==='')p='index.html';
   if(CORE[p])e.respondWith((async()=>(await(await caches.open(C0)).match(key(p,CORE[p])))||fetch(q))());
-  else if(MEDIA[p])e.respondWith((async()=>{try{return (await media(p)).clone()}catch(x){return fetch(q)}})())});
+  else if(MEDIA[p])e.respondWith((async()=>{try{return await part(await media(p),q)}catch(x){return fetch(q)}})())});
 self.addEventListener('message',e=>{const m=e.data||{},say=v=>e.ports[0]&&e.ports[0].postMessage(v);
   if(m.t==='go')self.skipWaiting();
   else if(m.t==='have')e.waitUntil((async()=>{const s=new Set((await(await caches.open(C1)).keys()).map(r=>r.url));let got=0,bytes=0;const left=[];for(const p in MEDIA){const [h,z]=MEDIA[p];bytes+=z;if(s.has(key(p,h)))got+=z;else left.push(p)}say({v:V,n:Object.keys(MEDIA).length,got,bytes,left})})());

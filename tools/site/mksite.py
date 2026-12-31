@@ -8,7 +8,7 @@ SKIP={'.DS_Store','sw.js'};KEEP={'.git','.nojekyll','README.md','CLAUDE.md','doc
 files=[]
 for d,_,fs in os.walk(SRC):
     for f in fs:
-        if f in SKIP or f.startswith('.') or f.endswith(('.map','.py','.log')):continue
+        if f in SKIP or f.startswith('.') or f.endswith(('.map','.py','.log','.webm')):continue
         files.append(os.path.relpath(os.path.join(d,f),SRC).replace(os.sep,'/'))
 files.sort();core={};media={};want=set(files)
 # nothing the game asks for may be missing, or the site would go live without its sounds
@@ -17,6 +17,7 @@ need={'audio/sfx.mp3'}|{f'audio/{k}.mp3' for k in J('aud.json')}|{'music/'+v['f'
 for k,l in J('aud.json').items():
     f=os.path.join(SRC,'audio',k+'.mp3')
     if os.path.exists(f) and max(s+n for _,s,n in l)!=os.path.getsize(f):sys.exit(f'STOP: {k}.mp3 does not match aud.json')
+need|={f'img/a/{k}.webp' for k in J('anim.json')}|{'img/v/'+v['f']+'.mp4' for v in J('live.json').values()}
 m=sorted(need-want);
 if m:sys.exit(f'STOP: missing {m[:8]}')
 def is_core(p):
