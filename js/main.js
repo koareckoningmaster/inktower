@@ -47,7 +47,7 @@ MT.enter=(run,n)=>{run.floor++;if(n==='boss'){run.at={s:'fight',k:'boss',enc:MT.
   if(t==='enemy'||t==='elite')run.at={s:'fight',k:t,enc:MT.pickFight(run,t)};else if(t==='shop')run.at={s:'shop',d:MT.makeShop(run)};else if(t==='chest'){const g=MT.lootGold(run,MT.dice(run,'misc').int(42,53));run.at={s:'chest',rel:[MT.rollRelic(run)],gold:run.relics.some(r=>MT.RELICS[r.id].nogold)?0:g};if(MT.has(run,'key')){let k,i=0;do{k=MT.rollRelic(run)}while(run.at.rel.includes(k)&&i++<9);run.at.rel.push(k)}}else if(t==='rest')run.at={s:'rest'};else if(t==='wall')run.at={s:'wall'};else run.at={s:'event',id:MT.pickEvent(run).id}};
 const ROOM={shop:1,chest:1,rest:1,wall:1,event:1};
 /* what the place itself sounds like, under the music */
-const amb=(run,a)=>MT.A.amb(a.s==='rest'?'fire':a.s==='shop'?'market':a.s==='spirit'||a.s==='chest'?'wind':a.s==='end'?(a.win?'wind':'rain'):['','rain','market','hall'][run.act]);
+const amb=(run,a)=>MT.A.amb(a.s==='rest'?'rest':a.s==='shop'?'shop':a.s==='spirit'?({sp_mountain:'forest',sp_dragonking:'water'}[MT.SPIRITS[run.act].id]||'title'):a.s==='end'?(a.win?'forest':'act1'):a.k==='boss'?({imugi:'water',gumiho:'forest',jangsanbeom:'forest'}[(run.bosses||[])[run.act-1]]||'act'+run.act):'act'+run.act);
 MT.flow=async()=>{const run=MT.run,tok=MT.tok=(MT.tok||0)+1,live=()=>MT.run===run&&MT.tok===tok;
   while(live()){const a=run.at;MT.hud();MT.langUp();amb(run,a);
     if(a.s==='spirit'){await MT.wipe(()=>{$('#room').innerHTML='';MT.stage.clear();return MT.preScene(run,a)});await MT.rm.spirit(run);if(!live())return;run.map=MT.makeMap(run);run.at={s:'map'};MT.saveRun();MT.actCard=1}

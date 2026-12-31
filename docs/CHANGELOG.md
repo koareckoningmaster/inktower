@@ -1,5 +1,13 @@
 # Changelog
 
+## December 31, 2026 · new sound
+
+- Every sound effect is new: 86 sounds with 321 takes, mixed from 44 recordings of paper, wood, silk strings, blades, claws, ink and drums. Nothing is synthesized any more.
+- Every enemy has its own voice. Blows land exactly at the moment of contact, and heavy ones are layered.
+- Right answers are plucked on a silk string and climb a scale while you keep being right.
+- Eight woven backgrounds: rain in the alleys, wind in the market, the empty palace, the fire, the peddler, the mountain, the water, the title.
+- A limiter keeps everything from crackling; music, effects and voices were measured against each other in recorded fights.
+
 ## December 31, 2026 · painted interface
 
 - Every bar, plate, ribbon, ring, scroll and tooltip is painted: health bars, the strip at the top, choice plates with a round picture slot, arrow plates for “go on” and “back”, title ribbons, the turn banners, the map as a real scroll with a paper boat that sails to the next stop.

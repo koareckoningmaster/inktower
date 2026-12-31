@@ -17,6 +17,8 @@ need={'audio/sfx.mp3'}|{f'audio/{k}.mp3' for k in J('aud.json')}|{'music/'+v['f'
 for k,l in J('aud.json').items():
     f=os.path.join(SRC,'audio',k+'.mp3')
     if os.path.exists(f) and max(s+n for _,s,n in l)!=os.path.getsize(f):sys.exit(f'STOP: {k}.mp3 does not match aud.json')
+need|={f'audio/amb_{k}.mp3' for k in ('act1','act2','act3','rest','shop','forest','water','title')}
+if max(s+n for l in J('sfx.json').values() for s,n in l)!=os.path.getsize(os.path.join(SRC,'audio/sfx.mp3')):sys.exit('STOP: sfx.mp3 does not match sfx.json')
 need|={f'img/a/{k}.webp' for k in J('anim.json')}|{'img/v/'+v['f']+'.mp4' for v in J('live.json').values()}
 m=sorted(need-want);
 if m:sys.exit(f'STOP: missing {m[:8]}')

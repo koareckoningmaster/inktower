@@ -18,7 +18,7 @@ A Korean card-battle roguelike for the browser. You climb a tower that erased th
 | Grammar stories, question types, word list | from the [TOPIK II Picture Book](https://github.com/koareckoningmaster/topik) app | see that project |
 | Korean voices | synthesized with Supertonic 3, Supertone Inc. They are not recordings of people. | BigScience Open RAIL-M |
 | Music | made with Suno | |
-| Sound effects | made with Higgsfield and ElevenLabs | |
+| Sound effects | recorded with ElevenLabs (elevenlabs.io), mixed for this game by `tools/sfx/mix.py` | |
 | Pictures | made with ChatGPT, then cut out and colored by hand-written tools | |
 | Fonts | Hahmlet, IBM Plex Sans KR | SIL Open Font License 1.1 |
 | Reading the connect code | jsQR (`lib/jsQR.js`) | Apache License 2.0 |
