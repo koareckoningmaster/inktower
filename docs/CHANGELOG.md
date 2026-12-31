@@ -6,6 +6,7 @@
 - The peddler talks: when you come in, buy, haggle, run out of gold and leave.
 - Draw on the map with a brush to plan your road. Undo and clear are next to it, and the lines are kept with the climb.
 - The three spirits are living paintings now: the mountain spirit strokes his tiger, the grandmother draws her threads, the dragon king's whiskers drift in the water.
+- Drawn moves and living paintings now have exactly the light and color of the still pictures, so nothing jumps when a move begins. The goblin fire is flame all the way.
 - The last page of a climb lists the words you met, the missed ones first. Tap one to hear it.
 - 199 more example sentences with voices: every one of the first 1,500 words has one now.
 - Fixed: aiming a card at most enemies did not show what it would take.

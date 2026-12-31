@@ -58,6 +58,7 @@ The three spirits between the acts are 산신령 (the mountain spirit with the a
 
 - **Drawn clips**: 109 of them, for the hero's twelve moves and for the attack, power move and defeat of all 29 enemies. A key pose from ChatGPT is the first and last picture, Higgsfield draws what happens in between on green, `anim/cel.py` cuts it out and picks the frames that carry the blow. `data/anim.json` says which frame is the hit.
 - **Living paintings**: ten quiet loops (title, campfire, peddler, chest, the three spirits, victory, defeat). `anim/mkscenes.py` writes the orders, `anim/live.py` gives them the game's colors. They fade in over the still painting, so a slow phone simply shows the still.
+- The video service darkens shadows and leaves a green shine on greys. `cel.py` and `live.py` compare the first frame with the picture that was sent and with the still in the game, and undo it frame by frame.
 - **Between rooms** a brush stroke covers the screen. Cards that vanish burn, gold and relics fly to their place, numbers count up.
 - “Light” graphics in the settings switches the videos and most particles off.
 
