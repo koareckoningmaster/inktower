@@ -1,5 +1,6 @@
 # voice.py list.json outdir shard shards [seconds]: Korean voice lines with Supertonic 3 (Supertone, OpenRAIL-M), the way the Hanja app does it:
 # every line is brought to one calm pace whoever says it, yes/no questions are repeated until the voice rises at the end, and all lines are equally loud.
+# The files it writes are final: pack.py only joins them.
 import sys,json,os,re,subprocess,time,numpy as np
 L=json.load(open(sys.argv[1]));out=sys.argv[2];a,n=int(sys.argv[3]),int(sys.argv[4]);T1=time.time()+(float(sys.argv[5]) if len(sys.argv)>5 else 1e9);os.makedirs(out,exist_ok=True)
 from supertonic import TTS
@@ -24,10 +25,12 @@ def rise(x):
     t=f0(x[-int(.9*sr):]);v=t[t>0]
     if len(v)<12:return 1.
     return float(np.median(v[-5:])/(np.median(v[-24:-9]) if len(v)>=24 else np.median(v[:-6])))
-def save(q,x,f):
+def save(q,x,f,fast=1.):
+    """fast: how much quicker than the goal it still is. The model cannot speak slower than this, so the rest is stretched, the pitch stays"""
     i,j=ends(x);x=x[max(0,i-int(.05*sr)):min(len(x),j+int(.13*sr))].copy();pk=float(np.abs(x).max()) or 1;rms=float(np.sqrt((x[np.abs(x)>.01]**2).mean())) or 1;x*=min(.125/rms,.93/pk);k=int(.006*sr);x[:k]*=np.linspace(0,1,k);x[-k:]*=np.linspace(1,0,k)
-    fx=[]
-    if q.get('p',1) and q.get('p',1)!=1:fx.append(f"asetrate={int(sr*q['p'])},aresample={sr},atempo={1/q['p']:.4f}")
+    fx=[];sl=1/min(1.32,fast) if fast>1.04 else 1.;p=q.get('p') or 1
+    if p!=1:fx.append(f"asetrate={int(sr*p)},aresample={sr}")
+    if abs(sl/p-1)>.001:fx.append(f"atempo={sl/p:.4f}")
     if q.get('r'):fx.append(f"apad=pad_dur=0.5,aecho=0.9:0.9:47|83|131:{q['r']*.8:.2f}|{q['r']*.6:.2f}|{q['r']*.4:.2f}")
     r=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(sr),'-ac','1','-i','-',*(['-af',','.join(fx)] if fx else []),'-ar','24000','-ac','1','-c:a','libmp3lame','-b:a','40k','-map_metadata','-1','-write_xing','0','-id3v2_version','0','-f','mp3',f+'.tmp'],input=x.astype('<f4').tobytes())
     if r.returncode==0:os.replace(f+'.tmp',f)
@@ -46,6 +49,6 @@ for q in Q:
             s2=min(1.02,max(.70,s*(g/got)**.8))
             if abs(s2-s)<.012 and not yn:break
             s=s2
-    save(q,best[1],f);R.append(best[2]/g);done+=1
+    save(q,best[1],f,best[2]/g);R.append(best[2]/g/min(1.32,max(1,best[2]/g)) if best[2]/g>1.04 else best[2]/g);done+=1
     if done%50==0:print(a,done,'of',len(Q),round(time.time()-t0),'s pace',round(float(np.median(R)),2),round(float(np.percentile(R,5)),2),round(float(np.percentile(R,95)),2),flush=True)
 print(a,'finished' if all(os.path.exists(f"{out}/{q['k']}.mp3") for q in Q) else 'time up',done,'made',round(time.time()-t0),'s',flush=True)
