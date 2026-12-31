@@ -5,7 +5,7 @@
 1. **Foundation** (written for this game): 46 steps from the last pages of level 1A up to level 2B, 14 listening scenes, 28 short exam items for the boss gates.
 2. **The 50 grammar stories** of the TOPIK app, in the app's order (two series of 25). Each is a ladder from one tiny sentence to a question of real test difficulty.
 3. **The 42 question types** of the TOPIK app, in the app's order: listening, reading and writing types with short ladders. 66 exam-style listening items for the boss gates, 40 idioms, proverbs and culture words, 50 product advertisements.
-4. **3,100 words**: 157 words of level 1A are only checked, not taught; the rest arrive when the lessons need them, then the TOPIK list. Every word has a voice, a meaning, its Chinese root where it has one, and usually a sentence.
+4. **3,100 words**: 157 words of level 1A are only checked, not taught; the rest arrive when the lessons need them, then the TOPIK list. Every word has a voice, a meaning and its Chinese root where it has one. The first 1,500 words in the order of the game, more than a hundred days of play, also have an example sentence with a voice; after that about half of them do.
 
 New material is measured per day (settings), reviews use growing gaps, and a word or ladder that was missed comes back the next day. The order for a word is: meaning → by ear → the other way round → spelling → in a sentence.
 
@@ -15,7 +15,7 @@ The grammar stories, question types, exam items, idioms, advertisements and the 
 
 ## The check of December 31, 2026
 
-Every line was read again: 46 + 14 + 50 + 42 ladders, all exam items, 40 phrases, 50 advertisements, 3,100 words with meanings and roots, all examples, about 5,200 tap meanings, every card, relic, item, status, event, enemy, engraving and menu text. `build/truth.js` played every card, item and engraving once and the printed numbers were compared with what happened.
+Every line was read again: 46 + 14 + 50 + 42 ladders, all exam items, 40 phrases, 50 advertisements, 3,100 words with meanings and roots, all examples, about 5,500 tap meanings, every card, relic, item, status, event, enemy, engraving and menu text. `build/truth.js` played every card, item and engraving once and the printed numbers were compared with what happened.
 
 Corrected (script `build/fix/fix1.js`, `fix2.js`):
 
@@ -29,6 +29,8 @@ Corrected (script `build/fix/fix1.js`, `fix2.js`):
 - Two glosses said “she” for a man, two translations were comments instead of translations, one line had a doubled honorific.
 - Every answer choice now shows its meaning after you answer. Before, the meanings were missing on the test-level steps, or shown early and gave the answer away.
 - 122 basic words that had no example sentence got one with a voice, and about 940 words inside example sentences got a tap meaning.
+
+- Later the same day 199 more sentences for the words after the beginner list (`fix/ex3.txt`, `fix3.js`), with 286 tap meanings.
 
 **Not done:** no native speaker has read the text written for this game. The voices are synthetic. If a sentence sounds odd to a teacher, the teacher is right.
 

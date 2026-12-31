@@ -48,12 +48,28 @@ The three spirits between the acts are 산신령 (the mountain spirit with the a
 ## Picture rules
 
 - Everything is drawn as ink on paper: brush line, dry strokes, splatter. Particles come from one painted sheet, no soft circles or sparkles from another style.
-- One accent color per creature, applied through a mask on the accent parts only (`art.json`, `tone`).
+- One accent color per creature, applied through a mask on the accent parts only (`art.json`, `tone`). `gpt/tint.py` finds true red paint and changes its hue; skin, wood, paper and shadow stay as painted.
 - Fighters have feet on the arena floor; `art.json` stores where the feet are.
+- Dark things close to the eye (ropes, reeds, beams) stand in front of every arena, `stage.front()`.
+- Bars, plates, ribbons, scrolls and tooltips are painted parts, cut by `gpt/p3fx.py ui`. Text on them is bone white with an ink edge.
 - Pictures are ordered in packs from ChatGPT. The prompts and the scripts that cut out, color and pack them are on the `source` branch.
+
+## Motion
+
+- **Drawn clips**: 109 of them, for the hero's twelve moves and for the attack, power move and defeat of all 29 enemies. A key pose from ChatGPT is the first and last picture, Higgsfield draws what happens in between on green, `anim/cel.py` cuts it out and picks the frames that carry the blow. `data/anim.json` says which frame is the hit.
+- **Living paintings**: ten quiet loops (title, campfire, peddler, chest, the three spirits, victory, defeat). `anim/mkscenes.py` writes the orders, `anim/live.py` gives them the game's colors. They fade in over the still painting, so a slow phone simply shows the still.
+- **Between rooms** a brush stroke covers the screen. Cards that vanish burn, gold and relics fly to their place, numbers count up.
+- “Light” graphics in the settings switches the videos and most particles off.
 
 ## Sound rules
 
-- Recorded or carefully layered sounds only. Nothing clicky or synthetic. Paper, wood, metal type, ink, drum, bell and breath are the materials.
-- Music: 가야금, 거문고, 피리, 장구, 징 over dark slow electronics. Six battle songs an act or as many as there are, played in full, about eight seconds of blend between them.
+- Every effect is a recording or layered from recordings (`sfx/mix.py`: 86 sounds, 321 takes, so nothing repeats exactly). Paper, wood, metal type, ink, drum, bell and breath are the materials. Each enemy has a voice of its own (`VOICE` in `battle.js`).
+- Right answers climb a five-tone scale while the streak lasts. That is the only sound that is allowed to be a tune.
+- Eight backgrounds (rain, market, palace, fire, forest, water…) lie under the music (`sfx/amb.py`).
+- Music: 30 songs in 13 pools, 가야금, 거문고, 피리, 장구, 징 over dark slow electronics. A song plays to its last note and then blends into the next one of its pool; after an elite or a shop the song before goes on where it stopped.
 - Voices always win: music ducks while Korean is spoken.
+- The story is spoken. `build/story.js` collects every line from the game code and gives it a speaker; `MT.tell` in `ui.js` plays it and lights up the line. **After changing a story line, run `build/voices.sh`**, or the new line stays silent.
+
+## Comfort
+
+What Slay the Spire players expect and what is here: damage preview on the health bar with a cross when it is enough, the sum of what will hit you, marks when a status is applied, ticks down or wears off, tips on everything, the three card piles with explanations, turn counter, “show carved” in every card list, drawing on the map, fast modes, saved sign, last 24 climbs with their decks, keyboard keys. Nothing happens on a slip of the finger: a card has to leave the hand first.

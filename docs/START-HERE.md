@@ -35,7 +35,7 @@ The site is the `main` branch, served by GitHub Pages from the root folder. Ther
 | `js/audio.js` | music, voices, sounds |
 | `js/cloud.js` | saves shared between devices through a secret gist on the player's own account |
 | `js/offline.js`, `sw.js` | install, offline use, updates |
-| `data/study.json` | all study content · `aud.json` where each voice clip sits in `audio/*.mp3` · `art.json` picture lists and accent colors · `songs.json` · `sfx.json` |
+| `data/study.json` | all study content · `aud.json` where each voice clip sits in `audio/*.mp3` · `art.json` picture lists and accent colors · `songs.json` · `sfx.json` · `lines.json` which voice clip belongs to which story line · `anim.json` drawn clips · `live.json` living paintings |
 
 `sw.js` is written by `tools/site/mksite.py`. Never edit it by hand, and always run that script after changing any file, or devices will not notice the update. A new version waits until the title screen, so nobody loses a fight to it.
 
@@ -43,13 +43,28 @@ The working files (study sources, original pictures, music and sound originals, 
 
 ## Working on it
 
+Get the working files with `git fetch origin source && git worktree add ../source source`. Its README says how to turn the stored originals back into the folders that the scripts expect.
+
 ```
 python3 -m http.server 8123            # in the game folder, then open localhost:8123
 node build/truth.js cards              # plays every card once and prints what it really does next to what it says
 node build/cards_test.js               # every card with every engraving: nothing may get stuck
 node build/bot.js 80 .75 skill=.5 v=1  # 80 whole climbs by a robot that gets 75% right
 node build/course.js 130 .75           # 100 days of study at 130 questions a day
-site/push.sh "what changed"            # build and publish
+bash build/voices.sh                   # after any change to a Korean line: records, packs, rebuilds the sounds
+python3 sfx/mix.py                     # after a change to a sound recipe
+bash site/push.sh "what changed"       # checks the code, builds and publishes
 ```
 
-The `t/` folder on `source` has the browser robots (Playwright): they play in a real browser and take pictures on a computer, a tablet and a phone.
+The `t/` folder has the browser robots (Playwright). They play in a real browser and take pictures on a computer, a tablet and a phone:
+
+| Robot | What it is for |
+|---|---|
+| `auto.py size seconds seed act` | plays very fast by calling the game directly: finds errors and dead ends |
+| `hand.py size seconds seed act` | plays with a real pointer, taps, drags, hovers and keys: finds what the fast one cannot |
+| `view.py size name act:enemies:kind mode` | one picture of a fight (plain, hover, aim, tip, end) |
+| `rooms.py size room[:act] …` | one picture of any room, page or question |
+| `film.py`, `dom.py`, `chest.py` | a strip of pictures of a movement |
+| `rec.py`, `mus.py` | record what comes out of the speakers, and check that songs play to the end |
+
+**A mistake that only shows while a finger drags a card is invisible to a robot that calls functions.** Run `hand.py` before every push, and let `push.sh` check for undefined names.

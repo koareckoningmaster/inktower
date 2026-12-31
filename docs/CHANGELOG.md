@@ -5,6 +5,10 @@
 - Every line of the story is spoken: the spirits, the narrator, the peddler, the hero's memories and all events (89 lines, each speaker with a voice of its own). The line being read lights up, and a button plays it again.
 - The peddler talks: when you come in, buy, haggle, run out of gold and leave.
 - Draw on the map with a brush to plan your road. Undo and clear are next to it, and the lines are kept with the climb.
+- The three spirits are living paintings now: the mountain spirit strokes his tiger, the grandmother draws her threads, the dragon king's whiskers drift in the water.
+- The last page of a climb lists the words you met, the missed ones first. Tap one to hear it.
+- 199 more example sentences with voices: every one of the first 1,500 words has one now.
+- Fixed: aiming a card at most enemies did not show what it would take.
 - “Show carved” in every card list shows what each card would become.
 - A record of the last 24 climbs with who ended them, the relics and the deck. It is shared between devices.
 - The End turn button counts the turns and, under the mouse, says how many cards you can still play and how many sentences are left. The three card piles explain themselves.

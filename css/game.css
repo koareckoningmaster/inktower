@@ -372,3 +372,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .saved{background:#0d0a0bcc;border-radius:99px;padding:.35em .95em}
 #map .penb path{stroke:currentColor;opacity:1}
 .short .rlog{grid-template-columns:1fr}.short .ev .ttl small,.short .spp .ttl small{font-size:.56em}
+/* the last page: numbers on the left, words on the right */
+.endp .metw{background:#0c090ac9;border:1px solid #6d5a5680;border-radius:4px;padding:.7em .9em .9em}.endp .metw em{text-align:center;font-size:max(14px,calc(var(--u)*18))}.endp .metw em small{display:block;font-size:.8em;margin-top:.15em}
+#app:not(.tall):not(.short) .endp.ww{width:min(94vw,calc(var(--u)*1240));display:grid;grid-template-columns:1.05fr 1fr;gap:calc(var(--u)*20) calc(var(--u)*24);align-items:stretch}#app:not(.tall):not(.short) .endp.ww>.ttl,#app:not(.tall):not(.short) .endp.ww>.act{grid-column:1/-1}#app:not(.tall):not(.short) .endp.ww>.rows,#app:not(.tall):not(.short) .endp.ww>.opn{grid-column:1}#app:not(.tall):not(.short) .endp.ww>.metw{grid-column:2;grid-row:2/4;justify-content:center;gap:.8em}#app:not(.tall):not(.short) .endp.ww>.metw>div{gap:9px 10px}
+.tall .endp{gap:14px}.tall .endp .metw{padding:.5em .5em .7em}.short .endp .metw{background:none;border:0;padding:0}.short .endp .metw em{display:none}
+.short.endst #rel,.tall.endst #rel,.tall.endst #pots{display:none}
