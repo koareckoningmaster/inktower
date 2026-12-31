@@ -332,7 +332,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .card .nm{color:#fff4e4;text-shadow:0 0 .06em #0d0809,.05em .05em 0 #0d0809,-.05em .05em 0 #0d0809,.05em -.05em 0 #0d0809,-.05em -.05em 0 #0d0809,.07em 0 0 #0d0809,-.07em 0 0 #0d0809,0 .07em 0 #0d0809,0 -.07em 0 #0d0809,0 .1em .2em #000;margin-top:-.07em}
 .card.up1 .nm{color:#ffdc7a}
 .tall .nd.nx::after{inset:-17%}
-.short .li{--rh:52px;--md:46px;padding:.2em 28px .24em 28px;font-size:14px;gap:.7em}.short .li:has(.md){padding-left:20px}.short .li .md .i{font-size:25px}.short .li small{font-size:.86em}.short .li.st{row-gap:0;line-height:1.25}.short .foe .who{display:none}
+.short .li{--rh:52px;--md:46px;padding:.52em 28px .6em 28px;font-size:14px;gap:.7em}.short .lis{gap:3px}.short .li:has(.md){padding-left:20px}.short .li .md .i{font-size:25px}.short .li small{font-size:.86em}.short .li.st{row-gap:0;line-height:1.25}.short .foe .who{display:none}
 .short #top .mid small{display:none}.short #top .mid b{font-size:15px}
 .short .ev .bd{gap:5px}.short .ev .tx1{font-size:14.5px}.short .ev .ttl{font-size:21px}.short .ev .ttl small{display:inline;margin-left:.6em}.short .ev .lis{gap:4px}
 /* the screen changes under five strokes of a big brush */
@@ -371,3 +371,4 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .penb{display:flex;align-items:center;gap:.5em;border:0;border-radius:99px;background:#17100fdd;color:var(--bone);box-shadow:0 0 0 1px #8d7b7088,0 6px 16px #000a;font:600 max(13px,calc(var(--u)*17))/1.1 var(--sans);padding:.35em 1em .35em .5em;cursor:pointer;transition:background .15s}.penb .ic,.penb .i{font-size:max(26px,calc(var(--u)*36));line-height:0}.penb small{display:block;font-weight:400;font-size:.78em;color:var(--dust)}.penb:hover{background:#3a1a1c}.penb.on{background:var(--blood);box-shadow:0 0 0 2px #e2a59d,0 6px 16px #000a}.penb.s{padding:.55em .9em}#map .penb svg{position:static;width:1.15em;height:1.15em}.penb[hidden]{display:none}
 .saved{background:#0d0a0bcc;border-radius:99px;padding:.35em .95em}
 #map .penb path{stroke:currentColor;opacity:1}
+.short .rlog{grid-template-columns:1fr}.short .ev .ttl small,.short .spp .ttl small{font-size:.56em}
