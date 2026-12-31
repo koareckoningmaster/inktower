@@ -218,3 +218,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hw{margin:.8em 0 .4em;padding-left:1.4em;line-height:1.65}.hw li{margin:.25em 0}
 .off1{display:grid;gap:.4em;align-content:center;flex:1;min-width:0}.off1 .btn{justify-self:start}
 .tpk .op{width:100%;text-align:left}.tpk .op.on{border-color:#8f2430}
+
+/* the name of the song that begins */
+#song{position:absolute;right:calc(var(--u)*26 + env(safe-area-inset-right));top:calc(var(--u)*76 + env(safe-area-inset-top));z-index:30;pointer-events:none;display:flex;align-items:baseline;gap:.5em;color:#e9dfd0;font-size:max(12px,calc(var(--u)*17));text-shadow:0 1px 3px #000,0 0 12px #000;opacity:0;animation:song 6s ease both}
+#song i{font-style:normal;color:#d8434a}#song b{font-family:Hahmlet,serif;font-weight:800}#song small{opacity:.78}
+@keyframes song{0%{opacity:0;transform:translateX(16px)}10%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateX(-6px)}}
+.tall #song{right:auto;left:50%;top:calc(var(--relh) + env(safe-area-inset-top) + 6px);translate:-50% 0;white-space:nowrap}

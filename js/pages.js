@@ -18,7 +18,7 @@ MT.newPages=(a,b)=>MT.MEM.filter(m=>m.at>a&&m.at<=b);
 MT.lockedCards=()=>{const p=box().meta.pts||0,s=new Set();for(const m of MT.MEM)if(m.at>p)m.cards.forEach(c=>s.add(c));return s};
 
 /* ================= title ================= */
-MT.title=async()=>{MT.run=null;MT.hud(1);MT.A.music('title');MT.A.amb('wind');MT.langUp(1);const r=room();const S0=MT.stage;S0.units=[];S0.air={k:'paper',n:6};S0.bg.fx=null;S0.bg.fy=null;await MT.setScene('style_key',0,0);S0.air={k:'paper',n:6};S0.cam.z=1;r.innerHTML='';const d=MT.day.left();const p=el('div','tt');
+MT.title=async()=>{MT.run=null;MT.hud(1);MT.A.soft(1);MT.A.music('title');MT.A.amb('wind');MT.langUp(1);const r=room();const S0=MT.stage;S0.units=[];S0.air={k:'paper',n:6};S0.bg.fx=null;S0.bg.fy=null;await MT.setScene('style_key',0,0);S0.air={k:'paper',n:6};S0.cam.z=1;r.innerHTML='';const d=MT.day.left();const p=el('div','tt');
   p.innerHTML=`<div class="lg1"><b>묵탑</b><small>Ink Tower</small></div>`;r.append(p);if(d>=0)p.append(el('div','dday',`<b>D-${d||'DAY'}</b><span>시험까지 ${d}일<small>${d} days until TOPIK II, April 10</small></span>`));
   const m=el('div','menu');p.append(m);const add=(k,e,f,c)=>{const b=el('button','mi '+(c||''),`<b>${k}</b><small>${e}</small>`);b.onclick=()=>{MT.A.unlock();fx('click');f()};m.append(b);return b};const sv=box().run;
   if(sv&&sv.at){const A=MT.ENC[sv.act];const go=add('이어서 오르기',`Continue · Act ${sv.act}, floor ${sv.floor} · ${sv.hp}/${sv.maxHp} HP`,async()=>{if(go.w)return;go.w=1;/* another device may have climbed further: hear from it first */await MT.C.ready();const v=box().run;if(!v||!v.at)return MT.title();MT.run=v;MT.hud(1);MT.flow()},'big')}
