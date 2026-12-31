@@ -1,0 +1,12 @@
+﻿SAVE AS: potions.png
+SIZE: 1024×1024 (square)
+ATTACH: guides/palette.png, style_key.png, guides/grid_16_icons.png
+FOR: Potion and item icons
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image with 16 small object icons in an exact grid, 4 across and 4 down, evenly spaced on a flat solid black background, every object centered in its own cell, same scale, clear silhouette with a thin bone-white edge light, blank labels. In reading order: 1 box of cold medicine pills, 2 small bottle of digestive medicine, 3 eye-drop bottle, 4 milk carton, 5 juice bottle, 6 pack of chewing gum, 7 bar of soap with bubbles, 8 perfume bottle, 9 shampoo bottle, 10 tube of black hair dye, 11 detergent jug, 12 toothpaste tube, 13 toilet paper roll, 14 rolled-up blank newspaper, 15 loaf of bread, 16 thermometer.
+
+Size: 1024×1024 (square). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

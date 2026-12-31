@@ -1,0 +1,40 @@
+INK TOWER: MUSIC PROMPTS FOR SUNO
+
+Turn on Instrumental for every track. Make 2 takes and send me the one you like (mp3 or wav, any name).
+Paste the line after "Style" into Suno's style box. Leave the lyrics empty.
+
+1. title (2 to 3 min)
+Style: dark cinematic Korean folk, solo geomungo and gayageum, low haegeum drone, distant buk drum, sparse, lonely, cold night air, slow 60 bpm, instrumental, no vocals
+
+2. act 1 fight, the drowned alleys (2 to 3 min, steady so it can loop)
+Style: dark Korean industrial hip hop, geomungo riff, janggu and buk percussion, distorted sub bass, dripping water textures, tense, gritty, 88 bpm, instrumental, no vocals
+
+3. act 2 fight, the severed market (2 to 3 min, steady)
+Style: underground Korean rock and trip hop, detuned electric guitar, kkwaenggwari cymbals, samulnori rhythm, dirty bass, restless night market, 96 bpm, instrumental, no vocals
+
+4. act 3 fight, the wordless palace (2 to 3 min, steady)
+Style: Korean court music turned dark, piri and haegeum in long notes, huge slow drums, reversed bells, cold choir pad without words, 72 bpm, instrumental
+
+5. elite fight (2 min, steady)
+Style: aggressive samulnori drums, distorted geomungo, industrial noise, fast and dangerous, 120 bpm, instrumental, no vocals
+
+6. boss fight (3 min, steady)
+Style: epic dark Korean metal and samulnori, taepyeongso lead, double drums, heavy guitar, dramatic breaks, 132 bpm, instrumental, no vocals
+
+7. final boss, the king of silence (3 to 4 min)
+Style: massive dark orchestral Korean ritual music, taepyeongso, choir without words, sudden silences, crushing drums, 100 bpm, instrumental
+
+8. map and rest (2 to 3 min)
+Style: quiet Korean ambient, soft gayageum, crackling fire, wind, warm low pad, gentle and sad, 55 bpm, instrumental, no vocals
+
+9. peddler's shop (2 min)
+Style: playful minor-key Korean folk, danso flute, wood blocks, plucked gayageum, sly and mysterious, 80 bpm, instrumental, no vocals
+
+10. spirit and story (2 min)
+Style: ethereal gugak ambient, singing bowls, haegeum, slow breathing pads, holy and strange, instrumental, no vocals
+
+11. victory (20 to 30 seconds)
+Style: triumphant Korean drums and taepyeongso fanfare, short, instrumental
+
+12. defeat (15 to 20 seconds)
+Style: single low haegeum falling into silence, one deep drum, short, instrumental

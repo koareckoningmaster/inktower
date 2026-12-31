@@ -1,0 +1,24 @@
+﻿INK TOWER ART PACK 3 (123 images)
+
+HOW TO USE IT
+1. Open the ChatGPT chat that made pack 2, or a new one, and upload this whole zip.
+2. Paste the text from "PASTE THIS FIRST.txt" and send it.
+3. Send me each finished zip whenever you like, in any order. The game uses whatever has arrived.
+
+THE FOLDERS, MOST USEFUL FIRST
+1 Before the blow: 29 images
+2 Being hit: 29 images
+3 Hero, more moves: 6 images
+4 Hero effects: 12 images
+5 Enemy effects: 14 images
+6 Loose pieces: 11 images
+7 Front layers: 8 images
+8 Interface: 14 images
+
+1 to 3 give every fighter a wind-up and a hit pose, so attacks have real weight.
+4 to 6 are the painted effects and the loose pieces they throw around, with several versions so nothing looks repeated.
+7 is dark scenery close to the camera, for depth. 8 is the painted interface.
+You can stop after any folder.
+
+IF CHATGPT DRIFTS
+Attach the reference images again and paste that one prompt file. Every file works on its own.

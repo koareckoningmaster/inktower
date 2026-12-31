@@ -1,0 +1,24 @@
+﻿SAVE AS: words_11.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/style_key.png, refs/cards_08.png
+FOR: Word pictures 11 of 18
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One image split into 12 equal panels, 4 across and 3 down, with thin plain black gaps. Each panel is one small picture that explains one word at a glance. Everyday life in Korea today, ordinary people in modern clothes (not the hero), one clear subject in the center, drawn in the same ink style as the attached images. No text, no letters, no numbers, no signs with writing. In reading order:
+1) one large peony flower in full bloom
+2) a seedling, a young plant and a tall plant side by side
+3) a student at a desk with cold coffee as the sun comes up behind, eyes red
+4) a green plant in a clay pot on a windowsill
+5) two umbrellas side by side, one broken, one good; a hand takes the good one
+6) an ice cube melting in a hot pan within seconds
+7) a jar of coins next to three envelopes the money must be split into
+8) a blanket too short to cover both head and feet
+9) a smiling salesman hiding a brick inside a gift box
+10) a mechanic handing a long blank bill to a shocked car owner
+11) a pizza with most slices taken, the last pieces left
+12) a full rice bowl and a satisfied person leaning back
+
+Size: 1536×1024 (landscape).

@@ -1,0 +1,10 @@
+/* fix2.js: a sentence for every basic word that had none, and for words whose old sentence was wrong. Runs after fix1.js; safe to run twice. */
+const fs=require('fs'),P=__dirname+'/../study.json';const D=JSON.parse(fs.readFileSync(P,'utf8'));const T=JSON.parse(fs.readFileSync(__dirname+'/../tts1.json','utf8'));const say=JSON.parse(fs.readFileSync(__dirname+'/voice.json','utf8')).map(x=>({...x}));let n=0,k=0;
+const V=['F5','M4','F1','M1','F3'];
+for(const l of fs.readFileSync(__dirname+'/ex.txt','utf8').split('\n')){if(!l.trim())continue;const [w,ko,en,hl]=l.split('|');const o=D.w.find(z=>z.l===w);if(!o)throw Error('no word '+w);if(!ko.includes(hl))throw Error('hl '+l);const key='sx_b'+String(k).padStart(3,'0');o.ex=[ko,en,key,hl];say.push({k:key,t:ko,v:V[k%5]});k++;n++}
+const have=new Set(T.map(t=>t.k));for(const s of say)if(!have.has(s.k))T.push(s);
+fs.writeFileSync(__dirname+'/../tts1.json',JSON.stringify(T));fs.writeFileSync(__dirname+'/voice2.json',JSON.stringify(say));fs.writeFileSync(P,JSON.stringify(D));console.log('sentences',n,'voices to make',say.length);
+/* tap meanings for the words in those sentences (a gloss that is already there stays) */
+{const D=JSON.parse(fs.readFileSync(P,'utf8'));let g=0;for(const l of fs.readFileSync(__dirname+'/gl.txt','utf8').split('\n')){const i=l.indexOf('=');if(i<1)continue;const a=l.slice(0,i).trim(),b=l.slice(i+1).trim();if(!D.gl[a]){D.gl[a]=b;g++}}fs.writeFileSync(P,JSON.stringify(D));console.log('new tap meanings',g)}
+/* and for the words of all the older sentences: known noun + particle (autogl.js), the rest by hand (gl2.txt, which wins) */
+{const D=JSON.parse(fs.readFileSync(P,'utf8'));let g=0;const A=fs.existsSync(__dirname+'/auto.json')?JSON.parse(fs.readFileSync(__dirname+'/auto.json','utf8')):{};const H={};for(const l of fs.readFileSync(__dirname+'/gl2.txt','utf8').split('\n')){const i=l.indexOf('=');if(i>0)H[l.slice(0,i).trim()]=l.slice(i+1).trim()}for(const o of [H,A])for(const a in o)if(!D.gl[a]){D.gl[a]=o[a];g++}fs.writeFileSync(P,JSON.stringify(D));console.log('older sentences: new tap meanings',g,'· all',Object.keys(D.gl).length)}

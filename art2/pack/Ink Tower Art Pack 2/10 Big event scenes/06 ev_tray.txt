@@ -1,0 +1,12 @@
+﻿SAVE AS: ev_tray.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/events_2.png
+FOR: Event: 빈 활자판
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One full-size illustration, not split into panels. Redraw panel 2: the empty wooden type tray under a single lamp, one block missing. Same scene, same mood and same style as in the attached sheet, with much more depth and detail, filling the whole picture. The subject sits in the left two thirds, the right third is darker and calmer.
+
+Size: 1536×1024 (landscape).

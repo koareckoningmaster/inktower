@@ -1,0 +1,12 @@
+﻿SAVE AS: app_icon.png
+SIZE: 1024×1024 (square)
+ATTACH: refs/hero_portrait.png, refs/style_key.png
+FOR: App icon
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: A bold app icon, square, filling the picture edge to edge: only the wide broken black gat hat and the bone-white mouth cloth of the hero, front view, on solid blood red, a single drop of black ink falling from the brim. Very simple shapes that still read when tiny.
+
+Size: 1024×1024 (square).

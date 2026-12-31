@@ -1,0 +1,12 @@
+﻿SAVE AS: pt_ground.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/fx_burst.png, refs/fx_soak.png
+FOR: Pieces: marks on the ground
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Eight separate marks lying flat on the ground, seen from the side at a low angle, so each one is a wide flat oval. 2 across and 4 down on a flat pure black background, clear space between them, nothing cropped. The same hand-inked look as the attached sheets, bone-white and gray. In reading order: 1 a splash of ink, 2 a bigger splash with long arms, 3 a ring of brush strokes, 4 a cracked patch of ground, 5 a puddle with ripples, 6 a scorched patch with embers, 7 a square seal print seen flat, 8 a dust ring.
+
+Size: 1536×1024 (landscape).

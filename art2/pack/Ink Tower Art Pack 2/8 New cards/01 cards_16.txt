@@ -1,0 +1,18 @@
+﻿SAVE AS: cards_16.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/cards_01.png, refs/cards_13.png
+FOR: Card pictures 16
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One image split into 6 equal panels, 3 across and 2 down, with thin plain black gaps, the same style as the attached card pictures. Each panel is its own separate illustration with one clear subject in the center, readable at the size of a playing card. No text. In reading order:
+1) a closed mouth with a heavy iron padlock hanging from the lips
+2) a proud person with chin up, looking down past a row of offered gifts, eyes drawn high above on a tall pole
+3) a worried face bent over a table, huge drops of sweat falling into a bowl
+4) a cheated customer with a gourd bowl pulled down over the head, coins pouring out of the sleeve
+5) a hungry hand reaching for steaming rice cakes that are only painted on a hanging scroll
+6) two people facing each other across a small bridge, a gentle ribbon of breath passing both ways
+
+Size: 1536×1024 (landscape).

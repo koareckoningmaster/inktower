@@ -1,0 +1,14 @@
+﻿This is pack 2 for my game Ink Tower (묵탑). You already made pack 1 (the V3 set) and I love it. The attached zip has STYLE.txt, shot_list.csv, one prompt file per image in ten numbered folders, and a "refs" folder with your own V3 images.
+
+Please work like this:
+
+1. Unzip it and read STYLE.txt and shot_list.csv.
+2. The look is locked. Do not change it. For every image, open the reference files named on its ATTACH line first and match them exactly.
+3. Make every image in shot_list.csv, in order, with the prompt text word for word, at the size it gives, with a real transparent background where the list says yes.
+4. Folders 1, 2 and 4 are for animation. The character must be the SAME one as in its reference: same face, clothes, colors, weapon and line work, facing the same way, same body size, feet on the same line. Only the pose changes. Nothing may be cropped. Leave a clear margin on every side.
+5. Folder 3 is animation too: six frames of one effect per sheet, in order, centered in each panel, on flat pure black.
+6. Never put letters, numbers or Hangul in any image. The game adds all text itself.
+7. Everything must read as Korean. If anything looks Japanese or Chinese, redo it before you go on.
+8. When a folder is finished, give me a zip of it, with every file named exactly as in shot_list.csv. Then go on with the next folder.
+
+Start with folder 1.

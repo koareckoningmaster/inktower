@@ -1,0 +1,13 @@
+﻿SAVE AS: hero_idle.png
+SIZE: 1024×1536 (portrait)
+BACKGROUND: transparent PNG
+ATTACH: guides/palette.png, style_key.png, guides/figure_facing_right.png
+FOR: Hero: 무명, the Nameless (standing)
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: The hero, a lean young Korean engraver who has lost their name. One full-body figure, complete with margin on every side, facing RIGHT, relaxed but dangerous fighting stance. Upper face lost in the shadow of a wide black gat hat with a broken brim; mouth covered by a strip of blank white cotton. Long asymmetrical black durumagi overcoat cut like avant-garde streetwear: raw hems, buckled straps, oxblood lining, wide cropped trousers, heavy black boots. A long straight single-edged carving blade with a cloth-wrapped handle, dripping ink. A row of small blank wooden type blocks hangs on the belt. Transparent background (PNG), no ground, no cast shadow.
+
+Size: 1024×1536 (portrait). Transparent background PNG. Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

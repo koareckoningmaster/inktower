@@ -1,0 +1,16 @@
+﻿SAVE AS: events_3.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/grid_4_scenes.png
+FOR: Event scenes 3
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image split into 4 equal panels, 2 across and 2 down, with thin plain black gaps. Each panel is its own separate scene. In reading order:
+1) an empty old subway car with open doors standing in a flooded hanok alley
+2) a tiny fortune teller’s room full of candles and hanging red cloth
+3) an old black sewing machine with a half-finished black coat on it
+4) a dark stone wall covered with carved but unreadable worn grooves, a torch in front
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

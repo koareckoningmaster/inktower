@@ -1,0 +1,12 @@
+﻿SAVE AS: ui2_nodes.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/icons_map.png, refs/fx_guard.png
+FOR: Map marks
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Eight round marks for a map in an exact grid, 4 across and 2 down, evenly spaced on a flat pure black background: 1 a thin rough circle of black ink with a pale rim, 2 the same circle in bright blood red, 3 the circle painted twice, thick and wild, 4 a red X crossed out with a brush, 5 a small paper boat-shaped marker standing for the player, 6 a ring of small flames, 7 a glowing bone-white ring, 8 a red wax seal, blank.
+
+Size: 1536×1024 (landscape).

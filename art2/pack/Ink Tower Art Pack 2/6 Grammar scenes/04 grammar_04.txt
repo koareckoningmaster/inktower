@@ -1,0 +1,16 @@
+﻿SAVE AS: grammar_04.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/style_key.png, refs/events_2.png
+FOR: Grammar pictures 04 of 13
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One image split into 4 equal panels, 2 across and 2 down, with thin plain black gaps. Each panel is its own separate scene. Everyday life in Korea today, ordinary people in modern clothes (not the hero), drawn in the same ink style as the attached images. Every scene must be understood at a glance, even as a small picture. No text, no letters, no numbers, no signs with writing. In reading order:
+1) a woman looking at a shopping street packed with people, tilting her head and guessing why
+2) the same student twice: on the left studying hard late at night, on the right jumping for joy with an exam paper
+3) a person in front of an open closet, holding one coat in each hand, completely unable to choose
+4) a driver singing along to music with headphones-style notes drawn as plain curls, both hands on the wheel
+
+Size: 1536×1024 (landscape).

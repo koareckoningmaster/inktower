@@ -1,0 +1,24 @@
+﻿SAVE AS: words_01.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/style_key.png, refs/cards_08.png
+FOR: Word pictures 01 of 18
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One image split into 12 equal panels, 4 across and 3 down, with thin plain black gaps. Each panel is one small picture that explains one word at a glance. Everyday life in Korea today, ordinary people in modern clothes (not the hero), one clear subject in the center, drawn in the same ink style as the attached images. No text, no letters, no numbers, no signs with writing. In reading order:
+1) a child with a school bag waving goodbye at the front door, a small curved arrow-shaped path leading out and back home
+2) a person with outstretched hand watching the last ice cream scoop fall to the ground, sad little smile
+3) a phone at an ear and a hand putting a small reserved tent card on an empty restaurant table, card blank
+4) a detective-like person looking closely at the ground with a big magnifying glass
+5) three stepping stones in a row, a foot leaving the first and reaching for the second
+6) a letter arriving with one hand and a second letter being sent back with the other
+7) a person lying flat on their back on a floor mattress, arms relaxed
+8) a technician with a flashlight and clipboard checking a machine
+9) open elevator doors with people standing inside
+10) a big round water tank on a building roof
+11) water running freely from an open tap and flowing away down a drain
+12) a person squeezed into a tiny uncomfortable chair, knees at the chin
+
+Size: 1536×1024 (landscape).

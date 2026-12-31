@@ -1,0 +1,12 @@
+﻿SAVE AS: ex_water.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/fx_cut.png, refs/fx_burst.png
+FOR: Effect: black water slam
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Six frames of ONE short effect, like an animation strip: 6 equal panels, 3 across and 2 down, no lines between them. Read left to right, top row first. Every frame is centered in its own panel at the same scale and fills most of the panel, nothing touches the panel edges. Flat pure black background everywhere. Bone-white and gray ink with a few blood-red specks, exactly the same brush look as the attached effect sheets. 1 a small swell, 2 a wave curling up, 3 the wave crashing down with claws of foam, 4 a wide splash, 5 drops, 6 ripples.
+
+Size: 1536×1024 (landscape).

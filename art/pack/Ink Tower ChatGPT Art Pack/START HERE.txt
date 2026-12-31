@@ -1,0 +1,17 @@
+﻿INK TOWER ART PACK (77 images)
+
+HOW TO USE IT
+1. Open a new ChatGPT chat and upload this whole zip.
+2. Paste the text from "PASTE THIS FIRST.txt" and send it.
+3. Redo style_key until you love it. Everything else copies its look.
+4. Then keep saying "next".
+
+IF CHATGPT FORGETS THE STYLE
+Attach style_key.png again and paste the next prompt from its own .txt file. Every prompt file works on its own.
+
+WHICH ONES MATTER MOST
+Folder 1 changes the whole game (12 images). Then 2, 3, 4 and 5.
+You can stop after any folder. The game uses stand-in art for anything missing.
+
+SENDING THEM BACK
+Drop the images or ChatGPT's zips into our chat, in any order. Exact file names help, but I can sort them if they get lost.

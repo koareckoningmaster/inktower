@@ -1,0 +1,12 @@
+﻿SAVE AS: ui2_options.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/ui_buttons.png, refs/frame_nacre.png
+FOR: Choice plates
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Four empty wide plates stacked one above the other with even gaps on a flat pure black background, all the same size and shape, perfectly straight front view, for lines of text in a game menu: long black lacquer plates, a round empty socket for an icon at the left end, a thin inlaid line of mother-of-pearl, a small metal tip at the right end. From top to bottom: 1 resting, 2 lit from inside with warm oxblood light and bright edges, 3 pressed in and darker, 4 gray, cracked and dusty. Completely blank.
+
+Size: 1536×1024 (landscape).

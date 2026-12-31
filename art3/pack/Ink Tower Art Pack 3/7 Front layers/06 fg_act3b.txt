@@ -1,0 +1,13 @@
+﻿SAVE AS: fg_act3b.png
+SIZE: 1536×1024 (landscape)
+BACKGROUND: transparent PNG
+ATTACH: refs/bg_act3.png
+FOR: Front layer: royal library
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: A picture frame of dark foreground objects for the front of a stage, very close to the viewer, almost black silhouettes with a thin cold rim light. Objects only along the left edge, the right edge and the top edge. The whole middle and the lower half of the middle stay completely EMPTY and transparent. Transparent background (PNG). No people, no text. OBJECTS: the end of a tall bookshelf with blank books at the left, a leaning ladder at the right, hanging torn pages at the top.
+
+Size: 1536×1024 (landscape). Transparent background PNG.

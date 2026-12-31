@@ -1,0 +1,12 @@
+﻿SAVE AS: icons_map_2.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/icons_map.png
+FOR: Map icons, Korean faces
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One image with 8 simple bold icons in an exact grid, 4 across and 2 down, evenly spaced on a flat solid black background, bone white with oxblood details, very clear silhouettes that still read when tiny, same drawing style as the attached icons. In reading order: 1 the round face of an old Korean roof-end tile with a stern goblin (guimyeonwa), no long nose, no horns; 2 the same tile face angry, with a ring of flame around it; 3 a Silla gold crown with tree-branch uprights and hanging curved jade beads, no cross; 4 a tiger’s head; 5 a stone pagoda; 6 a round wooden shield with crossed knives; 7 a paper lantern on a pole; 8 a black Joseon royal cap dripping ink.
+
+Size: 1536×1024 (landscape).

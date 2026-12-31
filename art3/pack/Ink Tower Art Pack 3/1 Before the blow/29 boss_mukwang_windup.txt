@@ -1,0 +1,13 @@
+﻿SAVE AS: boss_mukwang_windup.png
+SIZE: 1536×1024 (landscape)
+BACKGROUND: transparent PNG
+ATTACH: refs/boss_mukwang.png, refs/boss_mukwang_attack.png
+FOR: Wind-up: 묵왕, King of Silence
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: The same character as in the attached reference images: identical design, clothes, colors, materials and line work, same body size, feet on the same ground line. One full-body figure facing LEFT, nothing cropped, clear margin on every side. Transparent background (PNG), no ground, no cast shadow, no effects around it. POSE: all six arms raised high behind his shoulders, each hand gripping its blank type block, robe swelling, head lowered, about to bring them all down.
+
+Size: 1536×1024 (landscape). Transparent background PNG.

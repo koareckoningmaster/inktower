@@ -1,0 +1,13 @@
+﻿SAVE AS: fg_forest.png
+SIZE: 1536×1024 (landscape)
+BACKGROUND: transparent PNG
+ATTACH: refs/bg_act1.png
+FOR: Front layer: mountain pass
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: A picture frame of dark foreground objects for the front of a stage, very close to the viewer, almost black silhouettes with a thin cold rim light. Objects only along the left edge, the right edge and the top edge. The whole middle and the lower half of the middle stay completely EMPTY and transparent. Transparent background (PNG). No people, no text. OBJECTS: dead pine branches from both upper corners, an old rope with blank paper strips across the top, tall grass at the lower left and lower right corners.
+
+Size: 1536×1024 (landscape). Transparent background PNG.

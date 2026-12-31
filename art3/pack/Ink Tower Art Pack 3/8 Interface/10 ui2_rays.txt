@@ -1,0 +1,12 @@
+﻿SAVE AS: ui2_rays.png
+SIZE: 1024×1024 (square)
+ATTACH: refs/fx_heal.png, refs/sc_victory.png
+FOR: Reward light
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: A calm sunburst of long thin brush rays from the center outward, bone white fading to blood red at the ends, on a flat pure black background, the very center soft and empty, perfectly round and even.
+
+Size: 1024×1024 (square).

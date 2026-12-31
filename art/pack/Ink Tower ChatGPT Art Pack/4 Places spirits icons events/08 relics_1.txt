@@ -1,0 +1,12 @@
+﻿SAVE AS: relics_1.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/grid_24_icons.png
+FOR: Relic icons 1
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image with 24 small object icons in an exact grid, 6 across and 4 down, evenly spaced on a flat solid black background, every object centered in its own cell, same scale, clear silhouette with a thin bone-white edge light, nothing overlapping. In reading order: 1 worn carving knife, 2 inkstone, 3 small oil lamp, 4 pair of straw shoes, 5 string of old Korean coins with square holes, 6 stack of red-bean rice cakes, 7 roll of bandage, 8 closed black umbrella, 9 cluster of brass shaman bells, 10 blank wooden name tag on a cord, 11 paper packet of needles, 12 pad of sticky notes, 13 wired earphones, 14 hand warmer, 15 yellow paper talisman with abstract red strokes, 16 hourglass, 17 magnifying glass, 18 big iron taffy-seller scissors, 19 smiling wooden Hahoe mask, 20 red and blue silk lantern, 21 paper-wrapped herbal medicine bundle, 22 old key with a fish-shaped lock, 23 thick knitted scarf, 24 skein of red thread.
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

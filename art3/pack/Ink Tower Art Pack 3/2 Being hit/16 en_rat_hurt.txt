@@ -1,0 +1,13 @@
+﻿SAVE AS: en_rat_hurt.png
+SIZE: 1024×1536 (portrait)
+BACKGROUND: transparent PNG
+ATTACH: refs/en_rat.png, refs/en_rat_attack.png
+FOR: Hit: 손톱 먹은 쥐, Nail-Eating Rat
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: The same character as in the attached reference images: identical design, clothes, colors, materials and line work, same body size, feet on the same ground line. One full-body figure facing LEFT, nothing cropped, clear margin on every side. Transparent background (PNG), no ground, no cast shadow, no effects around it. POSE: hit: bent backwards, hat flying up, whiskered face twisted, knife arm thrown out, tail whipping.
+
+Size: 1024×1536 (portrait). Transparent background PNG.

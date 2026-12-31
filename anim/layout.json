@@ -1,0 +1,874 @@
+{
+"el_exec_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "el_exec"
+},
+"el_dog_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 870.4000000000001,
+"y": 669.6,
+"unit": "el_dog"
+},
+"en_wisp_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 729.5999999999999,
+"y": 619.2,
+"unit": "en_wisp"
+},
+"en_water_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "en_water"
+},
+"en_egg_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 684.48,
+"y": 773.76,
+"unit": "en_egg"
+},
+"en_egg_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 684.48,
+"y": 773.76,
+"unit": "en_egg"
+},
+"en_egg_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_egg"
+},
+"en_wisp_cast": {
+"W": 1280,
+"H": 720,
+"h": 302,
+"x": 537.6,
+"y": 576.0,
+"unit": "en_wisp"
+},
+"en_wisp_die": {
+"W": 1280,
+"H": 720,
+"h": 302,
+"x": 537.6,
+"y": 576.0,
+"unit": "en_wisp"
+},
+"en_water_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_water"
+},
+"en_post_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 640.3199999999999,
+"y": 773.76,
+"unit": "en_post"
+},
+"en_post_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 640.3199999999999,
+"y": 773.76,
+"unit": "en_post"
+},
+"en_post_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_post"
+},
+"en_shoe_atk": {
+"W": 1280,
+"H": 720,
+"h": 396,
+"x": 742.4,
+"y": 669.6,
+"unit": "en_shoe"
+},
+"en_shoe_run": {
+"W": 1280,
+"H": 720,
+"h": 396,
+"x": 460.79999999999995,
+"y": 669.6,
+"unit": "en_shoe"
+},
+"en_shoe_die": {
+"W": 1280,
+"H": 720,
+"h": 396,
+"x": 460.79999999999995,
+"y": 669.6,
+"unit": "en_shoe"
+},
+"en_scare_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 640.3199999999999,
+"y": 773.76,
+"unit": "en_scare"
+},
+"en_scare_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 640.3199999999999,
+"y": 773.76,
+"unit": "en_scare"
+},
+"en_scare_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_scare"
+},
+"el_dog_atk2": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 870.4000000000001,
+"y": 669.6,
+"unit": "el_dog"
+},
+"el_dog_cast": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 870.4000000000001,
+"y": 669.6,
+"unit": "el_dog"
+},
+"el_dog_die": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 460.79999999999995,
+"y": 669.6,
+"unit": "el_dog"
+},
+"el_wrestler_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "el_wrestler"
+},
+"el_wrestler_atk2": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "el_wrestler"
+},
+"el_wrestler_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "el_wrestler"
+},
+"el_wrestler_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "el_wrestler"
+},
+"boss_jangsanbeom_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 883.1999999999999,
+"y": 669.6,
+"unit": "boss_jangsanbeom"
+},
+"boss_jangsanbeom_atk2": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 883.1999999999999,
+"y": 669.6,
+"unit": "boss_jangsanbeom"
+},
+"boss_jangsanbeom_cast": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 883.1999999999999,
+"y": 669.6,
+"unit": "boss_jangsanbeom"
+},
+"boss_jangsanbeom_die": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 614.4,
+"y": 669.6,
+"unit": "boss_jangsanbeom"
+},
+"boss_imugi_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 921.5999999999999,
+"y": 669.6,
+"unit": "boss_imugi"
+},
+"boss_imugi_atk2": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 921.5999999999999,
+"y": 669.6,
+"unit": "boss_imugi"
+},
+"boss_imugi_cast": {
+"W": 1280,
+"H": 720,
+"h": 288,
+"x": 921.5999999999999,
+"y": 633.6,
+"unit": "boss_imugi"
+},
+"boss_imugi_die": {
+"W": 1280,
+"H": 720,
+"h": 331,
+"x": 640.0,
+"y": 669.6,
+"unit": "boss_imugi"
+},
+"en_bride_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 706.5600000000001,
+"y": 773.76,
+"unit": "en_bride"
+},
+"en_bride_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 706.5600000000001,
+"y": 773.76,
+"unit": "en_bride"
+},
+"en_bride_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_bride"
+},
+"en_noble_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "en_noble"
+},
+"en_noble_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "en_noble"
+},
+"en_noble_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_noble"
+},
+"en_sack_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "en_sack"
+},
+"en_sack_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "en_sack"
+},
+"en_sack_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_sack"
+},
+"en_dark_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_dark"
+},
+"en_dark_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_dark"
+},
+"en_dark_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_dark"
+},
+"en_tigerghost_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 662.4,
+"y": 773.76,
+"unit": "en_tigerghost"
+},
+"en_tigerghost_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 662.4,
+"y": 773.76,
+"unit": "en_tigerghost"
+},
+"en_tigerghost_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_tigerghost"
+},
+"en_rat_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_rat"
+},
+"en_rat_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_rat"
+},
+"en_rat_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_rat"
+},
+"el_exec_atk2": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "el_exec"
+},
+"el_exec_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "el_exec"
+},
+"el_exec_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "el_exec"
+},
+"el_yeongno_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_yeongno"
+},
+"el_yeongno_atk2": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_yeongno"
+},
+"el_yeongno_cast": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_yeongno"
+},
+"el_yeongno_die": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 640.0,
+"y": 669.6,
+"unit": "el_yeongno"
+},
+"boss_jeongisu_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "boss_jeongisu"
+},
+"boss_jeongisu_atk2": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "boss_jeongisu"
+},
+"boss_jeongisu_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "boss_jeongisu"
+},
+"boss_jeongisu_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "boss_jeongisu"
+},
+"boss_gumiho_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 772.8,
+"y": 773.76,
+"unit": "boss_gumiho"
+},
+"boss_gumiho_atk2": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 772.8,
+"y": 773.76,
+"unit": "boss_gumiho"
+},
+"boss_gumiho_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 772.8,
+"y": 773.76,
+"unit": "boss_gumiho"
+},
+"boss_gumiho_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "boss_gumiho"
+},
+"en_soldier_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_soldier"
+},
+"en_soldier_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_soldier"
+},
+"en_soldier_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_soldier"
+},
+"en_historian_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_historian"
+},
+"en_historian_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_historian"
+},
+"en_historian_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_historian"
+},
+"en_lady_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_lady"
+},
+"en_lady_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 750.72,
+"y": 773.76,
+"unit": "en_lady"
+},
+"en_lady_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_lady"
+},
+"en_bell_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 684.48,
+"y": 773.76,
+"unit": "en_bell"
+},
+"en_bell_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 684.48,
+"y": 773.76,
+"unit": "en_bell"
+},
+"en_bell_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_bell"
+},
+"en_haetae_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "en_haetae"
+},
+"en_haetae_cast": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "en_haetae"
+},
+"en_haetae_die": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 640.0,
+"y": 669.6,
+"unit": "en_haetae"
+},
+"en_painter_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "en_painter"
+},
+"en_painter_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 728.64,
+"y": 773.76,
+"unit": "en_painter"
+},
+"en_painter_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "en_painter"
+},
+"el_bulgasari_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_bulgasari"
+},
+"el_bulgasari_atk2": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_bulgasari"
+},
+"el_bulgasari_cast": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_bulgasari"
+},
+"el_bulgasari_die": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 588.8000000000001,
+"y": 669.6,
+"unit": "el_bulgasari"
+},
+"el_gangcheori_atk": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_gangcheori"
+},
+"el_gangcheori_atk2": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_gangcheori"
+},
+"el_gangcheori_cast": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 947.2,
+"y": 669.6,
+"unit": "el_gangcheori"
+},
+"el_gangcheori_die": {
+"W": 1280,
+"H": 720,
+"h": 360,
+"x": 844.8000000000001,
+"y": 669.6,
+"unit": "el_gangcheori"
+},
+"boss_mukwang_atk": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 794.88,
+"y": 773.76,
+"unit": "boss_mukwang"
+},
+"boss_mukwang_atk2": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 794.88,
+"y": 773.76,
+"unit": "boss_mukwang"
+},
+"boss_mukwang_cast": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 794.88,
+"y": 773.76,
+"unit": "boss_mukwang"
+},
+"boss_mukwang_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "boss_mukwang"
+},
+"hero_atk2": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_atk3": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_stab": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_spin": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 463.68,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_throw": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_ink": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_guard": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_focus": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_dodge": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 552.0,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_win": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_die": {
+"W": 1104,
+"H": 832,
+"h": 466,
+"x": 397.44,
+"y": 773.76,
+"unit": "hero_idle"
+},
+"hero_atk": {
+"W": 1024,
+"H": 1024,
+"h": 614,
+"x": 368.5,
+"y": 957,
+"unit": "hero_idle"
+}
+}

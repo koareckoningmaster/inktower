@@ -1,0 +1,13 @@
+﻿SAVE AS: ui2_ribbon.png
+SIZE: 1536×1024 (landscape)
+BACKGROUND: transparent PNG
+ATTACH: refs/ui_banner.png, refs/hero_idle.png
+FOR: Title ribbon
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One wide cloth ribbon for a title, straight front view: heavy oxblood cloth pulled tight with frayed split ends that curl, black stitching along the edges, calm flat middle. Nothing written on it. Transparent background (PNG).
+
+Size: 1536×1024 (landscape). Transparent background PNG.

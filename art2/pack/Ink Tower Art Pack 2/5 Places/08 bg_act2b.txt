@@ -1,0 +1,12 @@
+﻿SAVE AS: bg_act2b.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/bg_act2.png
+FOR: Act 2, second stage
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Wide empty stage for a side-view battle, the same kind of place and light as the attached reference. The lower third is flat ground where fighters will stand. Keep the middle calm and darker than the edges. No people, no creatures. A closed fabric market: tall rolls of black, gray and oxblood cloth leaning on the walls, headless dress forms, an old sewing table, one bare bulb, cracked tiles in front.
+
+Size: 1536×1024 (landscape).

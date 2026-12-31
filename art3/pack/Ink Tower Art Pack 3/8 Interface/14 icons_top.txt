@@ -1,0 +1,12 @@
+﻿SAVE AS: icons_top.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/icons_status_2.png, refs/icons_map.png
+FOR: Top bar icons
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One image with 8 simple bold icons in an exact grid, 4 across and 2 down, evenly spaced on a flat solid black background, very clear silhouettes that still read when tiny, more color than the attached icons but the same drawing style. In reading order: 1 a rolled map scroll with a red cord, 2 a thick deck of cards seen at an angle, 3 a wooden cogwheel with a red center, 4 a small leather pouch of coins, 5 a red heart wrapped in thread, 6 a cloth belt loop holding an empty glass bottle, 7 an open book, 8 a stone stairway.
+
+Size: 1536×1024 (landscape).

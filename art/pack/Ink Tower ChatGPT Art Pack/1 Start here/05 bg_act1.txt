@@ -1,0 +1,12 @@
+﻿SAVE AS: bg_act1.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/stage_layout.png
+FOR: Act 1 stage: 잠긴 골목, the Drowned Alleys
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: Wide empty stage for a side-view battle. The lower third is flat ground where fighters will stand. Keep the middle calm and darker than the edges. No people, no creatures. A narrow lane between leaning Korean hanok houses with tiled roofs, flooded with still black water. Old planks form the walkway in the foreground. Half-sunken paper lanterns, a low stone wall, wet laundry lines, the black tower faint in fog far behind.
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

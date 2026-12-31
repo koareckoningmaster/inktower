@@ -1,0 +1,12 @@
+﻿SAVE AS: sp_samsin.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png
+FOR: Spirit of Act 2: 삼신할머니, Grandmother Samsin
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: Samsin Halmeoni, the Korean grandmother goddess of birth: a small smiling old woman in a white hanbok, sitting inside a giant nest of red thread, hundreds of threads running from her fingers into the dark. She fills the left half; the right half is dark with a few threads.
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly.

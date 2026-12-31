@@ -1,0 +1,13 @@
+﻿SAVE AS: ui2_tip.png
+SIZE: 1024×1024 (square)
+BACKGROUND: transparent PNG
+ATTACH: refs/frame_nacre.png, refs/frame_metal.png
+FOR: Small note frame
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One empty square frame for a small note, straight front view: thin dark metal border with tiny cut corners, very dark charcoal paper inside, completely plain in the middle. The four sides and corners must be even so it can be stretched. Transparent background (PNG).
+
+Size: 1024×1024 (square). Transparent background PNG.

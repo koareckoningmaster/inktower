@@ -1,0 +1,13 @@
+﻿SAVE AS: ui_board.png
+SIZE: 1536×1024 (landscape)
+BACKGROUND: transparent PNG
+ATTACH: refs/frame_nacre.png, refs/sc_chest.png
+FOR: Dark lacquer board
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One empty wide board of black lacquer, straight front view, small old metal fittings on the four corners, very subtle mother-of-pearl line just inside the border, calm dark middle. Nothing on it. Transparent background (PNG).
+
+Size: 1536×1024 (landscape). Transparent background PNG.

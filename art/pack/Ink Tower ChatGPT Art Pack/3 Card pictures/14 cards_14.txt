@@ -1,0 +1,18 @@
+﻿SAVE AS: cards_14.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/grid_6_panels.png
+FOR: Card pictures 14: 열을 올리다, 티끌 모아 태산, 소 잃고 외양간 고친다, 식은 죽 먹기, 발목을 잡다, 하늘의 별 따기
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image split into 6 equal panels, 3 across and 2 down, with thin plain black gaps. Each panel is its own separate illustration with one clear subject in the center, readable at the size of a playing card. The words before each colon are only for my own notes: do not write them in the image. In reading order:
+1) 열을 올리다 (putting your heart into it): a blacksmith hammering red-hot metal
+2) 티끌 모아 태산 (small things add up): specks of dust piling into a mountain
+3) 소 잃고 외양간 고친다 (acting too late): a man fixing an empty barn, hoofprints leading away
+4) 식은 죽 먹기 (very easy): a relaxed hand with a spoon and a bowl of rice porridge
+5) 발목을 잡다 (holding someone back): a hand from below gripping an ankle
+6) 하늘의 별 따기 (nearly impossible): a figure on a very tall ladder reaching for a star
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

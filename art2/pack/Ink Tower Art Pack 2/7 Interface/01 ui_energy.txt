@@ -1,0 +1,13 @@
+﻿SAVE AS: ui_energy.png
+SIZE: 1024×1024 (square)
+BACKGROUND: transparent PNG
+ATTACH: refs/potions.png, refs/frame_metal.png
+FOR: Energy orb
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One round black glazed Korean ink jar seen straight from the front, filled to the brim with glowing blood-red ink, thin bone-white rim light, empty center so a number can sit on it. Transparent background (PNG), centered, no shadow.
+
+Size: 1024×1024 (square). Transparent background PNG.

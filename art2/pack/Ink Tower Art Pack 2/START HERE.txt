@@ -1,0 +1,25 @@
+﻿INK TOWER ART PACK 2 (156 images)
+
+HOW TO USE IT
+1. Open a new ChatGPT chat (or the one that made pack 1) and upload this whole zip.
+2. Paste the text from "PASTE THIS FIRST.txt" and send it.
+3. Send me each finished zip whenever you like, in any order. The game uses whatever has arrived.
+
+THE FOLDERS, MOST USEFUL FIRST
+1 Hero moves: 8 images
+2 Monster attacks: 29 images
+3 Effects in motion: 12 images
+4 Monster powers: 34 images
+5 Places: 15 images
+6 Grammar scenes: 13 images
+7 Interface: 11 images
+8 New cards: 4 images
+9 Word pictures: 18 images
+10 Big event scenes: 12 images
+
+1 to 4 are the animation: poses and effects. 5 is new battlefields, boss arenas and phone-shaped backgrounds.
+6 and 9 are for your Korean: a picture for every grammar point and for the first 216 new words.
+You can stop after any folder.
+
+IF CHATGPT DRIFTS
+Attach the reference image again and paste that one prompt file. Every file works on its own.

@@ -1,0 +1,13 @@
+﻿SAVE AS: ui_sheet_tall.png
+SIZE: 1024×1536 (portrait)
+BACKGROUND: transparent PNG
+ATTACH: refs/sc_map.png
+FOR: Question paper, tall
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One blank sheet of old handmade Korean paper (hanji), tall, straight front view, softly torn edges, slight fibers, clean bright middle, a little darker at the rim, a thin oxblood thread sewn along the top edge. Nothing written on it. Transparent background (PNG).
+
+Size: 1024×1536 (portrait). Transparent background PNG.

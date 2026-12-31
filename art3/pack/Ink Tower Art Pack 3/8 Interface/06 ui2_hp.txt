@@ -1,0 +1,12 @@
+﻿SAVE AS: ui2_hp.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/ui_buttons.png, refs/frame_metal.png
+FOR: Health bars
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Five long thin horizontal bars stacked one above the other with even gaps on a flat pure black background, same length, perfectly straight front view: 1 an empty dark metal bar frame with small pointed ends, hollow inside, 2 a filling of wet blood-red ink with a bright upper edge, 3 the same filling in cold blue-gray like steel, 4 the same filling in pale bone white, 5 the same filling in black ink with a pale rim. No text.
+
+Size: 1536×1024 (landscape).

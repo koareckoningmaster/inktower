@@ -1,0 +1,152 @@
+[
+{
+"id": "sv_chest",
+"pic": "sc_chest",
+"ar": "4:3",
+"cx": 0.53,
+"s": 3,
+"loop": 0,
+"act": "A dark painted scene: a black lacquer treasure chest with mother-of-pearl cranes stands in an old storeroom. The chest trembles twice, the iron latch snaps open, the heavy lid swings up and back and stays wide open. Warm golden light pours out of the inside, sheets of old paper and black ink drops burst up out of it and float down. Then the light becomes calm and steady and the chest stays open. The room itself does not change. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.0612,
+0,
+0.9458,
+1
+]
+},
+{
+"id": "sv_rest",
+"pic": "sc_rest",
+"ar": "4:3",
+"cx": 0.56,
+"s": 5,
+"loop": 1,
+"act": "A living painting of a camp in an old wooden pavilion at night. The small camp fire burns and flickers, sparks rise, thin smoke curls up, the torn paper strips on the red pillars wave gently in the night wind, the red ribbon on the hat flutters, the firelight dances on the stone floor. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.0646,
+0,
+0.9492,
+1
+]
+},
+{
+"id": "sv_shop",
+"pic": "sc_shop",
+"ar": "4:3",
+"cx": 1,
+"s": 5,
+"loop": 1,
+"act": "A living painting of a travelling peddler with a wide straw hat who sits on the ground behind his patchwork cloth, his face in the dark. He breathes slowly and tilts his head a little, the two paper lanterns swing softly and their light flickers, the torn strips and red ribbons wave in the wind, dark mist drifts behind him. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.1154,
+0,
+1.0,
+1
+]
+},
+{
+"id": "sv_title",
+"pic": "style_key",
+"ar": "16:9",
+"cy": 0.35,
+"s": 5,
+"loop": 1,
+"act": "A living painting. The wandering swordsman in a tall black hat stands on a rock and looks up at the dark tower. His torn cape, the red ribbon and the dry grass wave in a strong wind, torn strips of paper stream through the air, the red clouds roll slowly behind the tower, the black water glitters. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0,
+0.0547,
+1,
+0.8984
+]
+},
+{
+"id": "sv_victory",
+"pic": "sc_victory",
+"ar": "16:9",
+"cy": 0.9,
+"s": 5,
+"loop": 1,
+"act": "A living painting. The swordsman in a tall black hat stands on the ruins and looks at the sunrise over the hills. His cape and red ribbon wave in the wind, sheets of paper fly past, white mist drifts slowly through the valleys, the morning light grows and fades softly. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0,
+0.1406,
+1,
+0.9844
+]
+},
+{
+"id": "sv_defeat",
+"pic": "sc_defeat",
+"ar": "4:3",
+"cx": 0.55,
+"s": 5,
+"loop": 1,
+"act": "A living painting. A torn black hat floats on dark water and rocks slowly. Rings of ripples spread out from it and from the wooden block, the long red ribbon drifts on the water, ink drops fall from the brim one by one. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.0635,
+0,
+0.9481,
+1
+]
+},
+{
+"id": "sv_title_tall",
+"pic": "style_key_tall",
+"ar": "9:16",
+"cx": 0.3,
+"s": 5,
+"loop": 1,
+"act": "A living painting. The wandering swordsman in a tall black hat looks up at the dark tower. His torn cape, the red ribbon and the dry grass wave in a strong wind, torn strips of paper stream through the air, the red clouds roll slowly behind the tower. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.0469,
+0,
+0.8906,
+1
+]
+},
+{
+"id": "sv_mountain",
+"pic": "sp_mountain",
+"ar": "4:3",
+"cx": 0,
+"s": 5,
+"loop": 1,
+"act": "A living painting of a kind old Korean mountain spirit with a long white beard who sits on a rock beside a calm tiger. He breathes slowly, his hand strokes the head of the tiger softly, his long beard and wide sleeves move a little in the wind, the tiger breathes and slowly blinks once, the red leaves sway, thin white mist flows over the rocks, and small ripples glitter on the dark water under the two axes. The two axes hang still in the air. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.0,
+0,
+0.8846,
+1
+]
+},
+{
+"id": "sv_samsin",
+"pic": "sp_samsin",
+"ar": "4:3",
+"cx": 0,
+"s": 5,
+"loop": 1,
+"act": "A living painting of a kind old Korean grandmother spirit in white clothes who smiles and holds many long red threads in her hands. She breathes softly and blinks slowly once, her raised hand draws the threads gently, all the red threads float and wave slowly in the air, loose strands of her grey hair and the torn white strips of cloth drift. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.0,
+0,
+0.8846,
+1
+]
+},
+{
+"id": "sv_dragon",
+"pic": "sp_dragonking",
+"ar": "4:3",
+"cx": 0,
+"s": 5,
+"loop": 1,
+"act": "A living painting under deep dark water. The dragon king with red coral antlers and a red robe sits on his throne. His white mane and his long whiskers drift slowly in the current, he breathes calmly and slowly blinks once, small air bubbles rise, the seaweed and the torn strips of cloth wave, pale light from above glitters on his scales. The movement is calm and even, and the last picture is the same as the first, so that it can repeat forever. The camera does not move at all and nothing else changes. Keep the exact painting style in every frame: dark oil and ink brush strokes, black, bone white and deep red.",
+"box": [
+0.0,
+0,
+0.8846,
+1
+]
+}
+]

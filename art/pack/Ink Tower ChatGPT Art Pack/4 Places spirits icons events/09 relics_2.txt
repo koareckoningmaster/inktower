@@ -1,0 +1,12 @@
+﻿SAVE AS: relics_2.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/grid_24_icons.png
+FOR: Relic icons 2
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image with 24 small object icons in an exact grid, 6 across and 4 down, evenly spaced on a flat solid black background, every object centered in its own cell, same scale, clear silhouette with a thin bone-white edge light, nothing overlapping. In reading order: 1 wooden case of blank type blocks, 2 wooden abacus, 3 brass compass, 4 thick tear-off wall calendar with blank pages, 5 three blank metal type blocks, 6 carved stone seal with red paste, 7 tiger-claw pendant with tassel, 8 turtle shell, 9 glowing pearl wrapped in flame, 10 wild ginseng root, 11 small silver ornamental knife, 12 long black six-string Korean zither, 13 iron charcoal brazier, 14 patchwork wrapping cloth tied in a bundle, 15 old cassette recorder, 16 golden axe, 17 silver axe, 18 plain iron axe, 19 wooden bobbin of red thread, 20 steaming bowl of seaweed soup, 21 tiny white baby jacket, 22 branch of red coral, 23 open clam with a pearl, 24 single large dragon scale.
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

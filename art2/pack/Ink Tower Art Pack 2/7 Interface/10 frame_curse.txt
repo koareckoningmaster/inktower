@@ -1,0 +1,12 @@
+﻿SAVE AS: frame_curse.png
+SIZE: 1024×1536 (portrait)
+ATTACH: refs/frame_wood.png, refs/frame_metal.png
+FOR: Card frame for curses
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos.
+
+THIS IMAGE: A single empty playing-card frame with exactly the same layout as the attached frames: same size, same window, same ribbon position, same text panel. Straight front view, filling the picture edge to edge. The upper window is flat black, the lower panel flat dark charcoal, a plain blank ribbon between them. Material: cracked charred wood wrapped in black thread, wet ink running down it. Nothing written anywhere.
+
+Size: 1024×1536 (portrait).

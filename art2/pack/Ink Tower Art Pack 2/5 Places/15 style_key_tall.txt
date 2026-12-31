@@ -1,0 +1,12 @@
+﻿SAVE AS: style_key_tall.png
+SIZE: 1024×1536 (portrait)
+ATTACH: refs/style_key.png, refs/hero_idle.png
+FOR: Phone title screen
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Tall phone-shaped version of the attached key art. The same hero seen from behind, small at the lower left, looking up at the impossibly tall black tower under a red sky, streams of blank paper flying into it. Leave the top quarter dark and simple for the title.
+
+Size: 1024×1536 (portrait).

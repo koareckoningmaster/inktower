@@ -1,0 +1,12 @@
+﻿SAVE AS: icons_status.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/grid_24_icons.png
+FOR: Status and plan icons
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image with 24 simple bold icons in an exact grid, 6 across and 4 down, evenly spaced on a flat solid black background, bone white with oxblood details, very clear silhouettes that still read when tiny. In reading order: 1 ink drop, 2 square seal stamp, 3 raised fist, 4 light running foot, 5 bent blade, 6 cracked heart, 7 broken shield, 8 thorny branch, 9 sprouting leaf, 10 spinning stars, 11 round shield, 12 single blade, 13 three blades, 14 upward flame, 15 downward spiral, 16 pressed lips, 17 ear with sound waves, 18 two small ghosts, 19 burning coal, 20 tied thread, 21 open book, 22 lantern, 23 hourglass, 24 bell.
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

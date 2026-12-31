@@ -1,0 +1,13 @@
+﻿SAVE AS: en_tigerghost.png
+SIZE: 1024×1536 (portrait)
+BACKGROUND: transparent PNG
+ATTACH: guides/palette.png, style_key.png, guides/figure_facing_left.png
+FOR: 창귀, Tiger’s Ghost
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: Changgwi, the ghost of a person eaten by a tiger, forced to call out new victims by name: a thin gray figure with claw marks through the body, a rope around the neck that leads off behind it, one hand cupped to its mouth calling, the other beckoning. One full-body figure, complete from head to toe with empty margin on every side, facing LEFT, ready to fight. Transparent background (PNG), no ground, no cast shadow.
+
+Size: 1024×1536 (portrait). Transparent background PNG. Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

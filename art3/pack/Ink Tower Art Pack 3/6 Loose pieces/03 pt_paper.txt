@@ -1,0 +1,12 @@
+﻿SAVE AS: pt_paper.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/fx_burst.png, refs/fx_paper.png
+FOR: Pieces: torn paper
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: A sheet of separate small pieces for particle effects, on a flat pure black background: about 40 pieces in neat rows, every one a different shape and size, each piece alone with clear black space around it, nothing overlapping, nothing cropped. Hand-inked with visible dry-brush texture, light from the upper left, the same look as the attached sheets. PIECES: torn scraps of old blank Korean paper, curled, folded, burnt at one edge, seen from different sides.
+
+Size: 1536×1024 (landscape).

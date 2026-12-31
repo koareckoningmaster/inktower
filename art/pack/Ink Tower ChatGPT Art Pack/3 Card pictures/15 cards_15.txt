@@ -1,0 +1,18 @@
+﻿SAVE AS: cards_15.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/grid_6_panels.png
+FOR: Card pictures 15: 화상, 걱정, 후회, 빚, 활자, 망각
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image split into 6 equal panels, 3 across and 2 down, with thin plain black gaps. Each panel is its own separate illustration with one clear subject in the center, readable at the size of a playing card. The words before each colon are only for my own notes: do not write them in the image. In reading order:
+1) 화상, burn: a scorched hand print
+2) 걱정, worry: a head full of tangled black thread
+3) 후회, regret: a figure looking back at a closed door
+4) 빚, debt: heavy coins chained to an ankle
+5) 활자, type: a small pile of blank metal type blocks
+6) 망각, forgetting: a face being erased with a wet brush
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

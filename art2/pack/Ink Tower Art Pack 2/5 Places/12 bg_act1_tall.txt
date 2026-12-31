@@ -1,0 +1,12 @@
+﻿SAVE AS: bg_act1_tall.png
+SIZE: 1024×1536 (portrait)
+ATTACH: refs/bg_act1.png
+FOR: Phone background, Act 1
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Tall phone-shaped version of the same place as the attached image. The lower 40 percent is flat ground where fighters will stand, the middle is calm and dark, the top is atmosphere. No people, no creatures. The drowned alley with hanok roofs on both sides and the black tower high up in the fog.
+
+Size: 1024×1536 (portrait).

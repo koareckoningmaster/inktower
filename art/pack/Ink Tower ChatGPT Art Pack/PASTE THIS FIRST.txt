@@ -1,0 +1,15 @@
+﻿You are making the art for my game, Ink Tower (묵탑), a dark Korean deckbuilder. The attached zip has everything: STYLE.txt, shot_list.csv, one prompt file per image in five numbered folders, and layout guides.
+
+Please work like this:
+
+1. Unzip it and read STYLE.txt and shot_list.csv.
+2. Make style_key.png first, using "1 Start here/01 style_key.txt". Show it to me and wait. I will ask for changes until I approve it.
+3. After I approve it, use style_key.png as the style reference for every other image. The colors, line weight and texture must match it.
+4. Then go down shot_list.csv in order, one image per turn. Use the prompt text in that image's file word for word, at the size it gives, with a transparent background where the list says yes.
+5. The files in "guides" only show positions and spacing. Never draw their lines, numbers or words.
+6. For hero_attack, hero_guard, hero_portrait, sc_victory and sc_defeat, also use the finished hero_idle.png, so it is clearly the same person in the same clothes.
+7. Never put letters, numbers or Hangul in any image. The game adds all text itself.
+8. Everything must read as Korean. If anything looks Japanese or Chinese, redo it before showing me.
+9. Say the file name with each image. When I say "next", make the next one. When a folder is finished, give me a zip of its images, each named exactly as in shot_list.csv.
+
+Start with style_key.png now.

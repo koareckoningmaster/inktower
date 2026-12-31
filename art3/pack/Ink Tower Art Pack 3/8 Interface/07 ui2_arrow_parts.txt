@@ -1,0 +1,12 @@
+﻿SAVE AS: ui2_arrow_parts.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/fx_thrust.png, refs/ui_banner.png
+FOR: Aiming arrow
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: Pieces of an aiming arrow on a flat pure black background, three rows: top row, one large arrowhead made of three thick blood-red brush strokes, pointing right, and the same arrowhead in bone white; middle row, five short curved brush segments in blood red, from big to small; bottom row, the same five segments in bone white. Clear space between all pieces.
+
+Size: 1536×1024 (landscape).

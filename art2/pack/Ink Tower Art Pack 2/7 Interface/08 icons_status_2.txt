@@ -1,0 +1,12 @@
+﻿SAVE AS: icons_status_2.png
+SIZE: 1536×1024 (landscape)
+ATTACH: refs/icons_status.png
+FOR: Interface icons
+
+----- PROMPT -----
+
+STYLE (locked, already approved): exactly the look of the attached Ink Tower V3 reference images. Hand-inked dark Korean folk-horror illustration: layered torn-cloth and torn-paper shapes, dry-brush hatching, hard cold light from the upper left. Limited palette only: ink black, charcoal, ash gray, bone white, oxblood and blood-red ribbons. Strictly Korean: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers or logos anywhere.
+
+THIS IMAGE: One image with 24 simple bold icons in an exact grid, 6 across and 4 down, evenly spaced on a flat solid black background, bone white with oxblood details, very clear silhouettes that still read when tiny, same drawing style as the attached icons. In reading order: 1 stack of cards, 2 cards falling into a pile, 3 a card turning to ash, 4 folded map, 5 open book with a red ribbon, 6 wooden cogwheel, 7 old Korean coin with a square hole, 8 whole heart, 9 wide black Korean gat hat, 10 calendar page, blank, 11 megaphone-shaped horn with sound waves, 12 the same horn crossed out, 13 carving knife, 14 round seal print, 15 open padlock, 16 closed padlock, 17 footprint in the dark, 18 pointing hand, 19 laurel branch, 20 broken brush, 21 sun, 22 crescent moon, 23 stairs going up, 24 an eye.
+
+Size: 1536×1024 (landscape).

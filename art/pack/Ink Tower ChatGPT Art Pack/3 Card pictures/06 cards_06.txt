@@ -1,0 +1,18 @@
+﻿SAVE AS: cards_06.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png, style_key.png, guides/grid_6_panels.png
+FOR: Card pictures 6: 단절, 모험, 도전, 속도, 복습, 분석
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: One image split into 6 equal panels, 3 across and 2 down, with thin plain black gaps. Each panel is its own separate illustration with one clear subject in the center, readable at the size of a playing card. The words before each colon are only for my own notes: do not write them in the image. In reading order:
+1) 단절, cutting off: a thick rope snapping in the middle
+2) 모험, adventure: a lone figure on a rope bridge into fog
+3) 도전, challenge: a small figure facing a giant shadow
+4) 속도, speed: coat tails turned into streaks of ink
+5) 복습, review: a hand picking a fallen block back up from the floor
+6) 분석, analysis: a beast drawn as dissected parts pinned on a board
+
+Size: 1536×1024 (landscape). Match the look of style_key.png exactly. The layout guide shows only positions and spacing: do not draw its lines, numbers or words.

@@ -1,0 +1,12 @@
+﻿SAVE AS: style_key.png
+SIZE: 1536×1024 (landscape)
+ATTACH: guides/palette.png
+FOR: Key art and title screen
+
+----- PROMPT -----
+
+STYLE (the same for every image in this set): dark Korean folk-horror illustration for a card battle game. Bold flat shapes like a hand-carved woodblock print: thick uneven black ink outlines, knife-cut edges, large clean shadow shapes, a little dry-brush texture. Limited palette only: ink black #0b0a0b, charcoal #242022, ash gray #8c8785, bone white #e6ddd0, oxblood #6b0f16, and small accents of blood red #a3161f. One hard, cold rim light from the upper left. Joseon-era Korea mixed with modern avant-garde streetwear. Strictly Korean references: no Japanese or Chinese clothing, armor, masks, buildings or monsters. Not anime, not 3D, not a photo. No text, letters, numbers, logos, frames or borders anywhere.
+
+THIS IMAGE: Key art. On the left, a lone engraver seen from behind at three-quarter view, small against the scene: wide black Korean gat hat with a broken brim, long asymmetrical black durumagi overcoat cut like avant-garde streetwear with raw hems, buckled straps and an oxblood lining, heavy black boots, a long straight carving blade dripping ink in one hand, a row of small blank wooden type blocks on the belt. On the right, an impossibly tall black tower built from stacked Korean tiled roofs rises out of black water into a red sky and drinks up long streams of torn blank paper from the land below. Leave the upper left area dark and simple, because the title goes there.
+
+Size: 1536×1024 (landscape).

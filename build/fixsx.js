@@ -1,0 +1,3 @@
+const fs=require('fs');const D=require('./study.json'),T=require('./tts1.json');const by={};T.filter(t=>/^sx_/.test(t.k)).forEach(t=>by[t.t]=t.k);let more=[],n=T.filter(t=>/^sx_/.test(t.k)).length+1000,fix=0;
+D.w.forEach(w=>{if(w.ex&&/^sx/.test(w.ex[2]||'')){const k=by[w.ex[0]];if(k){if(w.ex[2]!==k)fix++;w.ex[2]=k}else{const nk='sx_'+(n++);by[w.ex[0]]=nk;more.push({k:nk,t:w.ex[0],v:['F1','M1','F3','M4'][n%4]});w.ex[2]=nk}}});
+fs.writeFileSync('study.json',JSON.stringify(D));if(more.length){const T2=T.concat(more);fs.writeFileSync('tts1.json',JSON.stringify(T2))}console.log('renumbered',fix,'to record',more.length,more.slice(0,3));
