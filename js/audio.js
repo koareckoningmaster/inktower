@@ -18,8 +18,9 @@ A.slow=(b,f)=>{const sr=b.sampleRate,x=b.getChannelData(0),W=Math.floor(sr*.03),
 A.hush=()=>{A.tok++;if(A.now){try{A.now.onended=null;A.now.stop()}catch(e){}A.now=null}A.duck(0)};
 A.duck=on=>{if(!A.ctx)return;const t=A.ctx.currentTime;A.gD.gain.cancelScheduledValues(t);A.gD.gain.setTargetAtTime(on?.3:1,t,on?.05:.35)};
 A.play1=(b,tok)=>new Promise(ok=>{if(!b||tok!==A.tok)return ok(false);const s=A.ctx.createBufferSource();s.buffer=b;s.connect(A.gV);A.now=s;s.onended=()=>{if(A.now===s)A.now=null;ok(true)};s.start()});
-/* say(key or list, {slow, line}) : line(i) is called as each clip starts, line(-1) at the end */
-A.say=async(keys,o)=>{o=o||{};const L=(Array.isArray(keys)?keys:[keys]).filter(k=>A.idx[k]);A.hush();if(!L.length||!A.ctx||A.vol.voice<=0){if(o.line)o.line(-1);return false}const tok=A.tok;A.duck(1);const bufs=L.map(k=>A.clip(k));for(let i=0;i<L.length;i++){let b=await bufs[i];if(tok!==A.tok)return false;if(b&&o.slow)b=A.slow(b,1/(o.slow===true?.74:o.slow));if(o.line)o.line(i,L[i]);await A.play1(b,tok);if(tok!==A.tok)return false;if(i<L.length-1)await new Promise(r=>setTimeout(r,o.gap==null?260:o.gap));if(tok!==A.tok)return false}A.duck(0);if(o.line)o.line(-1);return true};
+/* A.pace: how fast he wants to hear Korean, from the settings (1 = as recorded).
+   say(key or list, {slow, line}) : line(i) is called as each clip starts, line(-1) at the end */
+A.say=async(keys,o)=>{o=o||{};const L=(Array.isArray(keys)?keys:[keys]).filter(k=>A.idx[k]);A.hush();if(!L.length||!A.ctx||A.vol.voice<=0){if(o.line)o.line(-1);return false}const tok=A.tok;A.duck(1);const bufs=L.map(k=>A.clip(k));for(let i=0;i<L.length;i++){let b=await bufs[i];if(tok!==A.tok)return false;{const r=(o.slow?o.slow===true?.74:o.slow:1)*(A.pace||1);if(b&&Math.abs(r-1)>.004)b=A.slow(b,1/r)}if(o.line)o.line(i,L[i]);await A.play1(b,tok);if(tok!==A.tok)return false;if(i<L.length-1)await new Promise(r=>setTimeout(r,o.gap==null?260:o.gap));if(tok!==A.tok)return false}A.duck(0);if(o.line)o.line(-1);return true};
 /* ---------- effects ----------
    Every sound is a mix of recordings, made by tools/sfx/mix.py; nothing is synthesized. A name has several takes. They are
    unpacked when they are first needed, so that a phone does not hold hundreds of sounds it never plays. */

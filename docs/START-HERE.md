@@ -31,11 +31,12 @@ The site is the `main` branch, served by GitHub Pages from the root folder. Ther
 | `js/map.js` | the map and the shop |
 | `js/study.js` | what to ask next, spaced review, exam items |
 | `js/stage.js` | the WebGL stage: backgrounds, fighters, ink, light, particles |
+| `js/wipe.js` | every way from one place to the next |
 | `js/battle.js`, `js/rooms.js`, `js/pages.js`, `js/ui.js`, `js/main.js` | everything you see and touch |
 | `js/audio.js` | music, voices, sounds |
 | `js/cloud.js` | saves shared between devices through a secret gist on the player's own account |
 | `js/offline.js`, `sw.js` | install, offline use, updates |
-| `data/study.json` | all study content · `aud.json` where each voice clip sits in `audio/*.mp3` · `art.json` picture lists and accent colors · `songs.json` · `sfx.json` · `lines.json` which voice clip belongs to which story line · `anim.json` drawn clips · `live.json` living paintings |
+| `data/study.json` | all study content · `aud.json` where each voice clip sits in `audio/*.mp3` · `art.json` picture lists and accent colors · `songs.json` · `sfx.json` · `lines.json` which voice clip belongs to which story line · `anim.json` drawn clips · `live.json` living paintings · `fit.json` text sizes on cards |
 
 `sw.js` is written by `tools/site/mksite.py`. Never edit it by hand, and always run that script after changing any file, or devices will not notice the update. A new version waits until the title screen, so nobody loses a fight to it.
 
@@ -65,6 +66,9 @@ The `t/` folder has the browser robots (Playwright). They play in a real browser
 | `view.py size name act:enemies:kind mode` | one picture of a fight (plain, hover, aim, tip, end) |
 | `rooms.py size room[:act] …` | one picture of any room, page or question |
 | `film.py`, `dom.py`, `chest.py` | a strip of pictures of a movement |
+| `movie.py size name scenario fps`, then `look.py` | films real play in exact game time, picture by picture (`scenes.py` has the scenarios: a turn, one enemy, a room, the way from room to map to fight) |
+| `cuts.py size out kinds` | every change of scene, moment by moment |
+| `scan.py sizes languages` | opens every screen and lists text that is cut, tiny, overlapping, and buttons that are covered or too small |
 | `asr/hear.py`, `asr/redo.py` | a speech recognizer listens to new recordings, and unclear lines are recorded again |
 | `rec.py`, `mus.py` | record what comes out of the speakers, and check that songs play to the end |
 

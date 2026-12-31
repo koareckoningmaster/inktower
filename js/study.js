@@ -16,7 +16,7 @@ const mix=(a,f)=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
 const isV=w=>w.length>1&&w.endsWith('다');
 const bat=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172&&c%28>0};
-const short=en=>{let s=strip(en).split(/ \/ |;/)[0].trim();return s.replace(/\s*\((?:humble|polite|honorific|casual|spoken)[^)]*\)/gi,'').trim()};
+const short=en=>{let s=strip(en).split(/ \/ |;/)[0].trim();return s.replace(/\s*\((?:humble|polite|honorific|casual|spoken)[^)]*\)/gi,'').replace(/\s*\([^)]*[가-힣][^)]*\)/g,'').trim()||s};
 
 class Study{
   constructor(D,store,ui){this.D=D;this.store=store;this.ui=ui||{};this.S=store.load()||{};const S=this.S;S.v=1;for(const k of ['w','l','y','x','d','dx'])S[k]=S[k]||{};S.set={q:'normal',nw:'auto',en:'always',lang:'auto',ng:'auto',f0:null,g0:null,u0:null,say:1,...(S.set||{})};
