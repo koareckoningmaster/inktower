@@ -11,6 +11,14 @@ for d,_,fs in os.walk(SRC):
         if f in SKIP or f.startswith('.') or f.endswith(('.map','.py','.log')):continue
         files.append(os.path.relpath(os.path.join(d,f),SRC).replace(os.sep,'/'))
 files.sort();core={};media={};want=set(files)
+# nothing the game asks for may be missing, or the site would go live without its sounds
+J=lambda f:json.load(open(os.path.join(SRC,'data',f)))
+need={'audio/sfx.mp3'}|{f'audio/{k}.mp3' for k in J('aud.json')}|{'music/'+v['f'] for v in J('songs.json')['songs'].values()}
+for k,l in J('aud.json').items():
+    f=os.path.join(SRC,'audio',k+'.mp3')
+    if os.path.exists(f) and max(s+n for _,s,n in l)!=os.path.getsize(f):sys.exit(f'STOP: {k}.mp3 does not match aud.json')
+m=sorted(need-want);
+if m:sys.exit(f'STOP: missing {m[:8]}')
 def is_core(p):
     return p=='index.html' or p.endswith(('.js','.mjs','.css','.json','.woff2','.webmanifest')) or p.startswith('img/icon-')
 for p in files:
