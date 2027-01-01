@@ -56,7 +56,17 @@ MT.rollCard=(run,o)=>{o=o||{};const d=MT.dice(run,'card');let rar=o.rar;if(!rar)
 MT.cardChoices=(run,n,o)=>{const out=[];while(out.length<n){const id=MT.rollCard(run,{...(o||{}),not:out});if(!out.includes(id))out.push(id)}const d=MT.dice(run,'card');return out.map(id=>{const c=MT.mkCard(id);if(MT.CARDS[id].r!=='R'&&d.chance((run.act-1)*.2))c.up=1;return c})};
 MT.rollRelic=(run,tier)=>{const d=MT.dice(run,'relic');const t=tier||d.weighted([['C',50],['U',33],['R',17]]);const locked=MT.lockedRelics?MT.lockedRelics():null;
   for(const k of [t,'U','C','R']){const p=Object.keys(MT.RELICS).filter(id=>MT.RELICS[id].r===k&&!MT.has(run,id)&&!(locked&&locked.has(id)));if(p.length)return d.pick(p)}return 'ricecake'};
-MT.rollPotion=run=>MT.dice(run,'relic').pick(Object.keys(MT.POTIONS));
+MT.rollPotion=(run,not)=>MT.dice(run,'relic').weighted(Object.keys(MT.POTIONS).filter(id=>id!==not).map(id=>[id,{C:6,U:4,R:2}[MT.POTIONS[id].r]||6]));
+/* how many cards a reward shows */
+MT.nCards=run=>3+(MT.has(run,'glasses')?1:0);
+/* three of the five things the helper of this act could give; on the very first climb the old man brings his three axes */
+MT.giftsOf=run=>{const g=run.gf=run.gf||{};if(!g[run.act]){const l=MT.SPIRITS[run.act].gifts;g[run.act]=run.first&&run.act===1?l.slice(0,3):MT.dice(run,'relic').shuffle(l).slice(0,3).sort((a,b)=>l.indexOf(a)-l.indexOf(b))}return g[run.act]};
+/* a rest site: some relics notice that you came by */
+MT.onRest=run=>{for(const r of run.relics){const f=MT.RELICS[r.id].onRest;if(f)f(run,r)}};
+/* every Slash and Block becomes another card and keeps its word */
+MT.reknit=run=>{const out=[];run.deck.forEach((c,i)=>{if(c.id!=='slash'&&c.id!=='guard')return;const k=MT.mkCard(MT.rollCard(run,{keepPity:1}));k.w=c.w;k.lv=c.lv;k.up=MT.def(k).u?1:0;if(c.en&&MT.canEnchant&&MT.canEnchant(k,c.en))k.en=c.en;run.deck[i]=k;out.push(k)});return out};
+/* rooms of the next floor that no path leads to: the cable car goes there */
+MT.mapRide=run=>{const m=run.map,r=run.relics.find(x=>x.id==='ticket');if(!m||!m.at||!r||!(r.n>0)||m.at.y>=MT.ROWS-1)return [];return m.rows[m.at.y+1].filter(n=>n&&!m.at.to.includes(n.x))};
 
 /* ---------- the fight ---------- */
 const NOUI={fx(){return Promise.resolve()},choose(o){const l=o.list.slice();return Promise.resolve(l.slice(0,o.min==null?o.n:Math.max(o.min,Math.min(o.n,l.length))))},ask(){return Promise.resolve(null)},option(){return Promise.resolve(0)}};
@@ -100,7 +110,7 @@ class Fight{
   endTurn(){if(this.phase!=='me'||!this.ready||this.over)return;this.ready=false;return this.push(()=>this.finishTurn())}
   async finishTurn(){this.phase='foe';await this.emit('onTurnEnd');if(this.over)return;for(const l of [this.hand,this.disc,this.draw])for(const c of l)if(c.free)delete c.free;/* “costs 0 this turn” ends here */
     const kept=[],out=[];for(const c of this.hand){if(this.keeps(c)||(this.t.keepAll&&!MT.def(c).eth&&!c.eth))kept.push(c);else out.push(c)}
-    for(const c of kept){c.keep=0;if(c.en==='b2g15'&&!c.almost){c.almost=1;c.k-=1}}
+    {const h=kept.map(c=>this.holds(c)).find(Boolean);if(h)this.ui.fx('relic',{id:h})}for(const c of kept){c.keep=0;if(c.en==='b2g15'&&!c.almost){c.almost=1;c.k-=1}}
     this.hand=kept;for(const c of out){if(MT.def(c).eth||c.eth){this.gone.push(c)}else this.disc.push(c)}if(out.length)await this.fx('discardHand',{cards:out});
     /* what is already on you runs down after the enemies have acted; what they add now stays whole for your next turn */
     const had=['weak','vuln','frail','fog'].filter(k=>this.P.pw[k]);await this.fx('turn',{me:0});
@@ -112,7 +122,8 @@ class Fight{
     await this.emit('onRoundEnd');if(this.over)return;await this.turnStart()}
   /* ink soaks in at the start of its owner's turn */
   async soak(e){const n=e.pw.ink||0;if(n<=0)return;await this.fx('soak',{e,n});await this.hurt(e,n,{pierce:1,ink:1});if(e.hp>0&&(e.pw.ink||0)>0)this.setPow(e,'ink',e.pw.ink-1)}
-  keeps(c){const d=MT.def(c);return c.keep||MT.val(c,'ret')||c.en==='b1g24'||(c.en==='b2g15'&&!c.almost)}
+  keeps(c){return c.keep||MT.val(c,'ret')||c.en==='b1g24'||(c.en==='b2g15'&&!c.almost)||!!this.holds(c)}
+  holds(c){for(const r of this.run.relics){const f=MT.RELICS[r.id].keeps;if(f&&f(this,c))return r.id}return null}
   after(e){this.tick(e)}
   tick(x){for(const k of ['weak','vuln','frail','fog'])if(x.pw[k])this.setPow(x,k,x.pw[k]-1);if(x.pw.regen&&x!==this.P){this.healE(x,x.pw.regen);this.setPow(x,'regen',x.pw.regen-1)}if(x.pw.strdown){this.setPow(x,'str',(x.pw.str||0)+x.pw.strdown);this.setPow(x,'strdown',0)}}
   async act(e){const m=e.int;await this.fx('enemyAct',{e,m});if(m.d!=null){const h=this.intentDmg(e).h;for(let i=0;i<h&&!this.over&&e.hp>0;i++){const base=typeof m.d==='function'?m.d(this,e):m.d;await this.hitMe(e,this.calcE(e,base),{i,h})}}
@@ -134,12 +145,14 @@ class Fight{
   async gate(t){await this.fx('gate',{t});const r=this.study?await this.study.exam(this,t):'right';if(this.over)return;if(r==='right'){this.setPow(t,'stun',1);t.block=0;await this.imprint(2);await this.right('exam')}else{await this.pow(t,'str',2);t.block+=12;await this.fx('eblock',{e:t,n:12});await this.wrong()}if(t.def.onGate)await t.def.onGate(this,t,r)}
   async die(t){if(t.dead)return;if(t.def.phase&&await t.def.phase(this,t))return;t.dead=1;t.hp=0;await this.fx('die',{t});if(t.def.onDeath)await t.def.onDeath(this,t);await this.emit('onEnemyDeath',{t});if(!this.alive().filter(e=>!e.def.minion).length){for(const e of this.alive()){e.hp=0;e.dead=1;await this.fx('die',{t:e})}await this.win()}}
   async win(){if(this.over)return;this.over='win';this.q=[];await this.emit('onWin');await this.fx('win',{})}
+  /* the hero runs: the fight is over and nothing is won */
+  async escape(){if(this.over)return;this.over='ran';this.q=[];await this.fx('ran',{})}
   async flee(e){e.fled=1;await this.fx('flee',{e});if(!this.alive().length)await this.win()}
-  async hitMe(e,n,o){if(this.over)return;n=this.mod('hurtMe',n,{e});if(this.P.pw.slip){this.setPow(this.P,'slip',this.P.pw.slip-1);await this.fx('miss',{e});return}const b=Math.min(this.P.block,n);this.P.block-=b;const real=n-b;await this.fx('hitMe',{e,n:real,b,o});
+  async hitMe(e,n,o){if(this.over)return;n=this.mod('hurtMe',n,{e});if(this.P.pw.slip){this.setPow(this.P,'slip',this.P.pw.slip-1);await this.fx('miss',{e});return}const b=Math.min(this.P.block,n);this.P.block-=b;const real=this.mod('loseCap',n-b,{},1);await this.fx('hitMe',{e,n:real,b,o});
     if(real>0){await this.loseHp(real,{e,shown:1})}if(this.over)return;
     const th=(this.P.pw.thorns||0)+(this.P.pw.trap||0);if(th&&e&&e.hp>0)await this.hurt(e,th,{});if(real>0&&e&&e.hp>0)await this.emit('onHurtMe',{e,n:real});
     if(real>0)for(const c of this.disc.slice())if(c.en==='b1g23'&&this.hand.length<10){this.disc.splice(this.disc.indexOf(c),1);this.hand.push(c);await this.fx('toHand',{cards:[c]})}}
-  async loseHp(n,o){o=o||{};if(n<=0||this.over)return;this.run.hp=Math.max(0,this.run.hp-n);this.t.lostNow=(this.t.lostNow||0)+n;this.tot.lostHp+=n;this.tot.hitOnce=1;if(!o.shown)await this.fx('lose',{n});
+  async loseHp(n,o){o=o||{};n=this.mod('loseCap',n,{},1);if(n<=0||this.over)return;this.run.hp=Math.max(0,this.run.hp-n);this.t.lostNow=(this.t.lostNow||0)+n;this.tot.lostHp+=n;this.tot.hitOnce=1;if(!o.shown)await this.fx('lose',{n});
     if(this.run.hp<=0){const saved=this.mod('onDying',false,{});if(saved){await this.fx('saved',{k:saved});return}this.over='lose';this.q=[];await this.fx('lose_fight',{})}}
   async heal(n){const v=MT.heal(this.run,n);if(v)await this.fx('heal',{n:v})}
   healE(e,n){const v=Math.min(e.maxHp-e.hp,n);e.hp+=v;if(v)this.fx('healE',{e,n:v})}
@@ -149,13 +162,16 @@ class Fight{
   async cardBlock(c,o){const n=o&&o.n!=null?o.n:this.num(c,'b');this.P.block=Math.min(999,this.P.block+n);await this.fx('block',{n});await this.emit('onBlock',{n})}
   setPow(x,k,n){if(!n)delete x.pw[k];else x.pw[k]=n;this.fx('pow',{x,k,n,quiet:1})}
   async pow(x,k,n){if(!x||(x!==this.P&&x.hp<=0))return;const d=MT.POWERS[k];const bad=d.bad?(n>0):(k==='str'||k==='dex')&&n<0;if(bad&&x===this.P&&this.mod('ward',false,{k})){await this.fx('ward',{});return}if(bad&&x!==this.P&&x.pw.ward){this.setPow(x,'ward',x.pw.ward-1);await this.fx('say',{e:x,k:'막음',e2:'Resisted'});return}
-    if(k==='ink'&&x!==this.P)n=this.mod('inkUp',n,{x});x.pw[k]=(x.pw[k]||0)+n;if(!x.pw[k])delete x.pw[k];await this.fx('pow',{x,k,n});if(x!==this.P&&bad)await this.emit('onDebuff',{x,k,n})}
+    if(k==='ink'&&x!==this.P)n=this.mod('inkUp',n,{x},1);x.pw[k]=(x.pw[k]||0)+n;if(!x.pw[k])delete x.pw[k];await this.fx('pow',{x,k,n});if(x!==this.P&&bad)await this.emit('onDebuff',{x,k,n})}
   async powAll(k,n){for(const e of this.alive())await this.pow(e,k,n)}
   energy(n){this.en=Math.max(0,this.en+n);this.fx('energy',{n})}
   async imprint(n){this.imp=Math.min(9,this.imp+n);await this.fx('imprint',{n})}
 
   /* ---------- cards ---------- */
-  async drawN(n){const got=[];for(let i=0;i<n;i++){if(this.P.pw.nodraw)break;if(this.hand.length>=10)break;if(!this.draw.length){if(!this.disc.length)break;this.draw=this.d.shuffle(this.disc);this.disc=[];await this.fx('shuffle',{n:this.draw.length})}const c=this.draw.pop();this.hand.push(c);got.push(c);if(this.study)this.study.drew(this,c);await this.fx('draw',{cards:[c],i});if(c.en==='b1g9')await this.block(3,{raw:1});const od=MT.def(c).onDraw;if(od)await od(this,c)}return got}
+  async drawN(n){const got=[];for(let i=0;i<n;i++){if(this.P.pw.nodraw)break;if(this.hand.length>=10)break;if(!await this.refill())break;const c=this.draw.pop();this.hand.push(c);got.push(c);if(this.study)this.study.drew(this,c);await this.fx('draw',{cards:[c],i});if(c.en==='b1g9')await this.block(3,{raw:1});const od=MT.def(c).onDraw;if(od)await od(this,c);if('XC'.includes(MT.def(c).t))await this.emit('onJunk',{c})}return got}
+  async refill(){if(this.draw.length)return true;if(!this.disc.length)return false;this.draw=this.d.shuffle(this.disc);this.disc=[];await this.fx('shuffle',{n:this.draw.length});await this.emit('onShuffle',{});return this.draw.length>0}
+  /* the top cards of the pile play themselves */
+  async runTop(n){for(let i=0;i<n&&!this.over;i++){if(!await this.refill())break;const c=this.draw.pop(),d=MT.def(c);if(d.un||(d.need&&!d.need(this,c))||!this.alive().length){this.disc.push(c);await this.fx('auto',{c,no:1});continue}await this.fx('auto',{c});c.x=MT.val(c,'c')==='X'?this.en:0;await this.resolve(c,d.tg?this.d.pick(this.alive()):null,0,1)}}
   async add(id,where,n,o){const out=[];for(let i=0;i<(n||1);i++){const c={...MT.mkCard(id,o&&o.up),g:0,k:0,temp:1,...(o&&o.set||{})};if(where==='hand'&&this.hand.length>=10)where='disc';if(where==='draw')this.draw.splice(this.d.int(0,this.draw.length),0,c);else this[where].push(c);out.push(c)}await this.fx('add',{cards:out,where});return out}
   async exhaust(c,from){const L=from||(this.hand.includes(c)?this.hand:this.disc.includes(c)?this.disc:this.draw);const i=L.indexOf(c);if(i>=0)L.splice(i,1);this.gone.push(c);await this.fx('exhaust',{c});await this.emit('onExhaust',{c})}
   async discard(c){const i=this.hand.indexOf(c);if(i>=0)this.hand.splice(i,1);this.disc.push(c);await this.fx('discard',{c});this.t.disc++;this.tot.disc++;await this.emit('onDiscard',{c});if(!this.over&&this.phase==='me'&&this.sneaky(c))await this.sneak(c)}
@@ -163,7 +179,8 @@ class Fight{
   sneaky(c){const d=MT.def(c);return !!((d.sly||this.P.pw.freed)&&!d.un&&!d.token)}
   async sneak(c){const d=MT.def(c),i=this.disc.indexOf(c);if(i<0||!this.alive().length||(d.need&&!d.need(this,c)))return;this.disc.splice(i,1);await this.fx('sneak',{c});c.x=0;await this.resolve(c,d.tg?this.d.pick(this.alive()):null,0,1)}
   costOf(c){const d=MT.def(c);let v=MT.val(c,'c');if(v==='X')return 'X';if(v==null||v<0)return v;if(c.free)return 0;if(c.en==='b1g20')return 0;if(c.en==='b2g7'&&v>1)v=1;if(c.en==='b2g4')v-=Math.floor((c.uses||0)/2);if(d.cheap)v-=d.cheap(this,c);v+=c.k||0;return Math.max(0,v)}
-  can(c,t){const d=MT.def(c);if(this.over||this.phase!=='me'||!this.ready)return '';if(d.un)return 'un';const k=this.costOf(c);if(k!=='X'&&k>this.en&&!(c.en==='b1g21'&&this.run.hp>(k-this.en)*2))return 'energy';if(d.need&&!d.need(this,c))return 'need';return 'ok'}
+  can(c,t){const d=MT.def(c);if(this.over||this.phase!=='me'||!this.ready)return '';if(d.un)return 'un';const lim=this.limit();if(lim&&this.t.played>=lim)return 'breath';const k=this.costOf(c);if(k!=='X'&&k>this.en&&!(c.en==='b1g21'&&this.run.hp>(k-this.en)*2))return 'energy';if(d.need&&!d.need(this,c))return 'need';return 'ok'}
+  limit(){for(const r of this.run.relics){const m=MT.RELICS[r.id].max;if(m)return m}return 0}
   needsTarget(c){return !!MT.def(c).tg}
   play(c,t){if(this.can(c,t)!=='ok')return false;const d=MT.def(c);if(d.tg&&(!t||t.hp<=0)){const a=this.alive();if(a.length===1)t=a[0];else return false}
     const i=this.hand.indexOf(c);if(i<0)return false;this.hand.splice(i,1);let k=this.costOf(c),x=0;if(k==='X'){x=this.en;k=this.en}let pay=0;if(k>this.en){pay=(k-this.en)*2;k=this.en}this.en-=k;c.x=x;this.fx('picked',{c,t});this.push(()=>this.resolve(c,t,pay));return true}
@@ -180,7 +197,7 @@ class Fight{
     await this.emit('onPlay',{c,t});if(c.en==='b2g13')await this.emit('onPlay',{c,t,twice:1});
     const hot=c.hot;c.res=0;c.hot=0;if(d.t==='P'){await this.fx('gone',{c,power:1})}else if(MT.val(c,'ex')||d.token||c.en==='b2g19'||c.ex1){this.gone.push(c);await this.fx('gone',{c});await this.emit('onExhaust',{c})}else{this.disc.push(c);await this.fx('toDiscard',{c})}
     if(!this.over&&!this.alive().length)await this.win()}
-  async usePotion(i,t){const id=this.run.potions[i];if(!id||this.over)return;const p=MT.POTIONS[id];if(p.tg&&!t){const a=this.alive();if(a.length===1)t=a[0];else return}this.run.potions[i]=null;return this.push(async()=>{await this.fx('potion',{id,t});await p.use(this,t);await this.emit('onPotion',{id});if(!this.over&&!this.alive().length)await this.win()})}
+  async usePotion(i,t){const id=this.run.potions[i];if(!id||this.over)return;const p=MT.POTIONS[id];if(p.can&&!p.can(this))return;if(p.tg&&!t){const a=this.alive();if(a.length===1)t=a[0];else return}this.run.potions[i]=null;return this.push(async()=>{await this.fx('potion',{id,t});await p.use(this,t);await this.emit('onPotion',{id});if(!this.over&&!this.alive().length)await this.win()})}
   choose(o){return this.ui.choose(o)}
 
   /* ---------- letters: two or three glass letters that spell a real word: MT.WORD.d damage to everyone, MT.WORD.n cards ---------- */

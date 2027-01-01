@@ -3,6 +3,8 @@
 const MT=R.MT=R.MT||{};const L=MT.RELICS={};
 const rel=(id,k,e,r,x,xe,o)=>{L[id]={id,k,e,r,x,xe,...o}};
 const t1=f=>(g,r)=>g.turn===1?f(g,r):0;
+/* throw away as many cards as you like and draw the same number */
+const swapAny=async g=>{if(!g.hand.length)return;const p=await g.choose({list:g.hand,n:g.hand.length,min:0,k:'버릴 카드를 고르세요. 그만큼 다시 뽑습니다.',e:'Choose any number of cards to discard. You draw that many.',why:'swap'});let n=0;for(const c of p)if(!g.over&&g.hand.includes(c)){await g.discard(c);n++}if(n&&!g.over)await g.drawN(n)};
 rel('knife','낡은 유리칼','Old Glass Cutter','B','첫 턴에 카드를 2장 더 뽑는다.','Draw 2 more cards on the first turn.',{drawCount:(g,r,v)=>g.turn===1?v+2:v});
 rel('inkstone','녹슨 물통','Rusty Water Can','C','전투를 시작할 때 모든 적에게 녹이 4 슨다.','Start each fight by applying 4 Rust to all enemies.',{onStart:g=>g.powAll('ink',4)});
 rel('lamp','라디오','Radio','C','전투를 시작할 때 신호를 2칸 얻는다.','Start each fight with 2 Signal.',{onStart:g=>g.imprint(2)});
@@ -16,12 +18,12 @@ rel('tag','권투 장갑','Boxing Gloves','C','강적이나 우두머리와 싸�
 rel('needles','철조망','Barbed Wire','C','가시를 3 얻고 전투를 시작한다.','Start each fight with 3 Thorns.',{onStart:g=>g.pow(g.P,'thorns',3)});
 rel('notes','메모지','Sticky Notes','C','오답이 나와도 방어를 5 얻는다. 실수에서 배운다.','A wrong answer still gives 5 Block. You learn from mistakes.',{onWrong:g=>g.block(5,{raw:1})});
 rel('earphones','이어폰','Earphones','C','글자를 보지 않고 듣기만으로 맞히면 신호를 1칸 더 얻는다.','Get an answer right by ear alone and gain 1 more Signal.',{onRight:(g,r,a)=>a.kind==='ear'&&g.imprint(1)});
-rel('warmer','손난로','Hand Warmer','C','턴이 끝날 때 남은 전력을 1까지 다음 턴에 쓴다.','Carry up to 1 unused energy into the next turn.',{onTurnEnd:g=>{g.saved=Math.min(1,g.en);if(g.saved){g.src=null;g.fx('relic',{id:'warmer'})}}});
+rel('warmer','손난로','Hand Warmer','C','턴이 끝날 때 남은 전력을 1까지 다음 턴에 쓴다.','Carry up to 1 unused energy into the next turn.',{onTurnEnd:g=>{const k=Math.min(1,g.en);g.saved=Math.max(g.saved||0,k);if(k){g.src=null;g.fx('relic',{id:'warmer'})}}});
 rel('talisman','회로 부적','Circuit Charm','U','전투마다 첫 번째 나쁜 효과를 막는다.','Blocks the first bad effect in each fight.',{onStart:(g,r)=>{r.n=1},ward:(g,r,v)=>{if(v)return v;if(r.n){r.n=0;return true}return v}});
 rel('glass','모래시계','Hourglass','U','턴을 시작할 때마다 모든 적에게 피해를 3 준다.','Deal 3 damage to all enemies at the start of each turn.',{onTurnStart:async g=>{for(const e of g.alive())await g.hurt(e,3,{})}});
 rel('lens','돋보기','Magnifying Glass','U','정답을 맞힌 턴에는 공격 피해가 2 늘어난다.','On turns with a right answer, attacks deal 2 more damage.',{cardDmg:(g,r,v)=>g.t.right?v+2:v});
 rel('scissors','가위','Scissors','U','내 차례에 카드를 버릴 때마다 방어를 3 얻는다.','Gain 3 Block for every card you discard on your turn.',{onDiscard:g=>g.block(3,{raw:1})});
-rel('mask','방독면','Gas Mask','U','공격 카드를 10장 쓸 때마다 그 공격의 피해가 두 배가 된다.','Every 10th attack card deals double damage.',{cardDmg:(g,r,v)=>r.n===9?v*2:v,onPlay:(g,r,a)=>{if(MT.def(a.c).t==='A')r.n=((r.n||0)+1)%10}});
+rel('mask','방독면','Gas Mask','U','공격 카드를 10장 쓸 때마다 그 공격의 피해가 두 배가 된다.','Every 10th attack card deals double damage.',{cnt:r=>r.n||0,cardDmg:(g,r,v)=>r.n===9?v*2:v,onPlay:(g,r,a)=>{if(MT.def(a.c).t==='A')r.n=((r.n||0)+1)%10}});
 rel('lantern','손전등','Flashlight','U','첫 턴에 전력을 1 더 얻는다.','Gain 1 more energy on the first turn.',{onTurnStart:t1(g=>g.energy(1))});
 rel('herbs','구급상자','First-Aid Kit','U','물건을 쓸 때마다 체력을 5 회복한다.','Recover 5 HP whenever you use an item.',{onPotion:g=>g.heal(5)});
 rel('key','열쇠 꾸러미','Bunch of Keys','U','보물 상자에서 유물을 하나 더 얻는다.','Treasure chests give 1 more relic.');
@@ -51,33 +53,80 @@ rel('babycoat','아기 옷','Baby Clothes','X','전투마다 첫 번째 공격�
 rel('coral','전선 산호','Wire Coral','X','턴마다 전력을 1 더 얻는다. 쉬는 곳에서 체력을 회복할 수 없다.','Gain 1 more energy each turn. You can’t recover HP at rest sites.',{en:1,norest:1});
 rel('clam','진주 조개','Pearl Clam','X','희귀 카드 1장을 고르고, 카드 1장을 덱에서 없앤다.','Choose a rare card, and remove a card from your deck.',{todo:['rare',1,'cut',1]});
 rel('scale','빛나는 비늘','Glowing Scale','X','턴을 시작할 때마다 방어를 6 얻는다.','Gain 6 Block at the start of each turn.',{onTurnStart:g=>g.block(6,{raw:1})});
-MT.RELIC_ART=['knife inkstone lamp shoes coins ricecake bandage umbrella bells tag needles notes earphones warmer talisman glass lens scissors mask lantern herbs key scarf skein'.split(' '),'typecase abacus compass calendar metaltype seal tigerclaw turtle pearl ginseng silverknife zither brazier cloth recorder goldaxe silveraxe ironaxe redthread soup babycoat coral clam scale'.split(' ')];
+/* ---------- the second load: things from the product lists of the reading test (w: the product word, its advert stands in the tooltip). cnt: a number shown on the picture ---------- */
+const zero=(g,c)=>!MT.def(c).un&&!MT.def(c).eth&&!c.eth&&g.costOf(c)===0;
+const note=(g,id)=>{g.src=null;g.fx('relic',{id})};
+const every=(n,f,only)=>({cnt:r=>r.n||0,onPlay:async(g,r,a)=>{if(only&&MT.def(a.c).t!==only)return;r.n=((r.n||0)+1)%n;if(!r.n)await f(g)}});
+rel('bike','자전거','Bicycle','C','바퀴를 돌려서 전기를 만든다. 공격 카드를 6장 쓸 때마다 전력을 1 얻는다.','Its wheels make electricity. Every 6 attack cards give 1 energy.',every(6,g=>g.energy(1),'A'));
+rel('chair','의자','Folding Chair','C','두 번째 턴을 시작할 때 방어를 14 얻는다.','Gain 14 Block at the start of your second turn.',{onTurnStart:g=>g.turn===2?g.block(14,{raw:1}):0});
+rel('pillow','베개','Pillow','C','쉬는 곳에 들르면 다음 전투의 첫 턴에 전력을 2 더 얻고 카드를 2장 더 뽑는다.','After a rest site, the first turn of your next fight gives 2 more energy and 2 more cards.',{cnt:r=>r.n?'!':0,onRest:(run,r)=>{r.n=1},onTurnStart:async(g,r)=>{if(g.turn===1&&r.n){r.n=0;g.energy(2);await g.drawN(2)}}});
+rel('ring','반지','Ring','C','약속을 떠올리면 힘이 난다. 체력이 절반보다 적으면 공격 피해가 3 늘어난다.','Remembering a promise gives you strength. Below half your HP, attacks deal 3 more damage.',{cardDmg:(g,r,v)=>g.run.hp<g.run.maxHp/2?v+3:v});
+rel('clock','시계','Wristwatch','U','한 턴에 카드를 3장까지만 쓰면 다음 턴에 카드를 2장 더 뽑는다.','Play no more than 3 cards in a turn and you draw 2 more next turn.',{onTurnEnd:g=>{if(g.t.played<=3){g.next.draw+=2;note(g,'clock')}}});
+rel('laptop','노트북','Laptop','U','카드를 8장 쓸 때마다 카드를 1장 뽑는다.','Every 8 cards you play draw 1 card.',every(8,g=>g.drawN(1)));
+rel('washer','세탁기','Washing Machine','U','카드 더미를 다시 섞을 때마다 방어를 8 얻는다.','Gain 8 Block whenever your draw pile is shuffled again.',{onShuffle:g=>g.block(8,{raw:1})});
+rel('wardrobe','옷장','Wardrobe','U','비용이 0인 카드는 턴이 끝나도 손에 남는다. 그런 카드 1장마다 방어를 2 얻는다.','Cards that cost 0 stay in your hand at the end of your turn. Each of them gives 2 Block.',{keeps:(g,c)=>zero(g,c),onTurnEnd:g=>{const n=g.hand.filter(c=>zero(g,c)).length;return n?g.block(n*2,{raw:1}):0}});
+rel('desk','책상','Folding Desk','U','첫 턴에 카드를 1장 더 뽑는다. 그리고 원하는 만큼 버리고 그만큼 다시 뽑는다.','On your first turn, draw 1 more card. Then discard any number of cards and draw that many.',{drawCount:(g,r,v)=>g.turn===1?v+1:v,onTurnStart:t1(g=>swapAny(g))});
+rel('humid','가습기','Humidifier','U','공기가 축축해진다. 적에게 녹이 슬 때마다 1 더 슨다.','The air turns damp: whenever you apply Rust, apply 1 more.',{inkUp:(g,r,v)=>v+1});
+rel('purifier','정수기','Water Purifier','U','나쁜 카드를 뽑을 때마다 카드를 1장 더 뽑는다.','Whenever you draw a bad card, draw 1 more.',{onJunk:g=>g.drawN(1)});
+rel('vacuum','청소기','Vacuum Cleaner','U','적이 쓰러질 때마다 전력을 1 얻고 카드를 2장 뽑는다.','Whenever an enemy falls, gain 1 energy and draw 2 cards.',{onEnemyDeath:async g=>{if(g.over||!g.alive().length)return;g.energy(1);await g.drawN(2)}});
+rel('glasses','안경','Glasses','U','더 잘 보인다. 전투에서 이기면 3장이 아니라 4장 중에서 카드를 고른다.','You see better: after a fight you choose from 4 cards instead of 3.');
+rel('cardoor','자동차 문','Car Door','R','방패처럼 들고 다닌다. 한 턴에 체력을 20 넘게 잃지 않는다.','You carry it like a shield: you never lose more than 20 HP in one turn.',{w:'자동차',loseCap:(g,r,v)=>Math.min(v,Math.max(0,20-(g.t.lostNow||0)))});
+rel('campbed','침대','Camp Bed','R','쉬는 곳에서 두 가지를 할 수 있다.','At rest sites you can do two things.');
+rel('fridge','냉장고','Refrigerator','R','쓰지 않은 전력이 다음 턴까지 남는다.','Energy you don’t use stays for the next turn.',{onTurnEnd:g=>{if(g.en>0){g.saved=Math.max(g.saved||0,g.en);note(g,'fridge')}}});
+rel('piano','피아노','Toy Piano','R','파워 카드를 쓸 때마다 카드를 1장 뽑는다. 그리고 손에 있는 카드 1장의 비용이 이번 턴에 0이 된다.','Whenever you play a power, draw 1 card. Then one card in your hand costs 0 this turn.',{onPlay:async(g,r,a)=>{if(MT.def(a.c).t!=='P')return;await g.drawN(1);const l=g.hand.filter(c=>!MT.def(c).un&&g.costOf(c)!=='X'&&g.costOf(c)>0);if(!l.length)return;g.d.pick(l).free=1;note(g,'piano')}});
+rel('dumbbell','아령','Dumbbell','R','전투를 시작할 때 힘을 1 얻는다. 쉬는 곳에서 운동하면 1씩 늘어난다. 3까지 늘릴 수 있다.','Start each fight with 1 Strength. Work out at rest sites to raise it by 1 each time, up to 3.',{cnt:r=>r.n||0,get:(run,r)=>{r.n=1},onStart:(g,r)=>r.n?g.pow(g.P,'str',r.n):0});
+rel('ticket','케이블카 표','Cable Car Ticket','X','길이 이어지지 않은 방에도 5번 갈 수 있다.','Five times, ride to a room that no path leads to.',{cnt:r=>r.n,get:(run,r)=>{r.n=5}});
+rel('spade','삽','Folding Spade','X','쉬는 곳에서 땅을 파면 유물이 나온다.','At rest sites you can dig up a relic.');
+rel('gloves','장갑','Knitted Gloves','X','턴이 끝나도 손에 있는 카드를 버리지 않는다.','You no longer discard your hand at the end of your turn.',{onTurnEnd:g=>{g.t.keepAll=1;if(g.hand.length)note(g,'gloves')}});
+rel('knitting','뜨개바늘','Knitting Needles','X','덱에 있는 베기와 막기를 모두 풀어서 다른 카드로 다시 뜬다. 새로 뜬 카드는 모두 고친 카드다.','Unravel every Slash and Block in your deck and knit them into other cards, all of them already fixed up.',{get:run=>{MT.knitted=MT.reknit(run)},todo:['knit',1]});
+rel('airtank','산소통','Air Tank','X','턴마다 전력을 1 더 얻는다. 숨이 차서 한 턴에 카드를 6장까지만 쓸 수 있다.','Gain 1 more energy each turn. You run short of breath: play at most 6 cards a turn.',{en:1,max:6});
+rel('net','그물','Fishing Net','X','전투를 시작할 때 모든 적이 2턴 동안 약화되고 취약해진다.','Every fight starts with all enemies Weak and Vulnerable for 2 turns.',{onStart:async g=>{await g.powAll('weak',2);await g.powAll('vuln',2)}});
+MT.RELIC_ART=['knife inkstone lamp shoes coins ricecake bandage umbrella bells tag needles notes earphones warmer talisman glass lens scissors mask lantern herbs key scarf skein'.split(' '),'typecase abacus compass calendar metaltype seal tigerclaw turtle pearl ginseng silverknife zither brazier cloth recorder goldaxe silveraxe ironaxe redthread soup babycoat coral clam scale'.split(' '),'clock bike laptop washer chair cardoor desk wardrobe campbed pillow humid fridge purifier vacuum glasses ring piano dumbbell ticket spade gloves knitting airtank net'.split(' ')];
 
 /* ---------- everyday goods: the products from the reading section, used like potions. w is the product word ---------- */
-const P=MT.POTIONS={};const pot=(id,k,e,x,xe,o)=>{P[id]={id,k,e,x,xe,...o}};
+const P=MT.POTIONS={};const pot=(id,k,e,x,xe,o)=>{P[id]={id,k,e,x,xe,r:'C',...o}};/* r: how often it turns up, and its price */
 pot('coldmed','감기약','Cold Medicine','나에게 걸린 나쁜 효과를 모두 없앤다.','Clears every bad effect on you.',{use:g=>{for(const k of ['weak','vuln','frail','fog','grab'])if(g.P.pw[k])g.setPow(g.P,k,0);if((g.P.pw.str||0)<0)g.setPow(g.P,'str',0)}});
 pot('digest','소화제','Digestive Medicine','손에 있는 나쁜 카드를 없애고 카드를 3장 뽑는다.','Bad cards in your hand vanish. Draw 3 cards.',{use:async g=>{for(const c of g.hand.slice())if('XC'.includes(MT.def(c).t))await g.exhaust(c);await g.drawN(3)}});
 pot('eyedrops','안약','Eye Drops','눈이 맑아진다. 신호를 3칸 얻는다.','Your eyes clear up. Gain 3 Signal.',{use:g=>g.imprint(3)});
-pot('milk','우유','Milk','체력을 15 회복한다.','Recover 15 HP.',{use:g=>g.heal(15),any:run=>MT.heal(run,15)});
-pot('juice','주스','Juice','전력을 2 얻는다.','Gain 2 energy.',{use:g=>g.energy(2)});
+pot('milk','우유','Milk','체력을 15 회복한다.','Recover 15 HP.',{r:'U',use:g=>g.heal(15),any:run=>MT.heal(run,15)});
+pot('juice','주스','Juice','전력을 2 얻는다.','Gain 2 energy.',{r:'U',use:g=>g.energy(2)});
 pot('gum','껌','Chewing Gum','모든 적이 3턴 동안 약화된다.','All enemies are Weak for 3 turns.',{use:g=>g.powAll('weak',3)});
-pot('soap','비누','Soap','미끄러워서 다음 공격을 피한다.','You’re so slippery that you avoid the next hit.',{use:g=>g.pow(g.P,'slip',1)});
+pot('soap','비누','Soap','미끄러워서 다음 공격을 피한다.','You’re so slippery that you avoid the next hit.',{r:'U',use:g=>g.pow(g.P,'slip',1)});
 pot('perfume','향수','Perfume','모든 적이 2턴 동안 취약해진다.','All enemies are Vulnerable for 2 turns.',{use:g=>g.powAll('vuln',2)});
 pot('shampoo','샴푸','Shampoo','거품이 몸을 감싼다. 방어를 15 얻는다.','Bubbles wrap around you. Gain 15 Block.',{use:g=>g.block(15,{raw:1})});
-pot('dye','염색약','Hair Dye','머리 대신 쇠에 바른다. 적에게 녹이 10 슨다.','You put it on metal instead of hair. Apply 10 Rust to an enemy.',{tg:1,use:(g,t)=>g.pow(t,'ink',10)});
+pot('dye','염색약','Hair Dye','머리 대신 쇠에 바른다. 적에게 녹이 10 슨다.','You put it on metal instead of hair. Apply 10 Rust to an enemy.',{r:'U',tg:1,use:(g,t)=>g.pow(t,'ink',10)});
 pot('detergent','세제','Laundry Detergent','적의 힘과 방어를 씻어 내고 피해를 12 준다.','Wash away an enemy’s Strength and Block, then deal 12 damage.',{tg:1,use:async(g,t)=>{t.block=0;if((t.pw.str||0)>0)g.setPow(t,'str',0);await g.hurt(t,12,{})}});
 pot('toothpaste','치약','Toothpaste','민첩을 2 얻는다.','Gain 2 Dexterity.',{use:g=>g.pow(g.P,'dex',2)});
 pot('tissue','휴지','Tissue','카드를 3장 뽑는다.','Draw 3 cards.',{use:g=>g.drawN(3)});
 pot('newspaper','신문','Newspaper','신문지를 말아서 적을 때린다. 피해를 22 준다.','Roll it up and whack an enemy for 22 damage.',{tg:1,use:(g,t)=>g.hurt(t,22,{})});
-pot('bread','빵','Bread','최대 체력이 5 늘어난다.','Raise your max HP by 5.',{use:g=>{MT.addMax(g.run,5);g.fx('heal',{n:5})},any:run=>MT.addMax(run,5)});
+pot('bread','빵','Bread','최대 체력이 5 늘어난다.','Raise your max HP by 5.',{r:'R',use:g=>{MT.addMax(g.run,5);g.fx('heal',{n:5})},any:run=>MT.addMax(run,5)});
 pot('thermo','체온계','Thermometer','열이 오른다. 힘을 2 얻는다.','Your temperature rises. Gain 2 Strength.',{use:g=>g.pow(g.P,'str',2)});
-MT.POTION_ART='coldmed digest eyedrops milk juice gum soap perfume shampoo dye detergent toothpaste tissue newspaper bread thermo'.split(' ');
+/* the other half of the product list */
+const nowAll=(g,n)=>Promise.all(g.alive().map(async e=>{await g.pow(e,'str',-n);if(e.pw)e.pw.strdown=(e.pw.strdown||0)+n}));
+pot('toothbrush','칫솔','Toothbrush','손에 있는 카드를 깨끗하게 닦는다. 이번 전투 동안 모두 고친 카드가 된다.','Scrub the cards in your hand: all of them count as fixed up for this fight.',{r:'U',use:async g=>{const l=g.hand.filter(c=>!c.up&&MT.def(c).u);for(const c of l)c.up=1;await g.fx('polish',{cards:l})}});
+pot('mirror','거울','Mirror','다음에 쓰는 카드가 거울에 비쳐서 한 번 더 나온다.','Your next card is reflected and played one more time.',{r:'U',use:g=>g.pow(g.P,'twice',1)});
+pot('cosmetics','화장품','Cosmetics','피부가 다시 좋아진다. 재생을 5 얻는다.','Your skin heals. Gain 5 Regeneration.',{use:g=>g.pow(g.P,'regen',5)});
+pot('plate','접시','Plate','접시를 던진다. 깨진 조각이 모든 적에게 피해를 12 준다.','Throw it. The pieces deal 12 damage to all enemies.',{use:async g=>{for(const e of g.alive())await g.hurt(e,12,{})}});
+pot('camera','카메라','Camera','다시 보고 싶은 카드를 찍는다. 버린 카드 1장을 손에 넣는다. 그 카드는 이번 턴에 비용이 0이다.','Take back a card you want to see again from your discard pile. It costs 0 this turn.',{r:'U',use:async g=>{const l=g.disc.filter(c=>!MT.def(c).un);if(!l.length||g.hand.length>=10)return;const p=await g.choose({list:l,n:1,min:1,k:'다시 볼 카드를 고르세요.',e:'Choose a card to take back.',why:'take'});for(const c of p){g.disc.splice(g.disc.indexOf(c),1);c.free=1;g.hand.push(c);await g.fx('toHand',{cards:[c]})}}});
+pot('book','책','Book','책에서 방법을 찾는다. 카드 3장 중 1장을 고른다. 그 카드는 이번 턴에 비용이 0이다.','Look for a way in a book: choose 1 of 3 cards. It costs 0 this turn.',{r:'U',use:async g=>{const C=MT.CARDS,pool=g.d.shuffle(Object.keys(C).filter(k=>'CUR'.includes(C[k].r)&&!C[k].neutral)).slice(0,3).map(k=>{const c=MT.mkCard(k);c.temp=1;c.free=1;return c});const p=await g.choose({list:pool,n:1,min:1,k:'카드 1장을 고르세요.',e:'Choose a card.',why:'take'});for(const c of p){if(g.hand.length>=10)break;g.hand.push(c);await g.fx('add',{cards:[c],where:'hand'})}}});
+pot('toy','장난감','Wind-Up Toy','태엽을 감으면 혼자 움직인다. 뽑을 카드 3장이 저절로 쓰인다.','Wind it up and it runs by itself: the next 3 cards of your draw pile play themselves.',{r:'U',use:g=>g.runTop(3)});
+pot('blanket','이불','Blanket','이불로 몸을 감싼다. 방어를 12 얻는다. 방어가 다음 턴까지 남는다.','Wrap yourself up. Gain 12 Block. Your Block stays through your next turn.',{r:'U',use:async g=>{await g.block(12,{raw:1});await g.pow(g.P,'ice',1)}});
+pot('bag','가방','Bag','가방 안에 물건이 가득하다. 빈 칸이 모두 물건으로 찬다.','It’s full of things. Every empty item slot is filled.',{r:'R',use:g=>{fillBag(g.run);return g.fx('pots',{})},any:run=>fillBag(run)});
+pot('fan','선풍기','Electric Fan','카드를 바람에 날린다. 원하는 만큼 버리고 그만큼 다시 뽑는다.','Let the wind take your cards: discard any number and draw that many.',{use:g=>swapAny(g)});
+pot('sportswear','운동복','Sportswear','몸이 가벼워진다. 이번 턴 동안 힘을 5 얻는다.','You move easily. Gain 5 Strength for this turn.',{use:async g=>{await g.pow(g.P,'str',5);g.P.pw.strdown=(g.P.pw.strdown||0)-5}});
+pot('boots','신발','Shoes','신발 끈을 묶고 도망친다. 전투는 끝나지만 전리품은 없다. 우두머리한테서는 도망칠 수 없다.','Tie your laces and run. The fight ends, but there is no loot. You can’t run from a boss.',{r:'U',can:g=>g.kind!=='boss',no:['우두머리한테서는 도망칠 수 없습니다.','You can’t run from a boss.'],use:g=>g.escape()});
+pot('cooler','에어컨','Air Conditioner','찬 바람에 적들이 떤다. 이번 턴 동안 모든 적의 힘이 6 줄어든다.','Cold air makes them shiver. Every enemy loses 6 Strength this turn.',{use:g=>nowAll(g,6)});
+pot('cap','모자','Cap','모자로 얼굴을 가린다. 이번 턴 동안 모든 카드에 ‘몰래’가 붙는다.','It hides your face. This turn, every card is Sneaky.',{r:'U',use:g=>g.pow(g.P,'freed',1)});
+pot('magazine','잡지','Magazine','잡지에서 글자를 오려 낸다. 글자를 4개 만든다.','Cut letters out of it. Make 4 letters.',{use:g=>g.types(4)});
+pot('coffee','커피','Coffee','마실수록 힘이 난다. 턴을 시작할 때마다 힘을 1 얻는다.','The more you drink, the stronger you get: gain 1 Strength at the start of each turn.',{r:'R',use:g=>g.pow(g.P,'grow',1)});
+const fillBag=run=>{for(let i=0;i<run.potions.length;i++)if(!run.potions[i])run.potions[i]=MT.rollPotion(run,'bag')};
+MT.POTION_ART='coldmed digest eyedrops milk juice gum soap perfume shampoo dye detergent toothpaste tissue newspaper bread thermo'.split(' ').concat('toothbrush mirror cosmetics plate camera book toy blanket bag fan sportswear boots cooler cap magazine coffee'.split(' '));
 
 /* ---------- somebody helps you at the start of every act: an old man at the fallen cable car, a grandmother in her van, a diver in the flooded aquarium ---------- */
 MT.SPIRITS={
-1:{id:'sp_mountain',k:'케이블카 노인',e:'The Old Man at the Cable Car',say:[['어서 오너라.','Welcome.'],['이 도끼가 네 도끼냐?','Is this axe yours?']],gifts:['goldaxe','silveraxe','ironaxe']},
-2:{id:'sp_samsin',k:'뜨개질하는 할머니',e:'The Knitting Grandmother',say:[['아이고, 많이 다쳤구나.','Oh dear, you’re badly hurt.'],['하나만 골라 보렴.','Go on, pick one.']],gifts:['redthread','soup','babycoat']},
-3:{id:'sp_dragonking',k:'늙은 잠수부',e:'The Old Diver',say:[['여기까지 온 사람은 네가 처음이다.','You are the first to come this far.'],['물속에서 찾은 물건을 주겠다.','I will give you something I found under the water.']],gifts:['coral','clam','scale']}};
+1:{id:'sp_mountain',k:'케이블카 노인',e:'The Old Man at the Cable Car',say:[['어서 오너라.','Welcome.'],['이 도끼가 네 도끼냐?','Is this axe yours?']],gifts:['goldaxe','silveraxe','ironaxe','ticket','spade'],alt:[['어서 오너라.','Welcome.'],['이 중에서 하나를 가져가거라.','Take one of these with you.']]},
+2:{id:'sp_samsin',k:'뜨개질하는 할머니',e:'The Knitting Grandmother',say:[['아이고, 많이 다쳤구나.','Oh dear, you’re badly hurt.'],['하나만 골라 보렴.','Go on, pick one.']],gifts:['redthread','soup','babycoat','gloves','knitting']},
+3:{id:'sp_dragonking',k:'늙은 잠수부',e:'The Old Diver',say:[['여기까지 온 사람은 네가 처음이다.','You are the first to come this far.'],['물속에서 찾은 물건을 주겠다.','I will give you something I found under the water.']],gifts:['coral','clam','scale','airtank','net']}};
 
 /* ---------- things that happen in “?” rooms. do(run,ui) returns a line to show ---------- */
 const lose=(run,n)=>MT.hurtRun(run,n);

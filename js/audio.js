@@ -44,7 +44,7 @@ A.ans=ok=>{if(!ok){A.run=0;A.fx('wrong');return}const n=A.run=Math.min(6,(A.run|
    first note to its last and only then melts slowly into the next. Elites, bosses, shops, the fire and the spirits have music
    of their own. Meanwhile the road waits, and afterwards it goes on from the very note where it stopped.
    All players are woken inside the first tap, because phones only let a tapped player make sound. */
-A.pl=[];A.hist=[];A.mem={};A.lane={road:null,place:null};A.blobs={};
+A.pl=[];A.mem={};A.lane={road:null,place:null};A.blobs={};
 const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=',MELT=8,ROAD={act1:1,act2:2,act3:3};
 A.players=()=>{if(A.pl.length)return;for(let i=0;i<4;i++){const e=new Audio();e.preload='auto';e.playsInline=true;const gn=A.ctx.createGain();gn.gain.value=0;gn.connect(A.gM);try{A.ctx.createMediaElementSource(e).connect(gn)}catch(x){}e.src=SIL;const p=e.play();if(p&&p.catch)p.catch(()=>{});A.pl.push({e,gn,k:i<2?'road':'place',n:null,on:0,tok:0})}};
 /* loudness curves that keep the sum even while two songs overlap */
@@ -54,22 +54,31 @@ const play=e=>{const p=e.play();if(p&&p.catch)p.catch(()=>{})};
 /* stop a player. keep: it only pauses, and goes on later from the same note */
 const hold=(p,s)=>{if(!p||!p.on)return;p.on=0;const k=++p.tok;ramp(p,0,s);setTimeout(()=>{if(p.tok===k)try{p.e.pause()}catch(e){}},s*1000+90)};
 /* put a song on a free player of its lane and let it swell */
-const cue=async(L,n,from,fade)=>{const S=(MT.SONGS||{})[n];if(!S||L.dead)return false;const b=await A.blob(n);if(!b||L.dead)return false;const old=L.cur,c=A.pl.find(p=>p.k===L.k&&p!==old)||A.pl[0];c.tok++;if(c.url)URL.revokeObjectURL(c.url);c.url=URL.createObjectURL(b);c.n=n;c.on=1;L.cur=c;L.n=n;L.next=null;c.gn.gain.cancelScheduledValues(0);c.gn.gain.value=0;c.lv=0;c.now=null;c.e.onloadedmetadata=()=>{if(from)try{c.e.currentTime=Math.min(from,Math.max(0,c.e.duration-30))}catch(e){}};c.e.src=c.url;if(!document.hidden)play(c.e);ramp(c,S.v||1,fade);if(old&&old!==c)hold(old,fade);A.hist.push(n);if(A.hist.length>14)A.hist.shift();if(A.onSong&&!from)A.onSong(n,L.k);if(A.songs)A.songs(n,L.k);
+const cue=async(L,n,from,fade)=>{const S=(MT.SONGS||{})[n];if(!S||L.dead)return false;const b=await A.blob(n);if(!b||L.dead)return false;const old=L.cur,c=A.pl.find(p=>p.k===L.k&&p!==old)||A.pl[0];c.tok++;if(c.url)URL.revokeObjectURL(c.url);c.url=URL.createObjectURL(b);c.n=n;c.on=1;L.cur=c;L.n=n;L.next=null;c.gn.gain.cancelScheduledValues(0);c.gn.gain.value=0;c.lv=0;c.now=null;c.e.onloadedmetadata=()=>{if(from)try{c.e.currentTime=Math.min(from,Math.max(0,c.e.duration-30))}catch(e){}};c.e.src=c.url;if(!document.hidden)play(c.e);ramp(c,S.v||1,fade);if(old&&old!==c)hold(old,fade);heard(n);if(A.onSong&&!from)A.onSong(n,L.k);if(A.songs)A.songs(n,L.k);
   /* near the last notes the next song is fetched, and then the two overlap for a few seconds */
   c.e.ontimeupdate=()=>{if(L.dead||L.cur!==c||!c.on)return;const d=S.end||c.e.duration,t=c.e.currentTime;L.t=t;if(!d||S.once)return;if(t>d-MELT-22&&!L.next){L.next=L.pick();A.blob(L.next)}if(t>d-MELT&&!L.go){L.go=1;cue(L,L.next||L.pick(),0,MELT).then(()=>{L.go=0})}};
   c.e.onended=()=>{if(L.dead||L.cur!==c||S.once||L.go)return;L.go=1;cue(L,L.next||L.pick(),0,.4).then(()=>{L.go=0})};return true};
 const mix1=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* when each song was heard last, kept on this device: what was heard longest ago comes first, and of two takes of one song always the other one */
+let HE;const heard=n=>{if(!HE){try{HE=JSON.parse(localStorage.getItem('it_heard'))||{}}catch(e){HE={}}HE.n=HE.n||0}if(n){HE[n]=++HE.n;try{localStorage.setItem('it_heard',JSON.stringify(HE))}catch(e){}}return HE},SG=()=>MT.SONGS||{},key=n=>(SG()[n]||{}).alt||n;
+/* fav: a song the player chose himself comes first as long as it was never heard; the better take of a title comes before its other one */
+const alt=n=>SG()[n]&&SG()[n].alt?1:0,fav=n=>SG()[n]&&SG()[n].fav?1:0,age=n=>heard()[n]||0,ageT=k=>Math.max(...Object.keys(SG()).filter(n=>key(n)===k).map(age),0);
+/* one take of every title of a pool, and the takes that are left over */
+const takes=pool=>{const T={};for(const n of mix1((pool||[]).filter(n=>SG()[n])))(T[key(n)]=T[key(n)]||[]).push(n);const a=[],b=[];for(const k of mix1(Object.keys(T))){const t=T[k].sort((x,y)=>age(x)-age(y)||alt(x)-alt(y));a.push(t[0]);b.push(...t.slice(1))}const top=Math.max(0,...a.map(n=>ageT(key(n))));return[a.sort((x,y)=>(ageT(key(x))>0)-(ageT(key(y))>0)||(ageT(key(x))?0:fav(y)-fav(x))||(top&&ageT(key(x))===top)-(top&&ageT(key(y))===top)),b]};
 /* the road of an act: a battle song, a song of the way, a battle song... all of them once, then again in a new order */
-const lay=(act,last)=>{const M=MT.MUSIC||{},b=mix1(M['act'+act]||[]),m=mix1(M.map||[]);if(b.length>1&&b[0]===last)b.push(b.shift());const o=[];while(b.length||m.length){if(b.length)o.push(b.shift());if(m.length)o.push(m.shift())}return o};
+const lay=(act,last)=>{const M=MT.MUSIC||{},th=n=>(SG()[n]||{}).th;let best=null,bad=99;
+  /* the songs that carry the tune of the title song never stand side by side, so a few orders are tried */
+  for(let k=0;k<40&&bad;k++){const [b,b2]=takes(M['act'+act]),[m,m2]=takes(M.map),o=[];if(b.length>1&&b[0]===last)b.push(b.shift());while(b.length||m.length){if(b.length)o.push(b.shift());if(m.length)o.push(m.shift())}o.push(...mix1([...b2,...m2]));const v=o.filter((n,i)=>i&&th(n)&&th(o[i-1])).length;if(v<bad){bad=v;best=o}}return best||[]};
 const road=(act,back)=>{const L={k:'road',act,list:back&&back.act===act&&back.list.length?back.list.slice():lay(act),i:back&&back.act===act?back.i||0:0,t:0,dead:0};L.pick=()=>{L.i++;if(L.i>=L.list.length){L.list=lay(act,L.n);L.i=0}return L.list[L.i]};return L};
+A.tune={lay,heard};/* for the tests */
 A.roadState=()=>{const L=A.lane.road;return L?{act:L.act,list:L.list,i:L.i,t:Math.round(L.t||0)}:null};
-/* a pool of its own: the one heard longest ago comes first */
-const place=g=>{const P=((MT.MUSIC||{})[g]||[]).filter(n=>(MT.SONGS||{})[n]),L={k:'place',g,t:0,dead:0};L.pick=()=>{if(P.length<2)return P[0];const age=n=>{const i=A.hist.lastIndexOf(n);return i<0?-1:i};return mix1(P.filter(n=>n!==L.n)).sort((a,b)=>age(a)-age(b))[0]};return L};
+/* a pool of its own: the title heard longest ago comes first, and of its takes the one heard longest ago */
+const place=g=>{const P=((MT.MUSIC||{})[g]||[]).filter(n=>SG()[n]),L={k:'place',g,t:0,dead:0};L.pick=()=>{if(P.length<2)return P[0];const q=P.filter(n=>key(n)!==(L.n&&key(L.n)));return mix1(q.length?q:P).sort((a,b)=>ageT(key(a))-ageT(key(b))||fav(b)-fav(a)||age(a)-age(b)||alt(a)-alt(b))[0]};return L};
 A.music=(g,fade)=>{A.want=g;if(!A.ctx||!A.ok)return;A.players();const R=A.lane;
   const leave=s=>{const L=R.place;if(!L)return;R.place=null;L.dead=1;if(L.cur&&!MT.SONGS[L.n].once&&L.t>20&&L.g!=='title')A.mem[L.g]={n:L.n,t:L.t};A.pl.filter(p=>p.k==='place').forEach(p=>hold(p,s))};
   if(!g){leave(fade||1.4);if(R.road)A.pl.filter(p=>p.k==='road').forEach(p=>hold(p,fade||1.4));return}
   if(ROAD[g]){const act=ROAD[g];leave(2.6);let L=R.road;if(L&&L.act===act){if(L.cur&&!L.cur.on){const c=L.cur;c.on=1;c.tok++;if(!document.hidden)play(c.e);ramp(c,(MT.SONGS[L.n]||{}).v||1,3.4)}return}
-    if(L){L.dead=1;A.pl.filter(p=>p.k==='road').forEach(p=>hold(p,3))}const back=MT.run&&MT.run.mus;L=R.road=road(act,back);cue(L,L.list[L.i],back&&back.act===act?back.t:0,fade==null?2.2:fade);return}
+    if(L){L.dead=1;A.pl.filter(p=>p.k==='road').forEach(p=>hold(p,3))}const bk=MT.run&&MT.run.mus,back=bk&&(bk.list||[]).every(n=>SG()[n])?bk:null;L=R.road=road(act,back);cue(L,L.list[L.i],back&&back.act===act?back.t:0,fade==null?2.2:fade);return}
   if(R.place&&R.place.g===g)return;leave(1.6);if(R.road&&!A.pl.length)return;A.pl.filter(p=>p.k==='road').forEach(p=>hold(p,1.6));const L=R.place=place(g),m=A.mem[g];const n=m&&m.t<((MT.SONGS[m.n]||{}).end||0)-45?m.n:L.pick();if(n)cue(L,n,m&&m.n===n?m.t:0,fade==null?1.2:fade)};
 /* a little softer on the map and in stories, full in a fight */
 A.soft=v=>{if(!A.ctx||!A.gQ)return;A.gQ.gain.setTargetAtTime(v,A.ctx.currentTime,.9)};

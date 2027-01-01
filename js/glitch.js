@@ -9,7 +9,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
 A.gxOn=()=>{if(A.gxT||!A.ctx||!A.ctx.audioWorklet||!R.AudioWorkletNode)return;A.gxT=1;A.ctx.audioWorklet.addModule('js/glitch-worklet.js').then(()=>{const n=new AudioWorkletNode(A.ctx,'glitch',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});n.onprocessorerror=()=>{A.gx=null;try{A.gD.disconnect();A.gD.connect(A.master)}catch(e){}};A.gD.disconnect();A.gD.connect(n);n.connect(A.master);A.gx=n}).catch(()=>{})};
 const un=A.unlock;A.unlock=()=>{const r=un();if(r)A.gxOn();return r};
 /* the beat of the song that plays now: its length, and how long until the next one */
-A.beat=()=>{const L=A.lane.place||A.lane.road,c=L&&L.cur,S=c&&c.on&&(MT.SONGS||{})[L.n];if(!S||c.e.paused)return null;const p=60/(S.bpm||100),t=c.e.currentTime,b=S.b0||0;return{p,dt:b+Math.ceil((t+.03-b)/p)*p-t}};
+A.beat=()=>{const L=A.lane.place||A.lane.road,c=L&&L.cur,S=c&&c.on&&(MT.SONGS||{})[L.n];if(!S||c.e.paused)return null;const t=c.e.currentTime;let b=0,p=60/(S.bpm||100);for(const x of S.bs||[]){if(x[0]>t&&b)break;[b,p]=x}return{p,dt:b+Math.ceil((t+.03-b)/p)*p-t}};
 /* orders go to the worklet with the exact moment they start */
 A.brk=(o,wait)=>{if(!A.gx||!A.ctx||A.ctx.state!=='running'||A.vol.music<=0)return false;A.gx.port.postMessage({...o,at:A.ctx.currentTime+(wait||0)});return true};
 /* ---------- how each act breaks: [how often, sound] ---------- */
@@ -24,7 +24,7 @@ MT.breaks=U=>!!U&&BREAKS.has(U.base);
 let next=0,last=null,held=0;/* how much may break: 1 all, .5 gentle (never more than the first stage), 0 nothing. The player decides in the settings */
 const calmer=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)');MT.glq=()=>{const g=MT.box&&MT.box.set?MT.box.set.gl:null;return g==null?(calmer&&calmer.matches?.5:1):g};MT.glOn=()=>MT.glq()!==0;
 /* U: the figure that breaks. must: a big moment that does not wait its turn */
-MT.glitch=(U,o)=>{o=o||{};const S=MT.stage,now=performance.now();if(!S||!MT.glOn()||(!o.must&&now<next))return 0;const act=o.act||(MT.run&&MT.run.act)||1,b=A.beat(),p=b?clamp(b.p<.42?b.p*2:b.p>.95?b.p/2:b.p,.4,.95):.55;let x=pick(OWN[act]);for(let i=0;i<4&&x===last;i++)x=pick(OWN[act]);last=x;const q=x[1](p),wait=b&&b.dt<.6&&!o.now?b.dt:0;A.brk(q,wait);next=now+rnd(15000,30000);
+MT.glitch=(U,o)=>{o=o||{};const S=MT.stage,now=performance.now();if(!S||!MT.glOn()||(!o.must&&now<next))return 0;const act=o.act||(MT.run&&MT.run.act)||1,b=A.beat(),p=b?clamp(b.p<.42?b.p*2:b.p>.95?b.p/2:b.p,.4,.95):.55;let x=pick(OWN[act]);for(let i=0;i<4&&x===last;i++)x=pick(OWN[act]);last=x;const q=x[1](p),wait=b&&b.dt<.6&&!o.now?b.dt:0;A.brk(q,wait);next=now+rnd(22000,42000);
   const ms=len(q)*1000,d=wait*1000;if(U&&U.gh)setTimeout(()=>{if(U.dead)return;if(!U.gh.hero)U.reveal(ms);else if(MT.sick()>=2)U.seize(.5)},d);return d+ms};
 /* the whole song sinks into a broken copy of itself and the light goes out, then one breath of nothing. hold: the song stays
    silent until MT.back() lets it slam in again, so a listening test is heard in complete quiet */

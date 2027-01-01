@@ -53,7 +53,7 @@ From slaythespire.wiki.gg (December 2026). Damage per turn of the cycle.
 | Mecha Knight (elite) | 300 | 25 / 8 + 4 Burn / 15 Block + 5 Strength / 35 |
 | Test Subject (boss) | 100 + 200 + 300 | 20, 14 / 10×3 and one hit more each time / 10×3, 45, 3 Burn + 2 Strength |
 
-Rewards: 10–20 gold from a normal fight, 35–45 and a relic from an elite, 100 and three rare cards from a boss, a relic and 42–53 gold in a chest. Resting heals 30%. The spirits heal fully between acts. The shop has 5 cards, 3 relics, 3 items and one removal (75 gold, 25 more each time). Card rewards: 3% rare with a growing chance, 37% uncommon; elites 10% and 40%.
+Rewards: 10–20 gold from a normal fight, 35–45 and a relic from an elite, 100 and three rare cards from a boss, a relic and 42–53 gold in a chest. Resting heals 30%. The spirits heal fully between acts. The shop has 5 cards, 3 relics, 3 items (48–58 common, 60–72 uncommon, 82–96 rare) and one removal (75 gold, 25 more each time). Card rewards: 3% rare with a growing chance, 37% uncommon; elites 10% and 40%.
 
 ## What was found
 
@@ -77,6 +77,8 @@ The change of world did not touch a single number. Measured again after every te
 | gentle climb, some care | 98% | | |
 
 January 1, 2027: six new “?” rooms and a few more “?” on the map (weight 30 instead of 25, normal fights 40 instead of 44). 80 climbs each: plans 86%, some care 66%, by feel 24%, just finished level 1A with some care 70%. A climb meets 2.5 stories and 3 walls with writing.
+
+After 24 new relics and 16 new items, 200 climbs each: plans 83%, some care 65%, by feel 13%, just finished level 1A with some care 62%. What was too weak or too strong was changed until the win rate stood where it was: the bicycle gives energy every 6 attacks (not 10), the ticket rides 5 times, knitting needles make cards that are already fixed up. The robot cannot use the ticket or run away, so both are worth more in real hands.
 
 With other shares of right answers (some care, measured before): 50% right → 37% wins, 60% → 57%, 90% → 78%. Just finished level 1A with 60% right: 42%, on the gentle climb 85%. Level 3: 48%. Level 6, planning every turn: 52%. Level 10: 10%.
 

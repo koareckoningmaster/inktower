@@ -1,5 +1,18 @@
 # Changelog
 
+## January 1, 2027 · a soundtrack of its own, and forty everyday things
+
+- **The new soundtrack**: 46 songs, made for this world and chosen by ear. Every place has its own: streets, the fights of each act, strong enemies, bosses, the light seller, the fire, the helpers, dawn, and the signal that is lost. The tune of the title song comes back in many of them, each time in other clothes. The Virtual Idol and the Radio Storyteller have songs that play for nobody else.
+- **Songs take turns**: what you heard longest ago comes next, across climbs. Of two recordings of one song you hear the other one next time. Glitches of the picture follow the real beat of the song.
+- **24 new relics** (72 in all): a bicycle, a laptop, a washing machine, a piano, a car door, a folding bed and more. Each of the three helpers has five gifts now and offers three of them.
+- **16 new items** (32 in all): among them shoes to run away from a fight, a toy that plays your next cards by itself, a camera, a fan, a toothbrush that fixes your hand for one fight.
+- **All 50 products of the TOPIK reading part are in the game now.** Point at a relic or an item to read and hear its advertisement, the kind the exam asks about.
+- **The fire offers more**: with the right relic you can dig, work out, or do two things.
+- **The cable car ticket** carries you to a room that no street leads to, five times.
+- Chests, shops and elites give common, uncommon and rare items at different odds and prices.
+- On upright phones the old man at the cable car looks at you instead of hiding behind his own name, and the loot page starts below your relics.
+- Long choices no longer touch their frame. Light flies as thin streaks instead of scraps. One sheet of horror icons that was nearly empty is repaired.
+
 ## January 1, 2027 · the last comparison with Slay the Spire 2
 
 All three videos were watched again next to this game, and what was missing was added.
