@@ -291,12 +291,21 @@
   "en": "The King Without Words",
   "fav": 1
  },
+ "machine": {
+  "id": "df3b3deb",
+  "p": "final",
+  "ko": "침묵의 끝",
+  "en": "The End of Silence",
+  "th": 1,
+  "fav": 2
+ },
  "silence": {
   "id": "8bcdb446",
   "p": "final",
   "ko": "침묵의 끝",
   "en": "The End of Silence",
-  "th": 1
+  "th": 1,
+  "alt": "machine"
  },
  "mukking": {
   "id": "b1cd34a3",
