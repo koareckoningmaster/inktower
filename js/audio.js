@@ -61,19 +61,19 @@ const cue=async(L,n,from,fade)=>{const S=(MT.SONGS||{})[n];if(!S||L.dead)return 
 const mix1=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* when each song was heard last, kept on this device: what was heard longest ago comes first, and of two takes of one song always the other one */
 let HE;const heard=n=>{if(!HE){try{HE=JSON.parse(localStorage.getItem('it_heard'))||{}}catch(e){HE={}}HE.n=HE.n||0}if(n){HE[n]=++HE.n;try{localStorage.setItem('it_heard',JSON.stringify(HE))}catch(e){}}return HE},SG=()=>MT.SONGS||{},key=n=>(SG()[n]||{}).alt||n;
-/* fav: a song the player chose himself comes first as long as it was never heard; the better take of a title comes before its other one */
-const alt=n=>SG()[n]&&SG()[n].alt?1:0,fav=n=>SG()[n]&&SG()[n].fav?1:0,age=n=>heard()[n]||0,ageT=k=>Math.max(...Object.keys(SG()).filter(n=>key(n)===k).map(age),0);
+/* fav: a song the player chose himself comes first as long as it was never heard (2: before the other chosen ones, even if another take of its title was heard); the better take of a title comes before its other one */
+const alt=n=>SG()[n]&&SG()[n].alt?1:0,fav=n=>+(SG()[n]||{}).fav||0,age=n=>heard()[n]||0,fresh=n=>age(n)?0:fav(n),ageT=k=>Math.max(...Object.keys(SG()).filter(n=>key(n)===k).map(age),0);
 /* one take of every title of a pool, and the takes that are left over */
 const takes=pool=>{const T={};for(const n of mix1((pool||[]).filter(n=>SG()[n])))(T[key(n)]=T[key(n)]||[]).push(n);const a=[],b=[];for(const k of mix1(Object.keys(T))){const t=T[k].sort((x,y)=>age(x)-age(y)||alt(x)-alt(y));a.push(t[0]);b.push(...t.slice(1))}const top=Math.max(0,...a.map(n=>ageT(key(n))));return[a.sort((x,y)=>(ageT(key(x))>0)-(ageT(key(y))>0)||(ageT(key(x))?0:fav(y)-fav(x))||(top&&ageT(key(x))===top)-(top&&ageT(key(y))===top)),b]};
 /* the road of an act: a battle song, a song of the way, a battle song... all of them once, then again in a new order */
 const lay=(act,last)=>{const M=MT.MUSIC||{},th=n=>(SG()[n]||{}).th;let best=null,bad=99;
   /* the songs that carry the tune of the title song never stand side by side, so a few orders are tried */
-  for(let k=0;k<40&&bad;k++){const [b,b2]=takes(M['act'+act]),[m,m2]=takes(M.map),o=[];if(b.length>1&&b[0]===last)b.push(b.shift());while(b.length||m.length){if(b.length)o.push(b.shift());if(m.length)o.push(m.shift())}o.push(...mix1([...b2,...m2]));const v=o.filter((n,i)=>i&&th(n)&&th(o[i-1])).length;if(v<bad){bad=v;best=o}}return best||[]};
+  for(let k=0;k<60&&bad;k++){const [b,b2]=takes(M['act'+act]),[m0,m2]=takes(M.map),m=k>29?mix1(m0):m0,o=[];if(b.length>1&&b[0]===last)b.push(b.shift());while(b.length||m.length){if(b.length)o.push(b.shift());if(m.length)o.push(m.shift())}o.push(...mix1([...b2,...m2]));const v=o.filter((n,i)=>i&&th(n)&&th(o[i-1])).length;if(v<bad){bad=v;best=o}}return best||[]};
 const road=(act,back)=>{const L={k:'road',act,list:back&&back.act===act&&back.list.length?back.list.slice():lay(act),i:back&&back.act===act?back.i||0:0,t:0,dead:0};L.pick=()=>{L.i++;if(L.i>=L.list.length){L.list=lay(act,L.n);L.i=0}return L.list[L.i]};return L};
 A.tune={lay,heard};/* for the tests */
 A.roadState=()=>{const L=A.lane.road;return L?{act:L.act,list:L.list,i:L.i,t:Math.round(L.t||0)}:null};
 /* a pool of its own: the title heard longest ago comes first, and of its takes the one heard longest ago */
-const place=g=>{const P=((MT.MUSIC||{})[g]||[]).filter(n=>SG()[n]),L={k:'place',g,t:0,dead:0};L.pick=()=>{if(P.length<2)return P[0];const q=P.filter(n=>key(n)!==(L.n&&key(L.n)));return mix1(q.length?q:P).sort((a,b)=>ageT(key(a))-ageT(key(b))||fav(b)-fav(a)||age(a)-age(b)||alt(a)-alt(b))[0]};return L};
+const place=g=>{const P=((MT.MUSIC||{})[g]||[]).filter(n=>SG()[n]),L={k:'place',g,t:0,dead:0};L.pick=()=>{if(P.length<2)return P[0];const q=P.filter(n=>key(n)!==(L.n&&key(L.n)));return mix1(q.length?q:P).sort((a,b)=>fresh(b)-fresh(a)||ageT(key(a))-ageT(key(b))||fav(b)-fav(a)||age(a)-age(b)||alt(a)-alt(b))[0]};return L};
 A.music=(g,fade)=>{A.want=g;if(!A.ctx||!A.ok)return;A.players();const R=A.lane;
   const leave=s=>{const L=R.place;if(!L)return;R.place=null;L.dead=1;if(L.cur&&!MT.SONGS[L.n].once&&L.t>20&&L.g!=='title')A.mem[L.g]={n:L.n,t:L.t};A.pl.filter(p=>p.k==='place').forEach(p=>hold(p,s))};
   if(!g){leave(fade||1.4);if(R.road)A.pl.filter(p=>p.k==='road').forEach(p=>hold(p,fade||1.4));return}

@@ -1,8 +1,14 @@
 # Changelog
 
+## January 1, 2027 · the machine sings
+
+- **The End of Silence**, the music of the last fight, has a new main recording: faster, heavier, full of glitches, and its choir is the machine itself, singing with all the voices it took. It is the first song you hear the next time you reach the last fight.
+- The older recording stays as the other version, and the two take turns.
+- The songs that carry the tune of the title song no longer follow each other on the way.
+
 ## January 1, 2027 · a soundtrack of its own, and forty everyday things
 
-- **The new soundtrack**: 47 songs, made for this world and chosen by ear. Every place has its own: streets, the fights of each act, strong enemies, bosses, the light seller, the fire, the helpers, dawn, and the signal that is lost. The tune of the title song comes back in many of them, each time in other clothes. The Virtual Idol and the Radio Storyteller have songs that play for nobody else.
+- **The new soundtrack**: 48 songs, made for this world and chosen by ear. Every place has its own: streets, the fights of each act, strong enemies, bosses, the light seller, the fire, the helpers, dawn, and the signal that is lost. The tune of the title song comes back in many of them, each time in other clothes. The Virtual Idol and the Radio Storyteller have songs that play for nobody else.
 - **Songs take turns**: what you heard longest ago comes next, across climbs. Of two recordings of one song you hear the other one next time. Glitches of the picture follow the real beat of the song.
 - **24 new relics** (72 in all): a bicycle, a laptop, a washing machine, a piano, a car door, a folding bed and more. Each of the three helpers has five gifts now and offers three of them.
 - **16 new items** (32 in all): among them shoes to run away from a fight, a toy that plays your next cards by itself, a camera, a fan, a toothbrush that fixes your hand for one fight.
