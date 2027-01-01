@@ -1,7 +1,7 @@
 {
- "name": "묵탑 Ink Tower",
- "short_name": "묵탑",
- "description": "A Korean card-battle roguelike. Climb the Ink Tower and win back the words it erased.",
+ "name": "신호 없음 No Signal",
+ "short_name": "신호 없음",
+ "description": "A Korean card-battle roguelike. Climb the last lit tower of a dark Seoul and win back your words.",
  "lang": "ko",
  "dir": "ltr",
  "id": "./",

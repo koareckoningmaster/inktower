@@ -2,10 +2,10 @@
 
 Nothing here stops anyone from playing. In order of use:
 
-- [ ] listen on a real phone and a real computer. The sounds were only judged by recording and measuring them
+- [ ] the new soundtrack: about 50 finished songs wait on the Suno account until downloads are available again. `music/songs_new.json` lists which song belongs to which place
+- [ ] listen on a real phone and a real computer. The sounds were only judged by measuring them and by a machine listener
 - [ ] a native speaker reads the text that was written for this game (foundation steps, scenes, story, examples)
 - [ ] example sentences for the last 1,350 words of the list. Nobody meets them in the first hundred days
-- [ ] a few beasts still share older recordings of growls and hisses. New ones can be made with ElevenLabs and mixed in `sfx/mix.py`
 - [ ] two phones side by side: does the save travel within a few seconds both ways on a slow line?
 
 Ideas:

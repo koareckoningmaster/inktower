@@ -16,7 +16,7 @@ const mix=(a,f)=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
 const isV=w=>w.length>1&&w.endsWith('다');
 const bat=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172&&c%28>0};
-const short=en=>{let s=strip(en).split(/ \/ |;/)[0].trim();return s.replace(/\s*\((?:humble|polite|honorific|casual|spoken)[^)]*\)/gi,'').trim()};
+const short=en=>{let s=strip(en).split(/ \/ |;/)[0].trim();return s.replace(/\s*\((?:humble|polite|honorific|casual|spoken)[^)]*\)/gi,'').replace(/\s*\([^)]*[가-힣][^)]*\)/g,'').trim()||s};
 
 class Study{
   constructor(D,store,ui){this.D=D;this.store=store;this.ui=ui||{};this.S=store.load()||{};const S=this.S;S.v=1;for(const k of ['w','l','y','x','d','dx'])S[k]=S[k]||{};S.set={q:'normal',nw:'auto',en:'always',lang:'auto',ng:'auto',f0:null,g0:null,u0:null,say:1,...(S.set||{})};
@@ -149,7 +149,7 @@ class Study{
   async finish(f,c,src){const i=src.w;src.lv=Math.min(3,(src.lv||0)+1);c.lv=src.lv;(f.run.wdone=f.run.wdone||[]).push(i);f.run.stats.words++;src.w=this.give(f.run,{maxNew:5});src.wc=0;c.w=src.w;c.wc=0;c.done1=1;if(this.ui.won)await this.ui.won(i,c)}
   linkUp(f,c){const p=f.lastW;f.lastW=c.w;if(p==null||c.w==null)return;const l=this.link(p,c.w);if(l&&!c.temp){f.push(async()=>{await f.fx('link',{l,c});await f.block(3,{raw:1});await f.emit('onLink',{l})})}}
   async exam(f,e){const q=this.examItem();const ok=await this.ui.exam(q,e);this.ansExam(q,!!ok);return ok?'right':'wrong'}
-  /* type blocks spell a word you are learning */
+  /* letters spell a word you are learning */
   spell(n){const W=this.D.w;const pool=Object.keys(this.S.w).map(Number).filter(i=>[...W[i].l].length===n&&this.S.w[i].d<GONE).sort((a,b)=>this.S.w[a].b-this.S.w[b].b).slice(0,12);let i;if(pool.length)i=pool[Math.floor(Math.random()*pool.length)];else{const c=this.ordB.filter(k=>[...W[k].l].length===n).slice(0,40);i=c[Math.floor(Math.random()*c.length)]}if(i==null)return null;return {i,syl:[...W[i].l],w:W[i].l,en:short(W[i].en)}}
   spelled(sw,ok){const r=this.S.w[sw.i];if(r&&ok){r.ok++;r.n++;this.log('sp')}this.save()}
   counts(){const W=this.S.w;let met=0,won=0;for(const i in W){met++;if(W[i].b>=2)won++}return {met,won,f:this.fN(),h:this.learnedN(this.H),g:this.G.filter(x=>this.learned(x.id)).length,u:this.U.filter(x=>this.learned(x.id)).length,due:this.dueWords().length+this.GA.concat(this.H,this.U).filter(x=>this.learned(x.id)&&this.S.l[x.id].d<=this.today).length,x:Object.keys(this.S.x).length,y:Object.keys(this.S.y).length}}

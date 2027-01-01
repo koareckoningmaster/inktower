@@ -2,7 +2,7 @@
 
 ## The idea
 
-Slay the Spire 2 is the measuring stick. The hero's cards are priced like the Silent's, statuses follow the same rules, rewards and prices are the same size. On top of that, Korean makes the hero stronger, so enemies have to be stronger too: a player who answers well should feel like a very good Silent player, and a player who guesses should feel the tower push back.
+Slay the Spire 2 is the measuring stick. The hero's cards are priced like the Silent's, statuses follow the same rules, rewards and prices are the same size. On top of that, Korean makes the hero stronger, so enemies have to be stronger too: a player who answers well should feel like a very good Silent player, and a player who guesses should feel the city push back.
 
 **Target for the normal climb at 75% right answers**
 
@@ -58,36 +58,37 @@ Rewards: 10–20 gold from a normal fight, 35–45 and a relic from an elite, 10
 ## What was found
 
 1. **The enemies were as hard as the real ones, the hero was twice as strong.** With the study bonuses switched off, the robot won 3% against these enemies and 2–3% against the published Slay the Spire 2 numbers. With them it won 81–98%.
-2. **What the bonuses are worth** (win rate of the careful player with all of them 89%): without engraving marks from won words 49%, without grammar engravings 47%, without Imprints from sentences 56%, without the word stamp of the type blocks 81%.
+2. **What the bonuses are worth** (win rate of the careful player with all of them 89%): without the lights from won words 49%, without grammar on cards 47%, without Signals from sentences 56%, without the finished words of the glass letters 81%.
 3. **Right answers matter as intended**: 35% right → 23% wins, 50% → 55%, 60% → 73%, 75% → 89%, 90% → 95%.
 4. **Two enemies could stall a fight** for up to 60 turns (endless thorns, block that never goes away). Both have a new cycle.
 5. **Vulnerable on the hero wore off before the enemies hit.** It now follows the original rule: it lasts through the enemy's turn.
-6. **Type blocks were too good.** Finishing a word gave 6 damage to everyone *and* a card, so each word paid for itself. In act 1 three copies of 연속 saved 8.6 health per fight, twice as much as the next card. The word now deals the damage only.
+6. **Glass letters were too good.** Finishing a word gave 6 damage to everyone *and* a card, so each word paid for itself. In act 1 three copies of 연속 saved 8.6 health per fight, twice as much as the next card. The word now deals the damage only.
 
 ## Where it stands now (December 31, 2026)
 
-Win rate, normal climb:
+The change of world did not touch a single number. Measured again after every text, picture and sound was replaced, 80 climbs each, 75% right answers:
 
-| Right answers | plans every turn | some care | by feel |
+| Player | Wins | Before the new world | Target |
 |---|---|---|---|
-| 50% | | 37% | |
-| 60% | | 57% | |
-| 75% | 80–84% | 74% | 18% |
-| 90% | | 78% | |
+| plans every turn | 85% | 80–84% | 85–90% |
+| some care | 70% | 74% | 60–65% |
+| by feel | 21% | 18% | 20–25% |
+| just finished level 1A, some care | 64% | 67% | |
+| gentle climb, some care | 98% | | |
 
-| Other starts (some care) | |
-|---|---|
-| just finished level 1A, 75% right | 67% |
-| just finished level 1A, 60% right | 42% |
-| gentle climb, 1A, 60% right | 85% |
-| gentle climb, by feel, 75% right | 65% |
-| level 3, 75% right | 48% |
-| level 6, 75% right, plans every turn | 52% |
-| level 10, 75% right | 10% |
+With other shares of right answers (some care, measured before): 50% right → 37% wins, 60% → 57%, 90% → 78%. Just finished level 1A with 60% right: 42%, on the gentle climb 85%. Level 3: 48%. Level 6, planning every turn: 52%. Level 10: 10%.
 
-Health lost per fight at 75% right (plans / some care / by feel): act 1 normal 1 / 2 / 4, elite 10 / 14 / 23, boss 21 / 20 / 32 · act 2 normal 4 / 5 / 10, elite 6 / 10 / 20, boss 11 / 14 / 30 · act 3 normal 3 / 5 / 10, elite 7 / 7 / 18, boss 15 / 15 / 30.
+Health lost per fight at 75% right (plans / some care / by feel):
 
-About three climbs in eighty of the planning robot end in a fight it refuses to finish. That is the robot, not the game, and is why the first column is given as a range.
+| | normal | elite | boss |
+|---|---|---|---|
+| act 1 | 1 / 2 / 4 | 6 / 12 / 22 | 18 / 21 / 32 |
+| act 2 | 4 / 5 / 9 | 6 / 6 / 19 | 13 / 13 / 27 |
+| act 3 | 3 / 4 / 9 | 7 / 6 / 23 | 13 / 16 / 35 |
+
+Normal fights last 4 to 5 turns, elites 6, bosses 8 to 11. A climb is about 120 turns with 250 to 270 right and 85 to 90 wrong answers.
+
+About three climbs in eighty of the planning robot end in a fight it refuses to finish. That is the robot, not the game.
 
 ## Difficulty levels
 
@@ -109,6 +110,6 @@ Each win opens the next level; every level keeps the rules of the ones before it
 
 ## Card prices
 
-One energy buys about 6 damage or 5 Block in a basic card, 8–9 in a common one, 10–12 with a condition in an uncommon one. Drawing a card is worth about 4 damage, one Weak or Vulnerable turn about 3, an Imprint about 3–4, one Ink on an enemy that lives three more turns about 2.5. Cards that heal vanish, and heal little: health is what a climb is paid with.
+One energy buys about 6 damage or 5 Block in a basic card, 8–9 in a common one, 10–12 with a condition in an uncommon one. Drawing a card is worth about 4 damage, one Weak or Vulnerable turn about 3, a Signal about 3–4, one Rust on an enemy that lives three more turns about 2.5. Cards that heal vanish, and heal little: health is what a climb is paid with.
 
 After changing a card, run `node build/truth.js cards` and the lab. In act 2 three copies of a common card should land between −3 and +2 health saved, an uncommon one between −3 and +3, a rare one up to +5 (a card also costs you a draw, which is why ordinary cards sit slightly below zero in a finished deck).

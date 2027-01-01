@@ -7,6 +7,7 @@ const MT=R.MT,{$,$$,el,esc}=MT;
 const box=()=>MT.box;
 const K={tok:'muktap.sync.tok',gist:'muktap.sync.gist',dev:'muktap.sync.dev',st:'muktap.sync.st',api:'muktap.sync.api'};
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+/* the name of the shared save never changes, or devices that are already connected would lose each other */
 const DESC='묵탑 Ink Tower save (written by the game, do not edit)',TOK=/^github_pat_[A-Za-z0-9_]{20,255}$/,FILE=/^dev-[a-z0-9]{6}\.json$/;
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const API=()=>(LOCAL&&get(K.api))||'https://api.github.com';
@@ -86,7 +87,7 @@ const ago=t=>{if(!t)return 'not yet';const s=(Date.now()-t)/1000;return s<70?'ju
 const MSG={offline:'No internet right now. The game goes on, and your devices catch up later.',net:'I can’t reach GitHub right now. I’ll try again by itself.',server:'GitHub is having trouble. I’ll try again by itself.',slow:'GitHub asked me to wait a few minutes. I’ll try again by itself.',key:'The key no longer works. Make a new one and connect again.',perm:'This key can’t save. Make a new one with the button here, and change nothing on that page.',gone:'The save on GitHub was deleted. Disconnect, then connect again to make a new one.',form:'That doesn’t look like a key. It starts with github_pat_. Copy it again.',cam:'I can’t use the camera. Allow it for this page, or paste the key instead.'};
 
 /* ================= the page for his devices ================= */
-const tplURL=()=>'https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:`Ink Tower ${KIND} ${MT.devId()}`.slice(0,40),description:'Lets my game Ink Tower share its save between my devices. Gists only.',expires_in:'366',gists:'write'});
+const tplURL=()=>'https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:`No Signal ${KIND} ${MT.devId()}`.slice(0,40),description:'Lets my game No Signal share its save between my devices. Gists only.',expires_in:'366',gists:'write'});
 let shown=null;const paint=()=>{if(shown&&shown.isConnected)draw(shown)};
 const topikKey=()=>{const t=get('tpbsync.tok');return TOK.test(t||'')?t:null};
 function draw(b){const B=$('.cb',b),s=st(),sig=[C.on(),s.busy,s.err,s.ok,JSON.stringify(s.devs)].join();if(b.sig===sig)return;b.sig=sig;const m=()=>$('.cmsg',b);const say=(t,bad)=>{const x=m();if(x){x.textContent=t;x.classList.toggle('bad',!!bad)}};

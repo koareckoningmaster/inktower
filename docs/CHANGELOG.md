@@ -1,5 +1,28 @@
 # Changelog
 
+## December 31, 2026 · 신호 없음, No Signal
+
+The game has a new world. The rules, the numbers, the order of study and every save stay as they were.
+
+- **The world**: Seoul after the night everything went dark. Half of the neon is dead, batteries are money, and rogue AIs get into people who still carry a chip. Nobody can undo it. Prologue, memories, helpers, events, endings and every menu are written for it, 120 lines with new recordings.
+- **Everyone is new**: 29 enemies with new names, moves and weapons. They are people, animals, or people with a rogue AI in the head. Tap one to read who it is.
+- **Six new “?” rooms**, 17 events in all: a generator that is running dry, a garden on a roof, a karaoke room that still sings, a graveyard of drones, a flooded library, the line at the pharmacy.
+- **Every word of the rules fits the world**: 115 cards, 48 relics, 16 items, statuses, settings. Poison is rust, type blocks are glass letters, an Imprint is a Signal.
+- **Every picture is new**, painted with one tool in one style: figures, places, events, cards, relics, icons, 216 word pictures, the scenes of the 50 grammar stories, the whole interface, map, cursor and particles.
+- **The machine shows itself**: each infected enemy has horror versions that break through in ten ways. Places, helpers, events, the chest and the icons have them too.
+- **Health decides how bad it gets**: nothing but rare flashes while you are well, more below two thirds, the interface joins below 40%, loose and torn parts below 20 points, chaos at 10.
+- **Scene changes of the new world**: shutters, lamps that fail, a freight lift, glass, a train that has not run for years. They get sick with the hero.
+- **Sound**: 171 sounds with 516 takes of steel, glass, neon, tape and rain; eight new backgrounds; the song itself gets stuck, sinks or tears for a moment.
+- **Living paintings** for the title, fire, light seller, chest, helpers and both endings, now also for upright phones.
+- New setting “Glitches and horror flashes”: normal, gentle, off.
+- **Enemy files**: the word book opens a page for every enemy, with who it is, its moves, and a button that shows the machine inside.
+- Filters in the card book: attacks, skills, powers, status and curses.
+- On upright phones the seller and the three helpers stand where you can see them.
+- Only one question page at a time: the sentence of the turn steps aside while a new word or a word question is open.
+- Fixed: a fight could stand still when thorns hit an enemy between two of its own blows.
+- Fixed: pointing at an enemy did not say who it is.
+- Still the old ones: the 30 songs. The new soundtrack is recorded and waits for its downloads.
+
 ## December 31, 2026 · spoken story and comfort
 
 - Every line of the story is spoken: the spirits, the narrator, the peddler, the hero's memories and all events (89 lines, each speaker with a voice of its own). The line being read lights up, and a button plays it again.

@@ -19,7 +19,7 @@ MT.uid=uid;
 
 /* ---------- the run ---------- */
 /* ---------- how hard the tower is: every level adds one rule to the ones before it. −1 is the gentle climb ---------- */
-MT.LEVELS=[['보통','The normal climb'],['강적이 더 자주 나온다','More elites on the map'],['적의 체력이 10% 늘어난다','Enemies have 10% more HP'],['적의 공격이 10% 강해진다','Enemies hit 10% harder'],['금화를 25% 적게 얻는다','You find 25% less gold'],['덱에 걱정 1장을 넣고 시작한다','You start with a Worry in your deck'],['강적이 10% 더 강해진다','Elites get 10% more HP and hit 10% harder'],['쉴 때 체력을 덜 회복한다','Resting heals 22% of your HP instead of 30%'],['막이 바뀔 때 잃은 체력의 80%만 돌아온다','Between acts only 80% of your lost HP comes back'],['우두머리가 10% 더 강해진다','Bosses get 10% more HP and hit 10% harder'],['모든 적이 힘을 1 가지고 싸운다','Every enemy starts with 1 Strength']];
+MT.LEVELS=[['보통','The normal climb'],['강적이 더 자주 나온다','More elites on the map'],['적의 체력이 10% 늘어난다','Enemies have 10% more HP'],['적의 공격이 10% 강해진다','Enemies hit 10% harder'],['건전지를 25% 적게 얻는다','You find 25% fewer batteries'],['덱에 걱정 1장을 넣고 시작한다','You start with a Worry in your deck'],['강적이 10% 더 강해진다','Elites get 10% more HP and hit 10% harder'],['쉴 때 체력을 덜 회복한다','Resting heals 22% of your HP instead of 30%'],['막이 바뀔 때 잃은 체력의 80%만 돌아온다','Between acts only 80% of your lost HP comes back'],['우두머리가 10% 더 강해진다','Bosses get 10% more HP and hit 10% harder'],['모든 적이 힘을 1 가지고 싸운다','Every enemy starts with 1 Strength']];
 MT.EASY=['순한 탑','The gentle climb: enemies hit 25% softer'];
 MT.restHeal=run=>Math.floor(run.maxHp*((run.stage||0)>=7?.22:.3))+(MT.has(run,'scarf')?12:0);
 MT.actHeal=run=>MT.heal(run,Math.ceil((run.maxHp-run.hp)*((run.stage||0)>=8?.8:1)));
@@ -182,8 +182,8 @@ class Fight{
   async usePotion(i,t){const id=this.run.potions[i];if(!id||this.over)return;const p=MT.POTIONS[id];if(p.tg&&!t){const a=this.alive();if(a.length===1)t=a[0];else return}this.run.potions[i]=null;return this.push(async()=>{await this.fx('potion',{id,t});await p.use(this,t);await this.emit('onPotion',{id});if(!this.over&&!this.alive().length)await this.win()})}
   choose(o){return this.ui.choose(o)}
 
-  /* ---------- letters: two or three type blocks that spell a real word: MT.WORD.d damage to everyone, MT.WORD.n cards ---------- */
-  async types(n){for(const k of n===4?[2,2]:n>4?[3,n-3]:[n]){const w=this.study&&k>1?this.study.spell(k):null;const syl=w?w.syl:null,g='s'+(this.sg=(this.sg||0)+1);for(let i=0;i<k;i++)await this.add('type','hand',1,{set:{syl:syl?syl[i]:this.d.pick([...'먹글말뜻힘꿈빛길']),sw:w,si:i,sg:g,sn:w?w.syl.length:0}})}}
+  /* ---------- letters: two or three glass letters that spell a real word: MT.WORD.d damage to everyone, MT.WORD.n cards ---------- */
+  async types(n){for(const k of n===4?[2,2]:n>4?[3,n-3]:[n]){const w=this.study&&k>1?this.study.spell(k):null;const syl=w?w.syl:null,g='s'+(this.sg=(this.sg||0)+1);for(let i=0;i<k;i++)await this.add('type','hand',1,{set:{syl:syl?syl[i]:this.d.pick([...'글말뜻힘꿈빛길집']),sw:w,si:i,sg:g,sn:w?w.syl.length:0}})}}
   async typed(c){this.t.types++;this.tot.types++;const s=this.spelling=this.spelling&&this.spelling.g===c.sg?this.spelling:{g:c.sg,at:0};if(c.sw&&c.si===s.at){s.at++;if(s.at===c.sn){this.spelling=null;this.t.words++;this.tot.words++;await this.fx('spelled',{w:c.sw});if(this.study)this.study.spelled(c.sw,true);const n=MT.WORD.d+(this.P.pw.trad||0);for(const e of this.alive())await this.hurt(e,n,{});await this.emit('onWord',{});if(!this.over&&MT.WORD.n)await this.drawN(MT.WORD.n)}}else if(c.sw){if(this.study&&s.at!==-1)this.study.spelled(c.sw,false);s.at=-1}}
 
   /* ---------- answers ---------- */
