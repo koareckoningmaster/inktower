@@ -62,13 +62,14 @@
   "fav": 1
  },
  "unlit": {
-  "id": "ae98030f",
+  "id": "f3191718",
   "p": "act1",
   "ko": "불 꺼진 골목",
-  "en": "Unlit Alleys"
+  "en": "Unlit Alleys",
+  "fav": 1
  },
  "unlit2": {
-  "id": "2bec2503",
+  "id": "ae98030f",
   "p": "act1",
   "ko": "불 꺼진 골목",
   "en": "Unlit Alleys",
@@ -146,19 +147,20 @@
   "alt": "market"
  },
  "platform": {
+  "id": "e342d8f7",
+  "p": "act2",
+  "ko": "플랫폼 아래",
+  "en": "Under the Platform",
+  "th": 1,
+  "fav": 1
+ },
+ "platform2": {
   "id": "88b50646",
   "p": "act2",
   "ko": "플랫폼 아래",
   "en": "Under the Platform",
-  "th": 1
- },
- "platform2": {
-  "id": "8528d708",
-  "p": "act2",
-  "ko": "플랫폼 아래",
-  "en": "Under the Platform",
-  "alt": "platform",
-  "th": 1
+  "th": 1,
+  "alt": "platform"
  },
  "embers": {
   "id": "044ac617",
@@ -234,13 +236,14 @@
   "en": "A Strong Enemy"
  },
  "boss": {
-  "id": "349644d6",
+  "id": "ec3de077",
   "p": "boss",
   "ko": "우두머리",
-  "en": "The Boss"
+  "en": "The Boss",
+  "fav": 1
  },
  "boss2": {
-  "id": "752e55e8",
+  "id": "349644d6",
   "p": "boss",
   "ko": "우두머리",
   "en": "The Boss",
@@ -255,10 +258,18 @@
   "fav": 1
  },
  "collapse": {
+  "id": "9aa45332",
+  "p": "boss",
+  "ko": "무너지는 소리",
+  "en": "The Sound of Collapse",
+  "fav": 1
+ },
+ "collapse2": {
   "id": "28bee310",
   "p": "boss",
   "ko": "무너지는 소리",
-  "en": "The Sound of Collapse"
+  "en": "The Sound of Collapse",
+  "alt": "collapse"
  },
  "tails": {
   "id": "fae8065c",
@@ -288,10 +299,11 @@
   "th": 1
  },
  "mukking": {
-  "id": "7794bd01",
+  "id": "b1cd34a3",
   "p": "final",
   "ko": "묵왕",
-  "en": "The King of Silence"
+  "en": "The King of Silence",
+  "fav": 1
  },
  "dawn": {
   "id": "da9f9d8b",
