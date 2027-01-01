@@ -15,6 +15,9 @@ def get(n,size):
         i=fight(act,foes,D,kind).replace('B.start()','window.GO1=1');return i,"window.GO1&&MT.stage&&MT.stage.gl",[(100,'js','()=>{B.start()}')],float(q[4]) if len(q)>4 else 6000
     if k=='rel': # rel:<act>:<foes>:<relic+relic>:<ms> the start of a fight with relics that work
         act,foes=int(q[1]),q[2].split('+');i=fight(act,foes,D,'enemy',extra='for(const r of %s)MT.gainRelic(run,r,1);'%json.dumps(q[3].split('+'))).replace('B.start()','window.GO1=1');return i,"window.GO1&&MT.stage&&MT.stage.gl",[(100,'js','()=>{B.start()}')],float(q[4]) if len(q)>4 else 6000
+    if k=='pot': # pot:<act>:<foes>:<good>:<ms>[:relic+relic] an everyday good is used on the first turn
+        act,foes=int(q[1]),q[2].split('+');rl=q[5].split('+') if len(q)>5 and q[5] else []
+        i=fight(act,foes,['slash','slash','guard','smear','guard','stab','slash','ambush','slash','guard'],'enemy',extra='for(const r of %s)MT.gainRelic(run,r,1);'%json.dumps(rl));return i,T1,[(250,'js','()=>{MARK("use");B.g.run.potions[0]="%s";MT.hud(1);B.g.usePotion(0,MT.POTIONS[B.g.run.potions[0]].tg?B.g.alive()[0]:undefined)}'%q[3])],float(q[4]) if len(q)>4 else 4000
     if k=='lost': # the hero falls
         act,foes=int(q[1]),q[2].split('+');kind=q[3] if len(q)>3 else 'enemy'
         return fight(act,foes,['guard']*5,kind,hp=2).replace('B.start()','B.start().then(()=>{window.OVER=1})'),T1,[(60,'js','()=>{for(const e of B.g.E){const k=Object.keys(e.def.moves).find(k=>e.def.moves[k].d);e.move=k;e.int={...e.def.moves[k],id:k}}B.sync()}'),(500,'end')],float(q[4]) if len(q)>4 else 12000

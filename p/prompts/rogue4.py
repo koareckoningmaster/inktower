@@ -31,7 +31,7 @@ if __name__=='__main__':
     for g in sys.argv[2:]:
         k,l=g.split('=');L=[]
         for n,x in enumerate(l.split(',')):
-            i,_,j=x.partition('@');fr=i in F;ic=i.startswith(('relics','icons','potions'));w=W['icons' if ic else i];a='2:3' if fr or i=='map' else '1:1' if i=='potions' else '3:2' if ic else P[i][0]
+            i,_,j=x.partition('@');fr=i in F;ic=i.startswith(('relics','icons','potions'));w=W['icons' if ic else i];a='2:3' if fr or i=='map' else '1:1' if i.startswith('potions') else '3:2' if ic else P[i][0]
             L.append({'index':n,'params':{'model':'seedream_5_5','resolution':'1.5k' if fr else '2k',**({} if i=='map' else {'background':'transparent'}),'use_unlim':False,'aspect_ratio':a,'prompt':A%w[:4],'medias':[{'value':v,'role':'image_references'} for v in [j]+[G[r] for r in w[4]]],'use_case':'edit'}})
         out[k]=L
     json.dump(out,open(sys.argv[1],'w'));print({k:len(v) for k,v in out.items()})

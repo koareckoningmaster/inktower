@@ -20,7 +20,7 @@ def code():
         skip=('study_before','lab_decks','music/dl.sh','sessions.txt','__pycache__')))
 def world():
     """the new world (December 31, 2026): prompts, tools, interface styles, films, and every painting as WebP"""
-    print('world',tree(['p/prompts/*','p/tools/*.py','p/tools/*.json','p/*.py','live/*.py','live/scenes.json','live/v/*.mp4','ui2/*.css','ui2/*.py','ui2/ui.js','music/songs_new.json']))
+    print('world',tree(['p/prompts/*','p/tools/*.py','p/tools/*.json','p/*.py','live/*.py','live/scenes.json','live/v/*.mp4','ui2/*.css','ui2/*.py','ui2/ui.js','music/songs_new.json','music/pick.json','music/ost.json','music/lib/round2.json']))
     from concurrent.futures import ThreadPoolExecutor
     L=[]
     for f in sorted(glob.glob(G+'p/raw/**/*.png',recursive=True)):

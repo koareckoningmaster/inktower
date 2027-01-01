@@ -1,0 +1,308 @@
+{
+ "signal": {
+  "id": "5d85f137",
+  "p": "title",
+  "ko": "신호 없음",
+  "en": "No Signal",
+  "fav": 1
+ },
+ "next": {
+  "id": "31be43c4",
+  "p": "map",
+  "ko": "다음 신호까지",
+  "en": "Until the Next Signal",
+  "th": 1
+ },
+ "next2": {
+  "id": "c21732f3",
+  "p": "map",
+  "ko": "다음 신호까지",
+  "en": "Until the Next Signal",
+  "alt": "next",
+  "th": 1
+ },
+ "roofs": {
+  "id": "a64b0ac5",
+  "p": "map",
+  "ko": "옥상에서 옥상으로",
+  "en": "Roof to Roof"
+ },
+ "road": {
+  "id": "4387780d",
+  "p": "map",
+  "ko": "먼 길",
+  "en": "The Long Road"
+ },
+ "subway": {
+  "id": "8abac638",
+  "p": "map",
+  "ko": "빈 지하철",
+  "en": "Empty Subway"
+ },
+ "umbrella": {
+  "id": "0a3d5943",
+  "p": "act1",
+  "ko": "부서진 우산",
+  "en": "Broken Umbrella",
+  "fav": 1
+ },
+ "umbrella2": {
+  "id": "fe3813ef",
+  "p": "act1",
+  "ko": "부서진 우산",
+  "en": "Broken Umbrella",
+  "alt": "umbrella"
+ },
+ "rules": {
+  "id": "82b41e81",
+  "p": "act1",
+  "ko": "골목의 규칙",
+  "en": "Rules of the Alley",
+  "th": 1,
+  "fav": 1
+ },
+ "unlit": {
+  "id": "ae98030f",
+  "p": "act1",
+  "ko": "불 꺼진 골목",
+  "en": "Unlit Alleys"
+ },
+ "unlit2": {
+  "id": "2bec2503",
+  "p": "act1",
+  "ko": "불 꺼진 골목",
+  "en": "Unlit Alleys",
+  "alt": "unlit"
+ },
+ "shoes": {
+  "id": "ac5674fe",
+  "p": "act1",
+  "ko": "젖은 신발",
+  "en": "Wet Shoes"
+ },
+ "radio": {
+  "id": "40289602",
+  "p": "shop",
+  "ko": "중고 라디오",
+  "en": "Second-hand Radio",
+  "fav": 1
+ },
+ "twoam": {
+  "id": "e65e1c63",
+  "p": "shop",
+  "ko": "새벽 두 시",
+  "en": "2 A.M."
+ },
+ "price": {
+  "id": "2f389607",
+  "p": "shop",
+  "ko": "값을 묻지 마",
+  "en": "Don't Ask the Price"
+ },
+ "peddler": {
+  "id": "7b7f1348",
+  "p": "shop",
+  "ko": "밤의 보부상",
+  "en": "The Night Peddler"
+ },
+ "musicbox": {
+  "id": "b463feb8",
+  "p": "spirit",
+  "ko": "멈춘 오르골",
+  "en": "The Stuck Music Box"
+ },
+ "dolls": {
+  "id": "23dd129c",
+  "p": "spirit",
+  "ko": "태엽 인형",
+  "en": "Wind-up Dolls"
+ },
+ "masks": {
+  "id": "9c9e0112",
+  "p": "act2",
+  "ko": "가면들",
+  "en": "The Masks",
+  "fav": 1
+ },
+ "masks2": {
+  "id": "12a223b4",
+  "p": "act2",
+  "ko": "가면들",
+  "en": "The Masks",
+  "alt": "masks"
+ },
+ "market": {
+  "id": "de512fc1",
+  "p": "act2",
+  "ko": "지하 장터",
+  "en": "Underground Market",
+  "fav": 1
+ },
+ "market2": {
+  "id": "2cb03b2a",
+  "p": "act2",
+  "ko": "지하 장터",
+  "en": "Underground Market",
+  "alt": "market"
+ },
+ "platform": {
+  "id": "88b50646",
+  "p": "act2",
+  "ko": "플랫폼 아래",
+  "en": "Under the Platform",
+  "th": 1
+ },
+ "platform2": {
+  "id": "8528d708",
+  "p": "act2",
+  "ko": "플랫폼 아래",
+  "en": "Under the Platform",
+  "alt": "platform",
+  "th": 1
+ },
+ "embers": {
+  "id": "044ac617",
+  "p": "calm",
+  "ko": "꺼지지 않은 불",
+  "en": "The Fire Still Burns",
+  "th": 1
+ },
+ "nameless": {
+  "id": "83a3b32a",
+  "p": "calm",
+  "ko": "이름 없는 밤",
+  "en": "Nameless Night"
+ },
+ "rooffire": {
+  "id": "c32ec258",
+  "p": "calm",
+  "ko": "옥상의 불",
+  "en": "Fire on the Roof"
+ },
+ "throne": {
+  "id": "8c8bfc7e",
+  "p": "act3",
+  "ko": "서버실의 왕좌",
+  "en": "Throne in the Server Room",
+  "th": 1,
+  "fav": 1
+ },
+ "palace": {
+  "id": "6bc464c9",
+  "p": "act3",
+  "ko": "말 없는 궁",
+  "en": "Wordless Palace"
+ },
+ "chair": {
+  "id": "eb4e9b94",
+  "p": "act3",
+  "ko": "빈 의자",
+  "en": "The Empty Chair"
+ },
+ "chair2": {
+  "id": "5699c03f",
+  "p": "act3",
+  "ko": "빈 의자",
+  "en": "The Empty Chair",
+  "alt": "chair"
+ },
+ "blade": {
+  "id": "74c158e9",
+  "p": "elite",
+  "ko": "칼춤",
+  "en": "Blade Dance"
+ },
+ "eyes": {
+  "id": "4ed30184",
+  "p": "elite",
+  "ko": "세 개의 눈",
+  "en": "Three Eyes",
+  "th": 1
+ },
+ "eyes2": {
+  "id": "270b2e75",
+  "p": "elite",
+  "ko": "세 개의 눈",
+  "en": "Three Eyes",
+  "alt": "eyes",
+  "th": 1
+ },
+ "strong": {
+  "id": "014a1b7a",
+  "p": "elite",
+  "ko": "강적",
+  "en": "A Strong Enemy"
+ },
+ "boss": {
+  "id": "349644d6",
+  "p": "boss",
+  "ko": "우두머리",
+  "en": "The Boss"
+ },
+ "boss2": {
+  "id": "752e55e8",
+  "p": "boss",
+  "ko": "우두머리",
+  "en": "The Boss",
+  "alt": "boss"
+ },
+ "again": {
+  "id": "4a4ec184",
+  "p": "boss",
+  "ko": "다시, 처음부터",
+  "en": "Again, From the Start",
+  "th": 1,
+  "fav": 1
+ },
+ "collapse": {
+  "id": "28bee310",
+  "p": "boss",
+  "ko": "무너지는 소리",
+  "en": "The Sound of Collapse"
+ },
+ "tails": {
+  "id": "fae8065c",
+  "p": "gumiho",
+  "ko": "꼬리 아홉",
+  "en": "Nine Tails",
+  "fav": 1
+ },
+ "teller": {
+  "id": "a22bbb69",
+  "p": "jeongisu",
+  "ko": "이야기꾼",
+  "en": "The Storyteller"
+ },
+ "king": {
+  "id": "c4b82cc1",
+  "p": "final",
+  "ko": "말 없는 왕",
+  "en": "The King Without Words",
+  "fav": 1
+ },
+ "silence": {
+  "id": "8bcdb446",
+  "p": "final",
+  "ko": "침묵의 끝",
+  "en": "The End of Silence",
+  "th": 1
+ },
+ "mukking": {
+  "id": "7794bd01",
+  "p": "final",
+  "ko": "묵왕",
+  "en": "The King of Silence"
+ },
+ "dawn": {
+  "id": "da9f9d8b",
+  "p": "victory",
+  "ko": "새벽",
+  "en": "Dawn"
+ },
+ "lost": {
+  "id": "5efeb314",
+  "p": "defeat",
+  "ko": "신호가 끊겼다",
+  "en": "Signal Lost"
+ }
+}

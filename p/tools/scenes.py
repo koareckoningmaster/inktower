@@ -14,7 +14,7 @@ if 'bg' in what:
         J.append((R+f'bg/{BEST.get(n,n)}.png',A+f'bg/{n}.webp',1536,82))
         for d,s in ((R+f'tw/{n}.png','_h1'),(R+f'tw/{n}_2.png','_h2')):
             if os.path.exists(d):J.append((d,A+f'bg/{n}{s}.webp',1152,78))
-        if os.path.exists(R+f'tall/{n}.png'):J.append((R+f'tall/{n}.png',A+f'bg/{n}_tall.webp',1440,80))
+        if os.path.exists(R+f'tall/{n}.png'):J.append((R+f'tall/{n}.png',A+f'bg/{n}_tall.webp',1872 if n in('sp_mountain','sp_samsin','sp_dragonking','sc_shop') else 1440,80))
         if os.path.exists(R+f'twt/{n}.png'):J.append((R+f'twt/{n}.png',A+f'bg/{n}_tall_h1.webp',1080,76))
 if 'ev' in what:
     for n in 'well goblin robe gourd tiger tray magpie mirror train fortune sewing wall generator garden karaoke drones library pharmacy'.split():
@@ -60,7 +60,7 @@ def atlas(a):
         else:
             k_=min((cell-8)/ic.width,(cell-8)/ic.height);ic=ic.resize((max(1,round(ic.width*k_)),max(1,round(ic.height*k_))),Image.LANCZOS);out.paste(ic,(x*cell+(cell-ic.width)//2,y*cell+(cell-ic.height)//2),ic)
     out.save(dst,quality=90,method=6,alpha_quality=95);return B
-ICON=[('relics_1b','relics_1',6,4,128),('relics_2b','relics_2',6,4,128),('potions','potions',4,4,144),('icons_status','icons_status',6,4,128),('icons_status_2b','icons_status_2',6,4,128),('icons_map','icons_map',4,2,160),('icons_map_2','icons_map_2',4,2,160),('icons_hud','icons_hud',3,2,160)]
+ICON=[('relics_1b','relics_1',6,4,128),('relics_2b','relics_2',6,4,128),('potions','potions',4,4,144),('relics_3','relics_3',6,4,128),('potions_2','potions_2',4,4,144),('icons_status','icons_status',6,4,128),('icons_status_2b','icons_status_2',6,4,128),('icons_map','icons_map',4,2,160),('icons_map_2','icons_map_2',4,2,160),('icons_hud','icons_hud',3,2,160)]
 if __name__=='__main__':
     with ProcessPoolExecutor(2) as x:
         if J:print(sum(k for _,k in x.map(put,J)),'KB in',len(J),'scenes')
