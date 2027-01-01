@@ -2,7 +2,7 @@
 
 ## January 1, 2027 · a soundtrack of its own, and forty everyday things
 
-- **The new soundtrack**: 46 songs, made for this world and chosen by ear. Every place has its own: streets, the fights of each act, strong enemies, bosses, the light seller, the fire, the helpers, dawn, and the signal that is lost. The tune of the title song comes back in many of them, each time in other clothes. The Virtual Idol and the Radio Storyteller have songs that play for nobody else.
+- **The new soundtrack**: 47 songs, made for this world and chosen by ear. Every place has its own: streets, the fights of each act, strong enemies, bosses, the light seller, the fire, the helpers, dawn, and the signal that is lost. The tune of the title song comes back in many of them, each time in other clothes. The Virtual Idol and the Radio Storyteller have songs that play for nobody else.
 - **Songs take turns**: what you heard longest ago comes next, across climbs. Of two recordings of one song you hear the other one next time. Glitches of the picture follow the real beat of the song.
 - **24 new relics** (72 in all): a bicycle, a laptop, a washing machine, a piano, a car door, a folding bed and more. Each of the three helpers has five gifts now and offers three of them.
 - **16 new items** (32 in all): among them shoes to run away from a fight, a toy that plays your next cards by itself, a camera, a fan, a toothbrush that fixes your hand for one fight.
