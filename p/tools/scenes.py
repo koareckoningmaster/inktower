@@ -43,7 +43,8 @@ CARD='slash guard carve smear stab chain|spread press ruin ambush riposte shock|
 def card(k):
     P=cells(R+f'card/cards_{k+1:02d}.png',*((2,3) if k==16 else (3,2)));S=[]
     for n,p in zip(CARD[k].split(),P):
-        if n=='porridge':p=Image.open(R+'card/porridge.png').convert('RGB')
+        if n in('porridge','rest'):p=Image.open(R+f'card/{n}.png').convert('RGB')
+        if n=='repeat':p=p.crop((0,0,p.width,round(p.width*338/460))) # keep his head
         cover(p,460,338).save(A+f'c/{n}.webp',quality=84,method=6);S.append((n,p.size))
     return S
 def atlas(a):

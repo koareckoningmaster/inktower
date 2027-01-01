@@ -174,3 +174,6 @@ z-l{display:block}.zl{position:absolute;z-index:-1;pointer-events:none;opacity:0
 /* the loot on an upright phone starts below the relics */
 .tall .loot{top:calc(50% + 34px)}.tall .loot.many{gap:10px}.tall .loot.many .lis{gap:5px}.tall .loot.many .li,.tall .loot.many .li.st{--rh:56px;padding-top:.62em;padding-bottom:.74em}
 .short .loot.many{top:calc(50% + 17px);gap:3px}.short .loot.many .li,.short .loot.many .li.st{--rh:46px;padding-top:.42em;padding-bottom:.56em}
+
+/* an upright tablet: room for larger pictures and letters */
+.tab .ev .im{height:46vh}.tab .ev .tx1{font-size:calc(var(--u)*29)}.tab .li,.tab .loot.many .li{font-size:calc(var(--u)*25);--rh:calc(var(--u)*104)}.tab .lis{gap:calc(var(--u)*16)}.tab .bubb{font-size:calc(var(--u)*30)}.tab .ttl{font-size:calc(var(--u)*50)}.tab .loot{width:min(78vw,calc(var(--u)*760))}.tab .loot .lis{gap:calc(var(--u)*10)}.tab .loot.many .li,.tab .loot.many .li.st{--rh:calc(var(--u)*92);padding-top:.5em;padding-bottom:.62em}.tab .loot.many .lis{gap:calc(var(--u)*9)}

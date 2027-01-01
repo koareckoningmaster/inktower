@@ -9,6 +9,7 @@ R={
  'setup':("MT.setup(1)",[['wait',1200],['js',"document.querySelector('.pinm').scrollTop=9999"],['wait',400]]),
  'loot':("run.at={s:'loot',k:'enemy',w:[[20,1],[33,0],[41,2],[57,1],[62,1]],L:MT.rollLoot(run,'elite',{sDone:['f03']})};MT.setScene('bg_act1',1,0).then(()=>MT.flow())",[['wait',1600]]),
  'pick':("MT.setScene('bg_act1',1,0);MT.cardPick(['frozen','infiltrate','slash'].map((x,i)=>{const c=MT.mkCard(x);c.w=MT.S.ordB[i+20];return c}))",[['wait',1800]]),
+ 'pickr':("MT.setScene('bg_act1',1,0);MT.cardPick(['rest','repeat','slash'].map((x,i)=>{const c=MT.mkCard(x);c.w=MT.S.ordB[i+20];return c}))",[['wait',1800]]),
  'sure':("MT.touch=1;MT.setScene('bg_act1',1,0);MT.sureCard((()=>{const c=MT.mkCard('frozen');c.w=MT.S.ordB[24];return c})(),{k:'산다 (54)',e:'Buy it'})",[['wait',1500]]),
  'shop2':("run.at={s:'shop',d:MT.makeShop(run)};MT.flow()",[['wait',2400],['js',"document.querySelector('.shop').scrollTop=9999"],['wait',400]]),
  'shop':("run.at={s:'shop',d:MT.makeShop(run)};MT.flow()",[['wait',2400]]),
