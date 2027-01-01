@@ -34,6 +34,7 @@ The site is the `main` branch, served by GitHub Pages from the root folder. Ther
 | `js/stage.js` | the WebGL stage: backgrounds, fighters, light, particles, living paintings |
 | `js/haunt.js` | the rogue AI over enemies, places and pictures: who breaks when and how |
 | `js/infect.js` | the same for everything he sees of himself: health, cards, piles, signs, map |
+| `js/juice.js` | what happens above the pages: sparks, cards that fly into the deck, the torch when a card is fixed, the eye that looks past a page |
 | `js/post.js` | the four full-screen breaks on the enemies' side |
 | `js/glitch.js`, `js/glitch-worklet.js` | the breaks you hear: the song gets stuck, sinks, tears; and the setting for all of it |
 | `js/wipe.js` | every way from one place to the next, healthy and sick |

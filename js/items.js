@@ -16,7 +16,7 @@ rel('tag','권투 장갑','Boxing Gloves','C','강적이나 우두머리와 싸�
 rel('needles','철조망','Barbed Wire','C','가시를 3 얻고 전투를 시작한다.','Start each fight with 3 Thorns.',{onStart:g=>g.pow(g.P,'thorns',3)});
 rel('notes','메모지','Sticky Notes','C','오답이 나와도 방어를 5 얻는다. 실수에서 배운다.','A wrong answer still gives 5 Block. You learn from mistakes.',{onWrong:g=>g.block(5,{raw:1})});
 rel('earphones','이어폰','Earphones','C','글자를 보지 않고 듣기만으로 맞히면 신호를 1칸 더 얻는다.','Get an answer right by ear alone and gain 1 more Signal.',{onRight:(g,r,a)=>a.kind==='ear'&&g.imprint(1)});
-rel('warmer','손난로','Hand Warmer','C','턴이 끝날 때 남은 전력을 1까지 다음 턴에 쓴다.','Carry up to 1 unused energy into the next turn.',{onTurnEnd:g=>{g.saved=Math.min(1,g.en)}});
+rel('warmer','손난로','Hand Warmer','C','턴이 끝날 때 남은 전력을 1까지 다음 턴에 쓴다.','Carry up to 1 unused energy into the next turn.',{onTurnEnd:g=>{g.saved=Math.min(1,g.en);if(g.saved){g.src=null;g.fx('relic',{id:'warmer'})}}});
 rel('talisman','회로 부적','Circuit Charm','U','전투마다 첫 번째 나쁜 효과를 막는다.','Blocks the first bad effect in each fight.',{onStart:(g,r)=>{r.n=1},ward:(g,r,v)=>{if(v)return v;if(r.n){r.n=0;return true}return v}});
 rel('glass','모래시계','Hourglass','U','턴을 시작할 때마다 모든 적에게 피해를 3 준다.','Deal 3 damage to all enemies at the start of each turn.',{onTurnStart:async g=>{for(const e of g.alive())await g.hurt(e,3,{})}});
 rel('lens','돋보기','Magnifying Glass','U','정답을 맞힌 턴에는 공격 피해가 2 늘어난다.','On turns with a right answer, attacks deal 2 more damage.',{cardDmg:(g,r,v)=>g.t.right?v+2:v});

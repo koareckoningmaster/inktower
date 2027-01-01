@@ -1,0 +1,41 @@
+/* juice.js: what happens above the pages, so that a page feels as alive as a fight: sparks, cards that shoot into the deck,
+   a card under the welding torch, and the eye that looks past a page at the fight behind it */
+(function(R){
+const MT=R.MT,{$,el,esc}=MT;const fx=(n,o)=>MT.A.fx(n,o);const sp=()=>MT.spd||1;const sleep=ms=>new Promise(r=>setTimeout(r,ms/sp()));const rnd=(a,b)=>a+Math.random()*(b-a);
+const calm=()=>!!(MT.stage&&MT.stage.calm);
+
+/* ---------- loose pieces over the pages: the same painted flecks as in the fights, on a sheet of their own that is only there while something flies ---------- */
+let cv=null,g=null,last=0,img=null;const P=[],T={};
+const cells=(k,c)=>{const key=k+(c||'');if(T[key])return T[key];if(!img){img=new Image();img.src='img/ui/bits.webp'}const B=MT.BITS,q=B&&B.g[k];if(!q||!img.complete||!img.naturalWidth)return null;
+  const s=img.naturalWidth/B.cols,t=document.createElement('canvas');t.width=s*q[1];t.height=s;const z=t.getContext('2d');if(!z)return null;for(let i=0;i<q[1];i++){const n=q[0]+i;z.drawImage(img,(n%B.cols)*s,Math.floor(n/B.cols)*s,s,s,i*s,0,s,s)}
+  if(c){z.globalCompositeOperation='source-atop';z.globalAlpha=.82;z.fillStyle=c;z.fillRect(0,0,t.width,t.height)}return T[key]={t,s,n:q[1]}};
+const loop=now=>{if(!cv)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000))*sp();last=now;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  for(let i=P.length-1;i>=0;i--){const p=P[i];if(p.w>0){p.w-=dt;continue}p.l-=dt;if(p.l<=0){P.splice(i,1);continue}p.vy+=p.g*dt;const d=Math.pow(p.dr,dt*60);p.vx*=d;p.vy*=d;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+    const C=cells(p.k,p.c);if(!C)continue;const a=p.st?Math.atan2(p.vy,p.vx)+.785:p.r,q=p.l/p.m,z=p.s*(p.st?.7+.5*q:1),c=Math.cos(a)*z,s=Math.sin(a)*z;g.setTransform(c,s,-s,c,p.x,p.y);g.globalAlpha=Math.min(1,q*2.6);g.globalCompositeOperation=p.st?'lighter':'source-over';g.drawImage(C.t,p.i%C.n*C.s,0,C.s,C.s,-.5,-.5,1,1)}
+  if(P.length)requestAnimationFrame(loop);else{cv.remove();cv=null}};
+/* k which pieces, c their color, a the direction, sp how wide, v how fast, s how big, g how heavy, ms how long, st drawn out along their way */
+MT.spray=(x,y,n,o)=>{o=o||{};if(calm())n=Math.ceil(n*.35);const u=MT.u||1,k=o.k||'spark';cells(k,o.c);for(let i=0;i<n;i++){const a=(o.a==null?0:o.a)+(Math.random()-.5)*(o.sp==null?6.28:o.sp),v=(o.v||520)*u*rnd(.3,1.2),l=(o.ms||620)/1000*rnd(.55,1.15);P.push({k,c:o.c,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:(o.g==null?900:o.g)*u,dr:o.dr||.955,s:(o.s||26)*u*rnd(.55,1.25)+5,r:rnd(0,6.28),vr:rnd(-7,7),l,m:l,i:Math.floor(Math.random()*(o.few||8)),st:o.st==null?k==='spark':o.st,w:(o.wait||0)/1000})}
+  if(!cv){cv=el('canvas','sprk');cv.width=MT.W;cv.height=MT.H;g=cv.getContext('2d');if(!g){cv=null;P.length=0;return}$('#app').append(cv);last=performance.now();requestAnimationFrame(loop)}};
+
+/* ---------- a card that is yours now: it folds up and shoots into the deck at the top, with the wet stroke of light it has in a fight ---------- */
+const TC={A:[.93,.16,.2],S:[.2,.62,.68],P:[.95,.68,.24],X:[.5,.46,.44],C:[.52,.3,.62]},lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>v<a?a:v>b?b:v;
+MT.toDeck=(x,c,o)=>{o=o||{};const S=MT.stage,to=$('#top .tb-deck'),z=$('#app').getBoundingClientRect(),a=x.getBoundingClientRect();if(!to||!a.width)return Promise.resolve();const b=to.getBoundingClientRect(),u=MT.u;
+  const A=[a.left-z.left+a.width/2,a.top-z.top+a.height/2],B=[b.left-z.left+b.width/2,b.top-z.top+b.height/2],f=el('div','flyc');x.style.animation='none';x.style.transform='none';f.append(x);$('#app').append(f);const k0=a.width/(x.getBoundingClientRect().width||a.width);
+  const C=[A[0]+(B[0]-A[0])*.62,A[1]+Math.max(70*u,(MT.H-A[1])*.28)],at=t=>{const q=1-t;return [q*q*A[0]+2*q*t*C[0]+t*t*B[0],q*q*A[1]+2*q*t*C[1]+t*t*B[1]]};
+  const ms=o.ms||620,E=MT.EASE.io,K=[],N=18;for(let i=0;i<=N;i++){const e=E(i/N),p=at(e),q=at(Math.min(1,e+.02)),y=at(Math.max(0,e-.02)),v=clamp(e/.28,0,1);let r=Math.atan2(q[1]-y[1],q[0]-y[0])*57.3+90;if(r>180)r-=360;const s=k0*lerp(lerp(1,.4,v),.07,clamp((e-.28)/.72,0,1));K.push({transform:`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%) rotate(${(r*v).toFixed(1)}deg) scale(${s.toFixed(3)})`,opacity:e>.95?.3:1,filter:`brightness(${(1+v*1.1).toFixed(2)})`})}
+  const col=TC[MT.def(c).t]||TC.S;if(S&&S.gl&&!S.low){const W=44*u,q={ms,prof:'comet',ease:'io'},hi=col.map(v=>v*.5+.5);S.ribbon({...q,f:at,w:W*1.25,out:520,len:.7,row:1,tint:col.map(v=>v*.42),core:col.map(v=>v*.8),edge:1,drip:4*u});for(let i=0;i<3;i++){const ph=rnd(0,6),am=(i-1)*W*.3;S.ribbon({...q,f:t=>{const p=at(t),e=Math.sin(t*7+ph)*W*.13+am*(.4+.6*(1-t));return [p[0]+e*.55,p[1]+e]},w:W*rnd(.26,.5),out:520*rnd(.7,1.1),len:rnd(.42,.66),row:i%2,tint:col,core:hi,add:.3,wait:i*14})}}
+  fx('throw',{v:.3,r:1.1});return MT.an(f,K,ms,{easing:'linear'}).then(()=>{f.remove();if(!to.isConnected)return;fx('draw',{v:.55,r:1.12});MT.spray(B[0],B[1],7,{v:230,s:15,ms:420,c:`rgb(${col.map(v=>Math.round(v*155+100)).join()})`});MT.an(to,[{transform:'none',filter:'none'},{transform:'scale(1.3)',filter:'brightness(1.9)',offset:.3},{transform:'none',filter:'none'}],340,{fill:'none'})})};
+
+/* ---------- a card is fixed: three strokes of the torch on the card itself, the room stays in sight, and the better card goes back to the deck ---------- */
+const SPOT=[[.16,.2],[.86,.42],[.42,.74]];
+MT.forge=c=>new Promise(res=>{const w=el('div','shw fg'),h=el('div','fgc'),a=MT.card({...c,up:undefined}),b=MT.card(c),rib=el('div','ttl rib','고쳤다!<small>Fixed up</small>');a.classList.add('xl2');b.classList.add('xl2');b.style.opacity=0;rib.style.visibility='hidden';h.append(a,b);w.append(h,rib);$('#modal').append(w);
+  let dn=0,fast=0;const end=()=>{if(dn)return;dn=1;w.classList.add('bye');b.style.opacity=1;MT.toDeck(b,c);setTimeout(()=>w.remove(),200);res()};w.onclick=()=>{if(fast)end();fast=1};w.key=k=>{if(k==='enter'||k===' '||k==='escape'){w.onclick();return true}};w.close=()=>w.onclick();const z=ms=>fast?sleep(10):sleep(ms);
+  const stroke=i=>{const r=h.getBoundingClientRect(),q=$('#app').getBoundingClientRect(),[px,py]=SPOT[i],x=r.left-q.left+r.width*px,y=r.top-q.top+r.height*py,l=el('div','fgl');l.style.background=`radial-gradient(circle calc(var(--u)*${[230,260,330][i]}) at ${(px+.7)/2.4*100}% ${(py+.7)/2.4*100}%,#fff 0,#ffe3b0 8%,#ff9a3ccc 20%,#ff5a1a55 42%,#ff4a1a00 100%)`;h.append(l);MT.an(l,[{opacity:1},{opacity:0}],i===2?460:300,{easing:'ease-out'}).then(()=>l.remove());
+    fx('zap',{v:.42,r:.92+i*.13});fx('metal',{v:.5,r:.82+i*.13});MT.spray(x,y,26+i*13,{v:640+i*150,a:-1.57,sp:5.2,s:34,few:3,c:'#ffc27a',ms:720});MT.spray(x,y,12+i*5,{v:380,a:-1.57,sp:5.6,s:22,few:3,c:'#fff3d8',ms:420});MT.spray(x,y,2+i,{k:'metal',v:330,a:-1.57,sp:4,s:17,ms:760,g:1300});
+    const d=i%2?1:-1;MT.an(h,[{transform:`translate(0,0) rotate(${d*-1.2}deg)`},{transform:`translate(${d*7}px,7px) rotate(${d*2.2}deg) scale(.985)`,offset:.16},{transform:'translate(0,0) rotate(0) scale(1)'}],230,{easing:'ease-out'});h.style.setProperty('--hot',(.3+i*.35).toFixed(2))};
+  MT.an(w,[{opacity:0},{opacity:1}],170);MT.an(a,[{transform:'scale(.72) rotate(-5deg)'},{transform:'none'}],300,{easing:'cubic-bezier(.2,1.3,.4,1)'});
+  (async()=>{await z(330);for(let i=0;i<3&&!dn;i++){stroke(i);if(i<2)await z(250)}if(dn)return;b.style.opacity=1;a.remove();h.classList.add('done');fx('carve',{v:.95});MT.an(b,[{filter:'brightness(4) saturate(.3)'},{filter:'brightness(1.5)',offset:.35},{filter:'none'}],620,{easing:'ease-out'});await z(150);rib.style.visibility='';MT.an(rib,[{opacity:0,transform:'translateY(16px) scale(.9)'},{opacity:1,transform:'none'}],240,{easing:'cubic-bezier(.2,1.3,.4,1)'});await z(820);end()})()});
+
+/* ---------- the eye: what the page covers can be looked at, and the page comes back ---------- */
+MT.eye=(hide,host,cb)=>{const L=[].concat(hide),b=el('button','eyeb',MT.sv('eye')+'<small>보기<br>Look</small>');b.type='button';b.title='싸움 보기 / Look at the fight';b.setAttribute('aria-label','싸움 보기 Look at the fight');const set=v=>{b.classList.toggle('on',v);for(const e of L)e.classList.toggle('peeked',v);if(cb)cb(v)};b.onclick=e=>{e.stopPropagation();fx('click');MT.tip();set(!b.classList.contains('on'))};(host||$('#app')).append(b);return ()=>{set(false);b.remove()}};
+})(typeof window!=='undefined'?window:globalThis);

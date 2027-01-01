@@ -20,7 +20,7 @@ MT.uid=uid;
 /* ---------- the run ---------- */
 /* ---------- how hard the tower is: every level adds one rule to the ones before it. −1 is the gentle climb ---------- */
 MT.LEVELS=[['보통','The normal climb'],['강적이 더 자주 나온다','More elites on the map'],['적의 체력이 10% 늘어난다','Enemies have 10% more HP'],['적의 공격이 10% 강해진다','Enemies hit 10% harder'],['건전지를 25% 적게 얻는다','You find 25% fewer batteries'],['덱에 걱정 1장을 넣고 시작한다','You start with a Worry in your deck'],['강적이 10% 더 강해진다','Elites get 10% more HP and hit 10% harder'],['쉴 때 체력을 덜 회복한다','Resting heals 22% of your HP instead of 30%'],['막이 바뀔 때 잃은 체력의 80%만 돌아온다','Between acts only 80% of your lost HP comes back'],['우두머리가 10% 더 강해진다','Bosses get 10% more HP and hit 10% harder'],['모든 적이 힘을 1 가지고 싸운다','Every enemy starts with 1 Strength']];
-MT.EASY=['순한 탑','The gentle climb: enemies hit 25% softer'];
+MT.EASY=['쉬움','The easy climb: enemies hit 25% softer'];
 MT.restHeal=run=>Math.floor(run.maxHp*((run.stage||0)>=7?.22:.3))+(MT.has(run,'scarf')?12:0);
 MT.actHeal=run=>MT.heal(run,Math.ceil((run.maxHp-run.hp)*((run.stage||0)>=8?.8:1)));
 MT.lootGold=(run,n)=>(run.stage||0)>=4?Math.round(n*.75):n;
@@ -70,13 +70,14 @@ class Fight{
   /* everything the player does goes through one line, so effects never run over each other */
   push(f){this.q.push(f);return this.pump()}
   async pump(){if(this.busy)return;this.busy=true;try{while(this.q.length&&!this.over)await this.q.shift()()}finally{this.busy=false}if(!this.over)this.ui.fx('idle',{})}
-  fx(n,d){return this.ui.fx(n,d||{})||Promise.resolve()}
+  /* a relic that does something is seen doing it: the first thing it causes brings up its picture */
+  fx(n,d){const r=this.src;if(r&&n!=='relic'){this.src=null;this.ui.fx('relic',{id:r})}return this.ui.fx(n,d||{})||Promise.resolve()}
   /* hooks: relics, then powers on you, then powers and traits on enemies, then cards in hand */
-  async emit(h,a){for(const r of this.run.relics.slice()){const f=MT.RELICS[r.id][h];if(f){await f(this,r,a||{})}}
+  async emit(h,a){for(const r of this.run.relics.slice()){const f=MT.RELICS[r.id][h];if(f){this.src=r.id;await f(this,r,a||{});this.src=null}}
     for(const k of Object.keys(this.P.pw)){const f=MT.POWERS[k]&&MT.POWERS[k][h];if(f&&this.P.pw[k])await f(this,this.P,a||{},this.P.pw[k])}
     for(const e of this.E.slice()){if(e.hp<=0&&h!=='onEnemyDeath')continue;for(const k of Object.keys(e.pw)){const f=MT.POWERS[k]&&MT.POWERS[k]['e_'+h];if(f&&e.pw[k])await f(this,e,a||{},e.pw[k])}const t=e.def[h];if(t)await t(this,e,a||{})}
     if(h==='onTurnEnd')for(const c of this.hand.slice()){const f=MT.def(c).held;if(f)await f(this,c)}}
-  mod(h,v,a){for(const r of this.run.relics){const f=MT.RELICS[r.id][h];if(f)v=f(this,r,v,a)}for(const k in this.P.pw){const f=MT.POWERS[k]&&MT.POWERS[k][h];if(f)v=f(this,this.P,v,a,this.P.pw[k])}return v}
+  mod(h,v,a,say){for(const r of this.run.relics){const f=MT.RELICS[r.id][h];if(f){const w=f(this,r,v,a);if(say&&w!==v)this.ui.fx('relic',{id:r.id});v=w}}for(const k in this.P.pw){const f=MT.POWERS[k]&&MT.POWERS[k][h];if(f)v=f(this,this.P,v,a,this.P.pw[k])}return v}
 
   spawn(id,quiet,at){const def=MT.ENEMIES[id];const lo=def.hp[0],hi=def.hp[1];let hp=this.d.int(lo,hi);const s=this.run.stage||0;hp=Math.round(hp*(s>=2?1.1:1)*((s>=6&&this.kind==='elite')||(s>=9&&this.kind==='boss')?1.1:1));
     const e={uid:'e'+(this.eid=(this.eid||0)+1),id,def,hp,maxHp:hp,block:0,pw:{...(def.pw||{})},n:0,mem:{},hist:[],hits:0};if(s>=10)e.pw.str=(e.pw.str||0)+1;if(at==null)this.E.push(e);else this.E.splice(at,0,e);if(def.init)def.init(this,e);if(!quiet){this.plan(e);this.fx('spawn',{e})}return e}
@@ -94,7 +95,7 @@ class Fight{
     const keep=this.mod('keepBlock',0,{});this.P.block=Math.min(this.P.block,this.P.pw.wall?999:keep);
     this.en=this.maxEn+this.next.en+(this.saved||0);this.saved=0;const extra=this.next.draw;if(this.next.block)await this.block(this.next.block,{raw:1});this.next={en:0,draw:0,block:0};
     await this.fx('turn',{me:1,n:this.turn});if(this.study)this.study.turn(this);
-    await this.drawN(Math.max(0,this.mod('drawCount',5,{})+extra-(this.P.pw.grab||0)));if(this.P.pw.grab)this.setPow(this.P,'grab',0);
+    await this.drawN(Math.max(0,this.mod('drawCount',5,{},1)+extra-(this.P.pw.grab||0)));if(this.P.pw.grab)this.setPow(this.P,'grab',0);
     await this.emit('onTurnStart');if(this.over)return;this.ready=true;this.fx('ready',{})}
   endTurn(){if(this.phase!=='me'||!this.ready||this.over)return;this.ready=false;return this.push(()=>this.finishTurn())}
   async finishTurn(){this.phase='foe';await this.emit('onTurnEnd');if(this.over)return;for(const l of [this.hand,this.disc,this.draw])for(const c of l)if(c.free)delete c.free;/* “costs 0 this turn” ends here */

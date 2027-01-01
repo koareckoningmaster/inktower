@@ -10,7 +10,7 @@ const EDGE={1:[.12,.86],2:[1,.42],3:[.7,.3]};
 const act=()=>(MT.run&&MT.run.act)||1;
 const fx=(n,o)=>A.sfxI&&A.sfxI[n]&&A.fx(n,o);
 MT.quietEyes=()=>!MT.glOn();
-MT.sick=()=>{if(MT.sickAs!=null)return MT.sickAs;const r=MT.run;if(!r)return 0;const q=MT.glq();if(!q)return 0;const L=!(r.hp>0)||r.hp<=10?3:r.hp<=r.maxHp*.4?2:r.hp<=r.maxHp*.66?1:0;return q<1?Math.min(1,L):L};
+MT.sick=()=>{if(MT.sickAs!=null)return MT.sickAs;const r=MT.run;if(!r)return 0;/* the tower is dark: nothing haunts him after he has won */if(r.at&&(r.at.s==='end'&&r.at.win||r.at.s==='actend'&&r.act===3))return 0;const q=MT.glq();if(!q)return 0;const L=!(r.hp>0)||r.hp<=10?3:r.hp<=r.maxHp*.4?2:r.hp<=r.maxHp*.66?1:0;return q<1?Math.min(1,L):L};
 /* ---------- figures ---------- */
 /* the kinds of damage, see HELD in stage.js */
 const TEAR=1,TAPE=2,BLOCK=3,DITHER=4,MOSH=5,SORT=6,SCAN=7,DOUBLE=8,SLICE=9,GLASS=10;

@@ -8,7 +8,7 @@ MT.makeMap=run=>{const d=MT.dice(run,'map'),H=MT.ROWS,W=MT.COLS;const N=[];for(l
   /* everything else: weighted, with the usual rules */
   const parents=(x,y)=>y?N[y-1].filter(n=>n&&n.to.includes(x)):[];
   for(let y=1;y<last;y++){if(y===mid)continue;for(let x=0;x<W;x++){const n=N[y][x];if(!n)continue;const ps=parents(x,y).map(p=>p.t),sib=new Set();parents(x,y).forEach(p=>p.to.forEach(k=>{const s=N[y][k];if(s&&s!==n&&s.t)sib.add(s.t)}));
-    const w=[['enemy',44],['event',25],['elite',y>=4?((run.stage||0)>=1?22:14):0],['rest',y>=4&&y<last-1?12:0],['shop',y>=2?7:0]].map(([t,v])=>{if(['elite','rest','shop'].includes(t)&&ps.includes(t))v=0;if(sib.has(t)&&t!=='enemy')v*=.25;return [t,v]});n.t=d.weighted(w)}}
+    const w=[['enemy',40],['event',30],['elite',y>=4?((run.stage||0)>=1?22:14):0],['rest',y>=4&&y<last-1?12:0],['shop',y>=2?7:0]].map(([t,v])=>{if(['elite','rest','shop'].includes(t)&&ps.includes(t))v=0;if(sib.has(t)&&t!=='enemy')v*=.25;return [t,v]});n.t=d.weighted(w)}}
   /* at least one shop and two elites on the map */
   const all=N.flat().filter(n=>n&&n.y>0&&n.y<last&&n.y!==mid);const cnt=t=>all.filter(n=>n.t===t).length;for(const [t,min,lo] of [['shop',2,2],['elite',(run.stage||0)>=1?3:2,4]]){let g=0;while(cnt(t)<min&&g++<60){const n=d.pick(all.filter(n=>n.y>=lo&&(n.t==='enemy'||n.t==='event')));if(!n)break;if(!parents(n.x,n.y).some(p=>p.t===t)&&!n.to.some(k=>N[n.y+1][k]&&N[n.y+1][k].t===t))n.t=t}}
   return {act:run.act,rows:N,at:null,path:[]}};

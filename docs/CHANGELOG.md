@@ -1,10 +1,27 @@
 # Changelog
 
+## January 1, 2027 · the last comparison with Slay the Spire 2
+
+All three videos were watched again next to this game, and what was missing was added.
+
+- **You meet the hero before a climb**: his portrait, what he carries, his starting deck, and all levels of difficulty on one page.
+- **Relics show when they work**: the picture of the relic rises next to the hero and blinks in the row at the top.
+- **Look at the fight while you choose**: an eye button hides the page when you pick cards to discard, take or copy.
+- **Fixing a card** is a moment of its own: three strokes of the torch, sparks, glowing edges. Cards you gain, buy, fix or change then shoot into the deck with a trail of light.
+- **Rare cards** stand in front of turning rays when you may choose them.
+- **The end of a climb arrives step by step**, with a bar that shows how far the next memory is. When he falls, the picture is gone: NO SIGNAL.
+- **Memories open like a locked shutter.** Each of the eight has a painting of its own now, is read aloud, and shows the three cards that come back with it. They can be opened again in the book.
+- **Event paintings** fill their whole side of the screen and the story comes line by line.
+- **Helpers** are introduced with their name in large letters. The seller's lamp follows what you look at. A line of the map's legend lights up its rooms. The campfire burns down once it has been used.
+- A few more “?” rooms on the map. Measured again with 320 climbs: the balance did not move.
+- The machine no longer shows up after you have won.
+- Fixed: a dying enemy was covered by a white box for a moment. Fixed: a red shadow stayed behind the fallen hero.
+
 ## December 31, 2026 · 신호 없음, No Signal
 
 The game has a new world. The rules, the numbers, the order of study and every save stay as they were.
 
-- **The world**: Seoul after the night everything went dark. Half of the neon is dead, batteries are money, and rogue AIs get into people who still carry a chip. Nobody can undo it. Prologue, memories, helpers, events, endings and every menu are written for it, 120 lines with new recordings.
+- **The world**: Seoul after the night everything went dark. Half of the neon is dead, batteries are money, and rogue AIs get into people who still carry a chip. Nobody can undo it. Prologue, memories, helpers, events, endings and every menu are written for it, 121 lines with new recordings.
 - **Everyone is new**: 29 enemies with new names, moves and weapons. They are people, animals, or people with a rogue AI in the head. Tap one to read who it is.
 - **Six new “?” rooms**, 17 events in all: a generator that is running dry, a garden on a roof, a karaoke room that still sings, a graveyard of drones, a flooded library, the line at the pharmacy.
 - **Every word of the rules fits the world**: 115 cards, 48 relics, 16 items, statuses, settings. Poison is rust, type blocks are glass letters, an Imprint is a Signal.

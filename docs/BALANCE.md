@@ -76,6 +76,8 @@ The change of world did not touch a single number. Measured again after every te
 | just finished level 1A, some care | 64% | 67% | |
 | gentle climb, some care | 98% | | |
 
+January 1, 2027: six new “?” rooms and a few more “?” on the map (weight 30 instead of 25, normal fights 40 instead of 44). 80 climbs each: plans 86%, some care 66%, by feel 24%, just finished level 1A with some care 70%. A climb meets 2.5 stories and 3 walls with writing.
+
 With other shares of right answers (some care, measured before): 50% right → 37% wins, 60% → 57%, 90% → 78%. Just finished level 1A with 60% right: 42%, on the gentle climb 85%. Level 3: 48%. Level 6, planning every turn: 52%. Level 10: 10%.
 
 Health lost per fight at 75% right (plans / some care / by feel):
