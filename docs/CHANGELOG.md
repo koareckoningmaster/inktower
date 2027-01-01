@@ -11,6 +11,8 @@
 - **The cable car ticket** carries you to a room that no street leads to, five times.
 - Chests, shops and elites give common, uncommon and rare items at different odds and prices.
 - On upright phones the old man at the cable car looks at you instead of hiding behind his own name, and the loot page starts below your relics.
+- While you draw on the map, a tap on the next room still takes you there.
+- Upright tablets have larger pictures and letters. The cards Rest and Repeat have better pictures.
 - Long choices no longer touch their frame. Light flies as thin streaks instead of scraps. One sheet of horror icons that was nearly empty is repaired.
 
 ## January 1, 2027 · the last comparison with Slay the Spire 2

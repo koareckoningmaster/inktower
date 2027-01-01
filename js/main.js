@@ -5,7 +5,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const KEY=MT.KEY='muktap.v1';
 MT.oops=e=>{console.error(e);MT.lastErr=String(e&&e.stack||e)};
 /* ---------- screen ---------- */
-MT.size=()=>{const app=$('#app');const W=MT.W=app.clientWidth||innerWidth,H=MT.H=app.clientHeight||innerHeight;const tall=MT.tall=W/H<1.05;const u=MT.u=tall?Math.min(W/900,H/1600):Math.min(W/1600,H/900);document.documentElement.style.setProperty('--u',u+'px');app.classList.toggle('tall',tall);app.classList.toggle('wide',!tall);app.classList.toggle('short',!tall&&H<520);MT.cw=20*(tall?10.4:8.8)*u;MT.ch=MT.cw*1.5;MT.hs=clamp(238/MT.cw,1.5,2.7);
+MT.size=()=>{const app=$('#app');const W=MT.W=app.clientWidth||innerWidth,H=MT.H=app.clientHeight||innerHeight;const tall=MT.tall=W/H<1.05;const u=MT.u=tall?Math.min(W/900,H/1600):Math.min(W/1600,H/900);document.documentElement.style.setProperty('--u',u+'px');app.classList.toggle('tall',tall);app.classList.toggle('tab',tall&&W>=700);app.classList.toggle('wide',!tall);app.classList.toggle('short',!tall&&H<520);MT.cw=20*(tall?10.4:8.8)*u;MT.ch=MT.cw*1.5;MT.hs=clamp(238/MT.cw,1.5,2.7);
   const p=$('#safe'),c=getComputedStyle(p);MT.st=parseFloat(c.paddingTop)||0;MT.sb=parseFloat(c.paddingBottom)||0;if(MT.stage)MT.stage.size(W,H);if(MT.bt&&MT.bt.g)MT.bt.layout(1);if(MT.onSize)MT.onSize()};
 /* ---------- saving: this device first, then the shared copy that follows him to his other devices ---------- */
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
