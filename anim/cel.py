@@ -12,6 +12,16 @@ from cut import frames
 import tint,wisp
 G='/home/claude/g/';A=G+'app/img/a/';C={c['id']:c for c in json.load(open(G+'anim/clips.json'))};LAY=json.load(open(G+'anim/layout.json'))
 MK=json.load(open(G+'anim/marks.json')) if os.path.exists(G+'anim/marks.json') else {}
+_R=json.load(open(G+'anim/reg2_v1.json')) if os.path.exists(G+'anim/reg2_v1.json') else {};_T={n:R for n,_,_,R in json.load(open(G+'anim/tail.json'))} if os.path.exists(G+'anim/tail.json') else {}
+def size(n):
+    """how much larger or smaller the drawing inside the film is than the still it was made from (measured by reg2.py on the first version of the sheets)"""
+    if n in _R and _R[n][1]>.5:return _R[n][2]
+    u=C[n]['unit'];v=sorted(r[2] for k,r in _R.items() if C[k]['unit']==u and r[1]>.5 and r[2]>.9);return v[len(v)//2] if v else .977
+def rest(n,b,N):
+    """the first frame after the cut at which the figure stands exactly as in the still"""
+    R=[(i,v) for i,v in _T.get(n,[]) if i>=b-1]
+    if not R:return min(b,N-1)
+    m=max(v for _,v in R);return next(i for i,v in R if v>=m-.012)
 UH={'en_wisp':215,'en_egg':318,'en_water':300,'en_post':392,'en_shoe':262,'en_scare':352,'el_dog':318,'el_wrestler':408,'boss_jangsanbeom':420,'boss_imugi':440,'en_bride':322,'en_noble':338,'en_sack':330,'en_dark':430,'en_tigerghost':342,'en_rat':306,'el_exec':408,'el_yeongno':372,'boss_jeongisu':436,'boss_gumiho':462,'en_soldier':334,'en_historian':352,'en_lady':342,'en_bell':396,'en_haetae':330,'en_painter':344,'el_bulgasari':410,'el_gangcheori':410,'boss_mukwang':500,'hero_idle':350}
 def BD(u):
     """height of the standing body in the finished frames: as tall as it is ever shown on a full HD screen"""
@@ -19,15 +29,21 @@ def BD(u):
 FIRE={'el_gangcheori_atk','el_gangcheori_atk2','el_gangcheori_cast','el_gangcheori_die','boss_gumiho_atk2','en_lady_cast','en_lady_die','en_post_cast','en_wisp_atk','en_wisp_cast','en_wisp_die'}
 def ss(x,a,b):
     t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
+GLOW=9. # how much blue light may have for its red. A brown body has more blue than fire, so it needs a limit
 def key(a,fire):
     """green away. returns color, solid alpha, glow alpha"""
     a=a.astype('float32');r,g,b=a[...,0],a[...,1],a[...,2]
-    e=np.concatenate([a[:14].reshape(-1,3),a[:,:10].reshape(-1,3),a[:,-10:].reshape(-1,3)]);gr=e[(e[:,1]>120)&(e[:,0]<60)];bg=np.median(gr if len(gr)>200 else e,0);ref=bg[1]-max(bg[0],bg[2])
+    near=np.zeros(r.shape,bool);e=np.concatenate([a[:14].reshape(-1,3),a[:,:10].reshape(-1,3),a[:,-10:].reshape(-1,3)]);gr=e[(e[:,1]>120)&(e[:,0]<60)];bg=np.median(gr if len(gr)>200 else e,0);ref=bg[1]-max(bg[0],bg[2])
     ex=g-np.maximum(r,b);al=1-np.clip((ex-ref*.07)/(ref*.74),0,1);glow=np.zeros_like(al)
     if fire:
         # light that shines over the green: warm, no blue in it, not white hot
-        warm=(b<.66*g)&(r<238)&(g>.5*r);t=1-np.clip((g-.55*r)/bg[1],0,1);h=warm&(t<al);al2=np.where(h,t,al);glow=np.where(h&(al2<.97),al2,0);al=al2
+        warm=(b<.66*g)&(r<238)&(g>.5*r);t=1-np.clip((g-.55*r)/bg[1],0,1);h=warm&(t<al)
+        if GLOW<5: # light only near a big fire or where it is clearly see-through; the rest is the brown body
+            hot=((r>222)&(g>85)&(b<.62*r)&(r-b>90)).astype('uint8')[::3,::3];n,lb,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(hot,cv2.MORPH_CLOSE,np.ones((5,5),'uint8')),connectivity=8);big=np.zeros(n,bool);big[1:]=st[1:,4]>420;q=cv2.dilate(big[lb].astype('uint8'),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(49,49)));near=cv2.resize(q,(r.shape[1],r.shape[0]),interpolation=cv2.INTER_NEAREST)>0;h&=(t<.5)|(b<GLOW*r)|near
+        al2=np.where(h,t,al);glow=np.where(h&(al2<.97),al2,0);al=al2
     k=np.clip(al,.05,1)[...,None];c=np.clip((a-(1-al)[...,None]*bg)/k,0,255)
+    if fire and GLOW<5: # light is only as strong as it is bright: the brown haze around a big fire goes away
+        q=near&(glow>0);f=ss(c[...,0],115,205)*(.35+.65*ss(c[...,0]-c[...,2],40,120));f=cv2.GaussianBlur(np.where(q,f,1).astype('float32'),(0,0),1.6);al=np.where(q,al*f,al);glow=np.where(q,al,glow)
     lim=(np.maximum(c[...,0],c[...,2])*1.0+1) if not fire else np.where(c[...,0]>c[...,2]+25,c[...,0]*.97,np.maximum(c[...,0],c[...,2])+1);c[...,1]=np.minimum(c[...,1],lim)
     al=np.where(al<.07,0,al);return c,al,glow
 def clean(al,keep):
@@ -37,7 +53,7 @@ def clean(al,keep):
     if keep=='body' and n>2: # only the figure itself, without what it throws: the game throws that
         big=1+int(np.argmax(st[1:,4]));al=np.where((lab==big)|(lab==0),al,0)
     return al
-def finish(c,al,glow,unit,k,fire,fade):
+def finish(c,al,glow,unit,k,fire,fade,dies=False):
     """same treatment as the stills: own accent color, lifted darks, bright cut edge. k: size of this frame against the still"""
     hero=unit.startswith('hero');col=tint.COL['red'] if hero else tint.COL[tint.FC[unit]];a=c
     if unit=='en_wisp':
@@ -50,7 +66,7 @@ def finish(c,al,glow,unit,k,fire,fade):
     else:a=tint.recolor(a,col,1,1.18)
     if unit=='en_wisp':a=wisp.ice(a)
     x=a/255;x=np.clip(x*1.10+.012,0,1);x=x+(x-.5)*.10*np.clip(x*4,0,1);a=np.clip(x*255,0,255)
-    solid=np.where(glow>0,0,al);hard=solid>.45;W=max(1.5,(5.2 if unit.startswith(('boss_','el_')) else 4.8)*k)
+    solid=np.where(glow>0,0,al);hard=solid>.45;W=max(1.5,(9.6 if unit=='el_gangcheori' else 5.2 if unit.startswith(('boss_','el_')) else 4.8)*k)
     d=cv2.distanceTransform((~hard).astype('uint8'),cv2.DIST_L2,5);rng=np.random.default_rng(7);wob=cv2.GaussianBlur(rng.standard_normal(al.shape).astype('float32'),(0,0),5);wob=wob/(np.abs(wob).max()+1e-6)*.8
     ed=np.clip(W+wob-d+.5,0,1);din=cv2.distanceTransform(hard.astype('uint8'),cv2.DIST_L2,5);inn=np.clip(1-(din-.3)/1.0,0,1)*hard
     pap=np.array([236,226,208],float)*.80+np.array(col,float)*255*.20
@@ -61,6 +77,10 @@ def finish(c,al,glow,unit,k,fire,fade):
     if nl>2:
         big=st[1:,4].max();f=np.ones(nl,'float32');f[1:]=np.clip((st[1:,4]-90)/(1500*(k/.45)**2),.16,1);f[1:][st[1:,4]>big*.5]=1;f[0]=0;w=f[lb];r=int(np.ceil(W))+2
         w=cv2.dilate(w,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)));ed=ed*w;inn=inn*np.maximum(w,.2)
+    if fire and unit in('el_gangcheori','en_post'): # flames have no paper edge
+        fc=(hard&(c[...,0]>175)&(c[...,0]-c[...,2]>80)).astype('float32');fc=(cv2.GaussianBlur(fc,(0,0),3)>.45).astype('float32');r=int(np.ceil(W))+3;fc=cv2.GaussianBlur(cv2.dilate(fc,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))),(0,0),2.);ed=ed*(1-.97*np.clip(fc*1.2,0,1));inn=inn*(1-.95*np.clip(fc*1.2,0,1))
+    if dies: # a body that turns to ink: wet black has no paper edge, or every splash would look like a hole with a line around it
+        b=lambda q,z:cv2.GaussianBlur(q.astype('float32'),(0,0),z*max(.6,k/.45));mx=a.max(-1);hf=hard.astype('float32');n_=b(hf,5)+1e-3;m1=b(mx*hf,5)/n_;v1=np.sqrt(np.maximum(0,b(mx*mx*hf,5)/n_-m1*m1));ink=(1-ss(m1,30,62))*(1-ss(v1,9,24));r=int(np.ceil(W))+3;ink=cv2.dilate((ink*hf).astype('float32'),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)));ink=cv2.GaussianBlur(ink,(0,0),2.2);ed=ed*(1-.93*ink);inn=inn*(1-.9*ink)
     out=np.maximum(al,ed);kk=np.clip(al,0,1)[...,None]*(1-inn[...,None]*.5);kk=np.where(glow[...,None]>0,1,kk);rgb=a*kk+pap[None,None]*(1-kk);return np.clip(rgb,0,255),np.clip(out,0,1)
 def lead(al,side):
     """how far the figure reaches toward its target"""
@@ -77,28 +97,34 @@ def beat(P,ms):
     return [ms/len(P)]*len(P)
 def plan(F,n,m,hero):
     """which frames stay and how long. Every move is cut into phases with their own speed: gather, strike, hold, way back"""
-    s=F[:,::4,::4].astype('int16');d=np.abs(np.diff(s,axis=0)).mean((1,2,3));d=np.concatenate([d,[d[-1]]]);boss=n.startswith('boss_');P=[];D=[];J={}
+    E_=rest(n,m['b'],len(F));s=F[:,::4,::4].astype('int16');d=np.abs(np.diff(s,axis=0)).mean((1,2,3));d=np.concatenate([d,[d[-1]]]);boss=n.startswith('boss_');P=[];D=[];J={}
     def ph(a,b,k,ms):
         q=spread(d,a,b,k);P.extend(q);D.extend(beat(q,ms));return q
+    def home(c,k,ms):
+        # the way back ends on the frame that equals the still, so nothing jumps when the still takes over
+        q=[x for x in spread(d,c,E_,k-1) if x<E_]+[E_];ms+=min(90,max(0,E_-m['b'])*7);w=np.array([1.]*len(q));w[-1]=.7;P.extend(q);D.extend(list(w/w.sum()*ms))
     if 'h' in m:
         a,s0,h,c,b=m['a'],m['s'],m['h'],m['c'],m['b'];r=m.get('r',[])
-        T=dict(g=(3,95),k=(4,125),z=(2,120),o=(4,210)) if hero else dict(g=(4,210),k=(6,min(330,max(140,(h[0]-s0)*33/1.8))),z=(3,190),o=(6,350))
-        if n=='hero_atk3':T=dict(g=(3,110),k=(7,300),z=(3,170),o=(4,230))
-        if n=='hero_spin':T=dict(g=(3,90),k=(5,170),z=(4,230),o=(4,210))
-        if n in('hero_throw','hero_ink'):T=dict(g=(2,50),k=(3,85),z=(2,90),o=(3,170))
-        ph(a,s0,*T['g']);J['s']=len(P);ph(s0,h[0],*T['k']);J['hit']=[len(P)]
+        T=dict(g=(3,80),k=(5,125),z=(3,120),o=(7,230)) if hero else dict(g=(4,210),k=(8,min(330,max(140,(h[0]-s0)*33/1.8))),z=(4,190),o=(9,370))
+        if n=='hero_atk3':T=dict(g=(3,85),k=(8,235),z=(4,170),o=(7,250))
+        if n=='hero_spin':T=dict(g=(3,75),k=(6,155),z=(6,230),o=(7,230))
+        if n in('hero_throw','hero_ink'):T=dict(g=(2,45),k=(3,80),z=(3,90),o=(5,190))
+        if n=='hero_atk3': # up there the film loses his head: the leap goes from the last whole picture of the way up straight to the first of the way down
+            ph(a,12,*T['g']);J['s']=len(P);P.extend([12,13,14,15,16,37,38,39]);D.extend([25,25,27,34,50,28,25,24])
+        else:ph(a,s0,*T['g']);J['s']=len(P);ph(s0,h[0],*T['k'])
+        J['hit']=[len(P)]
         J['re']=[]
         for i,x in enumerate(h[1:]):
-            q=h[i];ra=r[i] if i<len(r) else (q+x)//2;J['re'].append(None);ph(q,ra,3,120);J['re'][-1]=len(P);ph(ra,x,4,130);J['hit'].append(len(P))
+            q=h[i];ra=r[i] if i<len(r) else (q+x)//2;J['re'].append(None);ph(q,ra,4,120);J['re'][-1]=len(P);ph(ra,x,5,130);J['hit'].append(len(P))
         if len(h)==1 and r:J['r1']=min(range(len(P)),key=lambda k:abs(P[k]-r[0]))
-        ph(h[-1],c,*T['z']);J['c']=len(P);ph(c,b,*T['o'])
+        ph(h[-1],c,*T['z']);J['c']=len(P);home(c,*T['o'])
     elif n.endswith('_die') or n.endswith('_run'):
-        long=boss or m['b']>62;q=ph(m['a'],m['b'],18 if long else 14,1650 if long else 900 if n.endswith('_run') else 1000)
+        long=boss or m['b']>62;q=ph(m['a'],m['b'],24 if long else 19,1650 if long else 900 if n.endswith('_run') else 1000)
         if n=='hero_die':D[-1]=400
     else:
-        a,p,c,b=m['a'],m['p'],m['c'],m['b'];T={'hero_guard':((4,130),(2,190),(3,140)),'hero_focus':((5,260),(5,360),(4,240)),'hero_dodge':((4,110),(3,170),(3,150)),'hero_win':((5,330),(9,850),(5,330))}.get(n,((7,350),(4,260),(5,290)))
-        if boss:T=((8,420),(5,340),(5,320))
-        ph(a,p,*T[0]);J['p']=len(P);ph(p,c,*T[1]);J['c']=len(P);ph(c,b,*T[2])
+        a,p,c,b=m['a'],m['p'],m['c'],m['b'];T={'hero_guard':((4,115),(3,180),(5,170)),'hero_focus':((6,250),(6,340),(7,270)),'hero_dodge':((4,105),(3,150),(6,190)),'hero_win':((6,330),(12,850),(8,350))}.get(n,((9,350),(5,260),(8,320)))
+        if boss:T=((10,420),(6,340),(9,350))
+        ph(a,p,*T[0]);J['p']=len(P);ph(p,c,*T[1]);J['c']=len(P);home(c,*T[2])
     return P,[int(round(x)) for x in D],J
 def pack(R,W=2048,pad=3):
     """shelves, tall ones first"""
@@ -144,18 +170,19 @@ def shade(rgb,K):
     return np.clip(o,0,255)
 def do(n,q=66):
     c=C[n];L=LAY[n];unit=c['unit'] if not c['unit'].startswith('hero') else 'hero_idle';hero=unit.startswith('hero');f=G+f'anim/v/{n}.mp4'
+    global GLOW;GLOW=.34 if unit in('el_gangcheori','en_post') else 9.
     F=frames(f);N,H,W=F.shape[:3];TN=tone(F[0],n);kind='atk' if '_atk' in n or n in('hero_stab','hero_spin','hero_throw','hero_ink') else 'die' if n.endswith('_die') else 'run' if n.endswith('_run') else 'cast'
-    mk=dict(MK.get(n,{}));kx,ky=W/L['W'],H/L['H'];foot=(L['x']*kx,L['y']*ky);h0=L['h']*ky;z=BD(unit)/h0;fire=n in FIRE;P,D,TM=plan(F,n,mk,hero)
+    mk=dict(MK.get(n,{}));kx,ky=W/L['W'],H/L['H'];h0=L['h']*ky/size(n);foot=(L['x']*kx+{'el_gangcheori_die':-.54}.get(n,0)*h0,L['y']*ky);z=BD(unit)/h0;fire=n in FIRE;P,D,TM=plan(F,n,mk,hero)
     U=json.load(open(G+'app/img/units.json'))[unit];still=U[1]/U[4]*1.0 # full-size body in the still
     area=0
     for i in P:
         t4=F[i][::4,::4].astype('int16');k0=(t4[...,1]-np.maximum(t4[...,0],t4[...,2]))<45;k0[:2]=0;k0[:,:2]=0;k0[:,-2:]=0;yy,xx=np.where(k0)
         if len(yy):area+=(yy.max()-yy.min()+4)*(xx.max()-xx.min()+4)*16
-    LIM=4.0e6 if hero else 5.0e6;body=BD(unit);fit=(LIM/max(1,area))**.5/z
+    LIM=5.6e6 if hero else 7.0e6;body=BD(unit);fit=(LIM/max(1,area))**.5/z
     if fit<1:body=max(215,body*fit);z=body/h0
     out=[];rect=[]
     # soft borders, so nothing ends in a straight cut
-    bx=np.minimum(np.arange(W),np.arange(W)[::-1])/20.;by=np.minimum(np.arange(H)/20.,(np.arange(H)[::-1])/14.);SOFT={'en_lady_atk':110,'boss_jeongisu_atk':130,'el_gangcheori_atk':120,'boss_gumiho_atk2':150,'en_painter_atk':70,'en_wisp_atk':60,'en_historian_atk':70,'en_bell_cast':170,'en_lady_cast':50,'boss_mukwang_cast':90,'en_dark_cast':50,'boss_gumiho_cast':40}.get(n,24);bx=np.minimum(np.arange(W)/SOFT,np.arange(W)[::-1]/(SOFT if n.endswith('_cast') else 24.));fade=np.clip(np.minimum(bx[None,:],by[:,None]),0,1);fade=fade*fade*(3-2*fade);fd=cv2.resize(fade.astype('float32'),(round(W*z),round(H*z)),interpolation=cv2.INTER_LINEAR) if z!=1 else fade
+    bx=np.minimum(np.arange(W),np.arange(W)[::-1])/20.;by=np.minimum(np.arange(H)/float({'en_soldier_cast':110,'en_lady_cast':80,'en_wisp_cast':70,'en_wisp_atk':60,'en_dark_atk':50,'el_gangcheori_atk':90,'boss_jeongisu_atk':60,'boss_jangsanbeom_die':90,'el_wrestler_die':80,'en_scare_die':70,'en_sack_die':60,'en_shoe_atk':40,'en_bell_cast':60}.get(n,20)),(np.arange(H)[::-1])/14.);SOFT={'en_lady_atk':110,'boss_jeongisu_atk':130,'el_gangcheori_atk':120,'boss_gumiho_atk2':150,'en_painter_atk':70,'en_wisp_atk':60,'en_historian_atk':70,'en_bell_cast':170,'en_lady_cast':50,'boss_mukwang_cast':90,'en_dark_cast':50,'boss_gumiho_cast':40}.get(n,24);bx=np.minimum(np.arange(W)/SOFT,np.arange(W)[::-1]/(SOFT if n.endswith('_cast') else 24.));fade=np.clip(np.minimum(bx[None,:],by[:,None]),0,1);fade=fade*fade*(3-2*fade);fd=cv2.resize(fade.astype('float32'),(round(W*z),round(H*z)),interpolation=cv2.INTER_LINEAR) if z!=1 else fade
     KS=[];FR=[];a0=stillshade(unit)
     for i in P:
         co,al,gl=key(F[i],fire);co=co if TN is None else np.interp(co,np.arange(256.),TN).astype('float32');al=clean(al,c.get('keep') or mk.get('keep'));gl=np.where(al>0,gl,0);al=al*fade;gl=gl*fade
@@ -163,7 +190,7 @@ def do(n,q=66):
             _,lb,st,_c=cv2.connectedComponentsWithStats((al>.4).astype('uint8'),connectivity=8);big=1+int(np.argmax(st[1:,4]));al=np.where((lb==big)|(al<=.4),al,al*.5)
         if z!=1:
             sz=(round(W*z),round(H*z));pm=cv2.resize(np.dstack([co*al[...,None],al]).astype('float32'),sz,interpolation=cv2.INTER_AREA if z<1 else cv2.INTER_CUBIC);al2=np.clip(pm[...,3],0,1);co=pm[...,:3]/np.maximum(al2,.02)[...,None];gl=cv2.resize(gl.astype('float32'),sz,interpolation=cv2.INTER_LINEAR);al=al2
-        rgb,o=finish(np.clip(co,0,255),al,np.where(gl>.02,al,0),unit,body/U[1],fire,fd)
+        rgb,o=finish(np.clip(co,0,255),al,np.where(gl>.02,al,0),unit,body/U[1],fire,fd,n.endswith('_die'))
         # the green shine is strong in the first frame and fades, so every frame is measured by itself
         a1=greys(rgb,al,4) if a0 is not None else None;FR.append((rgb.astype('float32'),o));KS.append(None if a1 is None else np.clip(a0/a1,.80,1.16))
     KK=[k for k in KS if k is not None]

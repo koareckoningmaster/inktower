@@ -18,6 +18,18 @@ def code():
     # scripts, recipes, notes. No signed links and no recorded originals of the sound service (its rules do not allow passing them on by themselves)
     print('code',tree(['build/*.js','build/*.py','build/*.sh','build/*.json','build/fix/*','build/tts1/*.mp3','gpt/*.py','gpt/*.json','anim/*.py','anim/*.sh','anim/*.json','sfx/*.py','music/*.py','music/songs_src.json','site/*','t/*.py','t/*.sh','lint/package.json','lint/eslint.config.mjs','art/*.js','art2/*.js','art2/*.txt','art2/refs.json','art3/*.js','art3/refs.json','art/pack/**/*.md','art/pack/**/*.txt','art2/pack/**/*.md','art2/pack/**/*.txt','art3/pack/**/*.md','art3/pack/**/*.txt','sheetsrc/**/*.webp','vfx/*.py','asr/*.py','moved/*'],
         skip=('study_before','lab_decks','music/dl.sh','sessions.txt','__pycache__')))
+def world():
+    """the new world (December 31, 2026): prompts, tools, interface styles, films, and every painting as WebP"""
+    print('world',tree(['p/prompts/*','p/tools/*.py','p/tools/*.json','p/*.py','live/*.py','live/scenes.json','live/v/*.mp4','ui2/*.css','ui2/*.py','ui2/ui.js','music/songs_new.json']))
+    from concurrent.futures import ThreadPoolExecutor
+    L=[]
+    for f in sorted(glob.glob(G+'p/raw/**/*.png',recursive=True)):
+        o=D+'originals/w2/'+os.path.relpath(f,G+'p/raw')[:-4]+'.webp'
+        if not os.path.exists(o) or os.path.getmtime(o)<os.path.getmtime(f):L.append((f,o))
+    def one(q):
+        os.makedirs(os.path.dirname(q[1]),exist_ok=True);im=Image.open(q[0]);im.thumbnail((2048,2048),Image.LANCZOS);im.save(q[1],'WEBP',quality=84,method=4)
+    with ThreadPoolExecutor(2) as ex:list(ex.map(one,L))
+    print('paintings',len(L))
 def art():
     n=0;have=set()
     for f in sorted(glob.glob(G+'gpt/src/*.png')):
@@ -30,4 +42,4 @@ def art():
     print('pictures',n)
 def clips():print('clips',tree(['anim/v/*.mp4']))
 def music():print('songs',tree(['music/raw/*.mp3']))
-for p in sys.argv[1:] or ['code','art','clips','music']:globals()[p]()
+for p in sys.argv[1:] or ['code','world','art','clips','music']:globals()[p]()

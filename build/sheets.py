@@ -10,9 +10,11 @@ def sheet(d,names,cw,ch,cols,rows,q):
         for i,x in enumerate(names[s:s+n]):im.paste(Image.open(S+f'{d}/{x}.webp').convert('RGB').resize((cw,ch),Image.LANCZOS),((i%cols)*cw,(i//cols)*ch))
         im.save(A+f'img/{d}/s{k}.webp',quality=q,method=6);k+=1
     print(d,k,'sheets',sum(os.path.getsize(A+f'img/{d}/{f}') for f in os.listdir(A+'img/'+d))//1024,'KB')
-sheet('w',[str(i) for i in range(216)],360,300,4,3,80)
-art=json.load(open(A+'data/art.json'));o=sorted((f[:-5] for f in os.listdir(S+'g')),key=lambda x:[int(v) for v in re.findall(r'\d+',x)]);sheet('g',o,640,426,2,3,80)
-art['g']={k:(v if isinstance(v,int) else o.index(v)) for k,v in art['g'].items()};json.dump(art,open(A+'data/art.json','w'),ensure_ascii=False,separators=(',',':'))
+import sys
+if 'pics' in sys.argv: # the painted sheets of the new world are written by p/tools/words.py; this old way only on request
+    sheet('w',[str(i) for i in range(216)],360,300,4,3,80)
+    art=json.load(open(A+'data/art.json'));o=sorted((f[:-5] for f in os.listdir(S+'g')),key=lambda x:[int(v) for v in re.findall(r'\d+',x)]);sheet('g',o,640,426,2,3,80)
+    art['g']={k:(v if isinstance(v,int) else o.index(v)) for k,v in art['g'].items()};json.dump(art,open(A+'data/art.json','w'),ensure_ascii=False,separators=(',',':'))
 # voices
 D=json.load(open(A+'data/aud.json'))
 if not any(re.fullmatch(r'v\d+',p) for p in D):

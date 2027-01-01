@@ -13,7 +13,7 @@ for f in os.listdir(M):
 if os.path.isdir(M+'/docs'):shutil.copytree(M+'/docs',G+'/docs',dirs_exist_ok=True)
 n=0
 for f in glob.glob(H+'/originals/**/*.webp',recursive=True):
-    r=os.path.relpath(f,H+'/originals')[:-5]+'.png';o=os.path.join(G,'gpt',r);os.makedirs(os.path.dirname(o),exist_ok=True)
+    r=os.path.relpath(f,H+'/originals')[:-5]+'.png';o=os.path.join(G,'p/raw',r[3:]) if r.startswith('w2/') else os.path.join(G,'gpt',r);os.makedirs(os.path.dirname(o),exist_ok=True)
     if not os.path.exists(o):Image.open(f).save(o);n+=1
 # pictures of pack 3 that are already in src are stored once
 import json

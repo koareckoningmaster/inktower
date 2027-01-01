@@ -31,6 +31,8 @@ def save(q,x,f,fast=1.):
     fx=[];sl=1/min(1.32,fast) if fast>1.04 else 1.;p=q.get('p') or 1
     if p!=1:fx.append(f"asetrate={int(sr*p)},aresample={sr}")
     if abs(sl/p-1)>.001:fx.append(f"atempo={sl/p:.4f}")
+    if q.get('w')=='tel':fx.append('highpass=f=330,highpass=f=330,lowpass=f=3100,lowpass=f=3600,acompressor=threshold=0.09:ratio=4:attack=4:release=60:makeup=2.4,alimiter=limit=0.9')
+    if q.get('w')=='toy':fx.append('highpass=f=190,lowpass=f=5200,vibrato=f=4.6:d=0.045,equalizer=f=1500:t=q:w=1.1:g=3,alimiter=limit=0.92')
     if q.get('r'):fx.append(f"apad=pad_dur=0.5,aecho=0.9:0.9:47|83|131:{q['r']*.8:.2f}|{q['r']*.6:.2f}|{q['r']*.4:.2f}")
     r=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(sr),'-ac','1','-i','-',*(['-af',','.join(fx)] if fx else []),'-ar','24000','-ac','1','-c:a','libmp3lame','-b:a','40k','-map_metadata','-1','-write_xing','0','-id3v2_version','0','-f','mp3',f+'.tmp'],input=x.astype('<f4').tobytes())
     if r.returncode==0:os.replace(f+'.tmp',f)

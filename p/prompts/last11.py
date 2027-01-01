@@ -1,0 +1,6 @@
+import json
+exec(open('last10.py').read().split("add('card/stain'")[0])
+F="\n\nTHIS IMAGE is a foreground frame for a game scene, a cut-out on a completely transparent background. Things stand only at the far left edge and at the far right edge of the picture, very close to the viewer, so dark that they are almost silhouettes, with a thin rim of light. They take up at most one sixth of the width on each side and are cut off by the edge of the picture. The whole middle is completely empty and transparent: nothing hangs or lies across it, no ground, no fog, no glow, no shadow. "
+add('card/stain','4:3','1.5k',S+"\n\nTHIS IMAGE: very close: black machine oil drips from a rusty pipe joint onto a pale grey canvas tarpaulin below it. One big black, wet, shiny oil stain with ragged edges has spread over the cloth and still grows. One small cold teal light from the side. Nothing else in the picture, nothing red.",(A,B,C))
+add('ui/fg_roof','16:9','2k',S+F+"Left edge: one leg of a bent steel lattice mast with insulators and hanging broken cables. Right edge: the rusted back of a dead satellite dish on a pipe. Rim of light: cold plum blue.",(B,),background='transparent')
+json.dump({'a':[r for n,r in R]},open('last11.json','w'));print([n for n,r in R])

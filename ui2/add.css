@@ -1,0 +1,18 @@
+
+/* ================= the unlit city ================= */
+.ser{letter-spacing:0}
+/* the title is a neon sign on the last of its power: the second word fails now and then */
+.lg1 b,#load b{font-family:Gugi,var(--serif)!important;font-weight:400!important;letter-spacing:-.02em!important;color:#ffd9d2;text-shadow:0 0 .03em #fff,0 0 .09em #ff6a5a,0 0 .26em #ff3b30,0 0 .7em #ff2a20aa,0 .05em .5em #000}
+.lg1 b i,#load b i{font-style:normal;display:inline-block}.lg1 b i.off,#load b i.off{animation:fail 7.3s infinite steps(1)}
+@keyframes fail{0%,61%{color:#ffd9d2;text-shadow:0 0 .03em #fff,0 0 .09em #ff6a5a,0 0 .26em #ff3b30,0 0 .7em #ff2a20aa}62%{color:#5d4a4b;text-shadow:0 .02em .1em #000}63.2%{color:#ffd9d2;text-shadow:0 0 .09em #ff6a5a,0 0 .26em #ff3b30}64%,69%{color:#574648;text-shadow:0 .02em .1em #000}69.6%{color:#ffb3a8;text-shadow:0 0 .2em #ff3b30}70.2%,72%{color:#574648;text-shadow:none}72.4%,100%{color:#ffd9d2;text-shadow:0 0 .03em #fff,0 0 .09em #ff6a5a,0 0 .26em #ff3b30,0 0 .7em #ff2a20aa}}
+.lg1 small{color:#ffc4ba!important}
+/* signal: the bars of an old phone, one for every sentence you got right */
+.imps .row{flex-wrap:nowrap!important;align-items:flex-end;gap:calc(var(--u)*5)!important}
+.imp{width:max(7px,calc(var(--u)*12))!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:calc(var(--u)*2.5)!important;transform:none!important;background:linear-gradient(#ffb7aa,#ff4a3c 22%,#d42a22)!important;box-shadow:0 0 calc(var(--u)*9) #ff3b30b0,0 0 0 max(1px,calc(var(--u)*1.5)) #2a0a0a!important;height:calc(var(--u)*14)!important;animation:barin .34s cubic-bezier(.2,1.5,.4,1)!important}
+.imp:nth-child(2){height:calc(var(--u)*22)!important}.imp:nth-child(3){height:calc(var(--u)*30)!important}.imp:nth-child(4){height:calc(var(--u)*38)!important}.imp:nth-child(n+5){height:calc(var(--u)*46)!important}
+.tall .imp{width:calc(var(--u)*15)!important;height:calc(var(--u)*18)!important}.tall .imp:nth-child(2){height:calc(var(--u)*28)!important}.tall .imp:nth-child(3){height:calc(var(--u)*38)!important}.tall .imp:nth-child(4){height:calc(var(--u)*48)!important}.tall .imp:nth-child(n+5){height:calc(var(--u)*58)!important}
+@keyframes barin{from{clip-path:inset(100% 0 0 0);filter:brightness(2.4)}to{clip-path:inset(-20% -40% -20% -40%);filter:none}}
+/* who it is */
+.knd{display:inline-block;margin:0 0 .3em!important;padding:.12em .6em .16em;border-radius:3px;font-size:.92em;background:#26323a;color:#d5dedd}.knd.g{background:#3b2a63;color:#e6dbff;text-shadow:-1px 0 #ff3b5288,1px 0 #2ed3de88}.knd.a{background:#4a3414;color:#ffdca6}
+.wsay{margin:.1em 0 .45em}.wsay .ke{display:block}.wsay .E{display:block;color:var(--ash);font-size:.92em}
+.foe.gh .who{color:#d9ccff;text-shadow:-1.2px 0 #ff3b5266,1.2px 0 #2ed3de66,0 0 5px #000,0 1px 3px #000}
