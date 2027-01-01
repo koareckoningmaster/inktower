@@ -72,3 +72,6 @@ if __name__=='__main__':
         P=cells(R+'bg/story_1.png',2,2)+cells(R+'bg/story_2.png',2,2);P[6]=Image.open(R+'bg/story_7_b.png').convert('RGB')
         for i in (0,1,2,3,4,5,7):P[i]=Image.open(R+f'bg/story_{i+1}n.png').convert('RGB')
         for i,p in enumerate(P):p.resize((min(1440,p.width),round(min(1440,p.width)*p.height/p.width)),Image.LANCZOS).save(A+f'ev/story_{i+1}.webp',quality=84,method=6);print(i+1,p.size)
+    if 'mem' in what: # the eight pages of the book of memories
+        for i in range(1,9):p=Image.open(R+f'bg/mem_{i}.png').convert('RGB');p.resize((1200,800),Image.LANCZOS).save(A+f'ev/mem_{i}.webp',quality=84,method=6)
+        print('memories')

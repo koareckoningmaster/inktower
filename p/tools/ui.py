@@ -159,6 +159,21 @@ def masks():
         h=int(rng.choice([1,2,2,3,5]));w=int(rng.exponential(54)+10);q=int(rng.uniform(M,N-M));m[q:q+h,:M+w]=0 if k%2 else m[q:q+h,:M+w]
         if k%2==0:m[q:q+h,N-M-w:]=0
     o=np.zeros((N,N,4),'uint8');o[...,3]=m*255;Image.fromarray(o,'RGBA').save(A+'torn.webp',quality=80,method=6,alpha_quality=80)
+    # the same failing screen, filling its part of the window up to the edges: only the side towards the words is torn (r), on an upright phone the lower side (b)
+    rng=np.random.default_rng(41);m=np.ones((N,N),'float32');y=0;E=836
+    while y<N:
+        h=int(rng.choice([2,4,7,12,22,40,66],p=[.16,.17,.17,.16,.14,.12,.08]));e=E+(rng.normal(0,7) if rng.random()<.78 else rng.uniform(-58,46));m[y:y+h,int(min(N-3,e)):]=0;y+=h
+    for k in range(34):                                                  # slits that run in, strips that hang out
+        h=int(rng.choice([1,2,2,3,5]));w=int(rng.exponential(70)+14);q=int(rng.uniform(4,N-8))
+        if k%3:m[q:q+h,E-w:]=0
+        else:x=int(rng.uniform(E-10,E+30));m[q:q+h,x:min(N-2,x+int(rng.uniform(14,64)))]=1
+    o=np.zeros((N,N,4),'uint8');o[...,3]=m*255;Image.fromarray(o,'RGBA').save(A+'torn_r.webp',quality=80,method=6,alpha_quality=80)
+    rng=np.random.default_rng(57);m=np.ones((N,N),'float32');E=824;m[E:]=0
+    for k in range(46):
+        h=int(rng.choice([3,4,6,9,14]));w=int(rng.uniform(60,420)*(1-k/70));x=int(rng.uniform(-60,N-40));a,b=max(0,x),min(N,x+w)
+        if k%2:q=int(E+rng.exponential(18));m[min(N-4,q):min(N-3,q+h),a:b]=1
+        else:q=int(E-rng.exponential(20)-h);m[q:q+h,a:b]=0
+    o=np.zeros((N,N,4),'uint8');o[...,3]=m*255;Image.fromarray(o,'RGBA').save(A+'torn_b.webp',quality=80,method=6,alpha_quality=80)
     # a card that is deleted: 14 steps, the loss climbs from below in blocks, its edge is red on one side and cyan on the other
     W,H,K=170,255,14;rng=np.random.default_rng(5);n=lambda s:np.kron(rng.random((H//s+1,W//s+1)),np.ones((s,s)))[:H,:W];f=.56*n(34)+.36*n(17)+.08*n(5);y=np.linspace(0,1,H)[:,None];t=.60*(1-y)+.40*f;t=(t-t.min())/(t.max()-t.min());M=np.zeros((H,W*K,4),'uint8');G=np.zeros((H,W*K,4),'uint8')
     for k in range(K):

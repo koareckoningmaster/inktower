@@ -19,5 +19,7 @@ strs(pages.slice(pages.indexOf('MT.MEM=['),pages.indexOf('MT.newPages')),/tx:'([
 // the peddler
 const pd=rooms.slice(rooms.indexOf('const HAWK='),rooms.indexOf('/*hawk*/'));strs(pd,/\['([^']+)','/g).forEach(t=>add(t,'peddler'));
 story(true);
+// the page before a climb
+strs(pages.slice(pages.indexOf('const HTX='),pages.indexOf('const heroPage=')),/\['([^']+)'/g).forEach(t=>add(t,'n'));
 fs.writeFileSync('story.json',JSON.stringify(L,null,0));fs.writeFileSync('/home/claude/g/app/data/lines.json',JSON.stringify(Object.fromEntries([...seen])));
 console.log(L.length,'lines',L.reduce((a,l)=>(a[l.who]=(a[l.who]||0)+1,a),{}));

@@ -12,7 +12,15 @@ def get(n,size):
         return fight(act,foes,D,kind),T1,A,float(q[4]) if len(q)>4 else 13500
     if k=='start':
         act,foes=int(q[1]),q[2].split('+');kind=q[3] if len(q)>3 else 'enemy'
-        i=fight(act,foes,D,kind).replace('B.start()','window.GO1=1');return i,"window.GO1&&MT.stage&&MT.stage.gl",[(100,'js','B.start()')],float(q[4]) if len(q)>4 else 6000
+        i=fight(act,foes,D,kind).replace('B.start()','window.GO1=1');return i,"window.GO1&&MT.stage&&MT.stage.gl",[(100,'js','()=>{B.start()}')],float(q[4]) if len(q)>4 else 6000
+    if k=='rel': # rel:<act>:<foes>:<relic+relic>:<ms> the start of a fight with relics that work
+        act,foes=int(q[1]),q[2].split('+');i=fight(act,foes,D,'enemy',extra='for(const r of %s)MT.gainRelic(run,r,1);'%json.dumps(q[3].split('+'))).replace('B.start()','window.GO1=1');return i,"window.GO1&&MT.stage&&MT.stage.gl",[(100,'js','()=>{B.start()}')],float(q[4]) if len(q)>4 else 6000
+    if k=='lost': # the hero falls
+        act,foes=int(q[1]),q[2].split('+');kind=q[3] if len(q)>3 else 'enemy'
+        return fight(act,foes,['guard']*5,kind,hp=2).replace('B.start()','B.start().then(()=>{window.OVER=1})'),T1,[(60,'js','()=>{for(const e of B.g.E){const k=Object.keys(e.def.moves).find(k=>e.def.moves[k].d);e.move=k;e.int={...e.def.moves[k],id:k}}B.sync()}'),(500,'end')],float(q[4]) if len(q)>4 else 12000
+    if k=='won': # the last enemy falls
+        act,foes=int(q[1]),q[2].split('+');kind=q[3] if len(q)>3 else 'enemy'
+        return fight(act,foes,['slash']*5,kind),T1,[(100,'js','()=>{for(const e of B.g.E){e.hp=3;e.gi=9}B.sync()}'),(700,'over','slash'),(1000,'grab'),(1060,'aim'),(1300,'drop')],float(q[4]) if len(q)>4 else 9000
     if k=='foe': # every different move of one enemy, then a blow on it, then its end
         act,foe=int(q[1]),q[2];kind='boss' if foe in('jangsanbeom','imugi','jeongisu','gumiho','mukwang') else 'elite' if foe in('dog','wrestler','exec','yeongno','bulgasari','gangcheori') else 'enemy'
         only=json.dumps(q[3].split('+')) if len(q)>3 else 'null'
@@ -24,7 +32,7 @@ def get(n,size):
     if k=='idle':
         act,foes=int(q[1]),q[2].split('+');kind=q[3] if len(q)>3 else 'enemy';return fight(act,foes,['guard']*5,kind),T1,[],float(q[4]) if len(q)>4 else 4000
     if k=='room': # room:<name>[:act] [then @ms=script@ms=script...] : a screen from the very first moment
-        body,*more=n.split('@');q=body.split(':');src=open('/home/claude/g/t/rooms.py').read();ns={};exec(src[:src.index("size=sys.argv[1]")].replace('import json,sys,subprocess',''),ns);code,steps=ns['R'][q[1]];act=int(q[2]) if len(q)>2 and q[2] else 1;L=float(q[3]) if len(q)>3 else 4000
+        body,*more=n.split('@');q=body.split(':');src=open('/home/claude/g/t/rooms.py').read();ns={};exec(src[:src.index("size=sys.argv[1]")].replace('import json,sys,subprocess',''),ns);code,steps=("run.at={s:'event',id:'%s'};MT.flow()"%q[1][3:],[]) if q[1].startswith('ev-') else ns['R'][q[1]];act=int(q[2]) if len(q)>2 and q[2] else 1;L=float(q[3]) if len(q)>3 else 4000
         init=ns['H']%('0,0,0','seedR',act,'window.GO=()=>{'+code+'}');A=[(100,'js','()=>{MARK("open");GO()}')]
         for m in more:t,js=m.split('=',1);A.append((float(t),'js','()=>{MARK("act");'+js+'}'))
         return init,"window.GO&&MT.stage&&document.querySelector('#top .face')",A,L
@@ -46,7 +54,7 @@ async def prep(pg,n,size):
     if n.startswith('room'):
         await pg.wait_for_timeout(900);return
     await pg.evaluate("()=>{window.B&&B.closeIns&&B.closeIns();window.B&&B.g&&(B.g.sLeft=0,B.g.wLeft=0)}")
-    await pg.evaluate("async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));if(window.B&&B.vs){for(let i=0;i<60;i++){let ok=1;for(const v of B.vs.values()){v.unit.prep('atk','atk2','cast','die');for(const k of ['atk','atk2','cast','die'])if(v.unit.cid(k)&&!v.unit.can(k))ok=0}B.hero.prep('atk','atk2','atk3','stab','spin','throw','ink','guard','focus');for(const k of ['atk','atk2','atk3','guard'])if(B.hero.cid(k)&&!B.hero.can(k))ok=0;if(ok)break;await w(250)}}}")
+    await pg.evaluate("async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));if(window.B&&B.vs&&B.hero){for(let i=0;i<60;i++){let ok=1;for(const v of B.vs.values()){v.unit.prep('atk','atk2','cast','die');for(const k of ['atk','atk2','cast','die'])if(v.unit.cid(k)&&!v.unit.can(k))ok=0}B.hero.prep('atk','atk2','atk3','stab','spin','throw','ink','guard','focus');for(const k of ['atk','atk2','atk3','guard'])if(B.hero.cid(k)&&!B.hero.can(k))ok=0;if(ok)break;await w(250)}}}")
     await pg.wait_for_timeout(600)
 FIND="(id)=>{const c=B.g.hand.find(c=>c.id===id&&B.g.can(c)==='ok'&&B.cv.has(c));if(!c)return null;const r=B.cv.get(c).slot.getBoundingClientRect();return [r.left+r.width/2,Math.min(innerHeight-8,r.top+r.height*.4)]}"
 async def act(pg,a,pos):
