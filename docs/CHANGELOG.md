@@ -8,6 +8,7 @@
 - **A new ending of the fight**, quiet, with an answer.
 - **His file shows all of it**: once you have met them, the faces he borrows and his last form are in the book of enemies, with a button to change between the two.
 - While words stand in the picture, the turn banner is small and stays below them.
+- Heavy blows, fire, healing and light beams no longer show the straight edge of their painting, and big damage numbers on tall enemies stay below the top bar.
 - The fourth memory tells what happened on the last night.
 - New sounds for all of it, cut by hand to the pictures. Five new spoken lines.
 - The glitch switch in the settings works here too: “gentle” shows far less, “off” shows the film without any flicker.

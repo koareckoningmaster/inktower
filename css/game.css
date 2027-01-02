@@ -633,3 +633,4 @@ z-l{display:block}.zl{position:absolute;z-index:-1;pointer-events:none;opacity:0
 #app.fail.torn>*:not(#stage):not(#load){opacity:.8!important;translate:var(--fx,40px) var(--fy,0);clip-path:inset(var(--c0,20%) 0 var(--c1,40%) 0)}
 /* words of the choir stand in the picture: the turn banner is small and below them */
 .ban.low{top:66%;scale:.56}.tall .ban.low{top:65%;scale:.6}
+#app.fail .num{visibility:hidden}
