@@ -7,15 +7,26 @@ def ss(x,a,b):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
 def lev(a):
     """the painted black is not quite black: take it away, per cell"""
     m=a.max(-1);b=np.percentile(m,35)+3;k=np.clip((m-b)/np.maximum(m,1),0,1)[...,None];return np.clip(a*k*1.06,0,255)
+def soft(q,n):
+    """some paintings reach the border of their cell and end there in a straight cut (a floor, a beam, vines). Such a side fades out, so no box shows in the game"""
+    f=SOFT.get(n);m=q.max(-1);h,w=m.shape;ys,xs=np.where(m>20)
+    if not f or len(ys)<80:return q
+    x0,x1,y0,y1=np.percentile(xs,.3),np.percentile(xs,99.7),np.percentile(ys,.3),np.percentile(ys,99.7);yy,xx=np.mgrid[0:h,0:w].astype('float32');bw,bh=x1-x0,y1-y0;k=np.ones_like(m);hit=[]
+    for s,a,l,c in (('L',m[:,int(x0)+1:int(x0)+5],bh,(xx-x0)/(bw*f)),('R',m[:,int(x1)-5:int(x1)-1],bh,(x1-xx)/(bw*f)),('T',m[int(y0)+1:int(y0)+5].T,bw,(yy-y0)/(bh*f)),('B',m[int(y1)-5:int(y1)-1].T,bw,(y1-yy)/(bh*f))):
+        if (a.mean(-1)>(20 if n=='ex_shadow' else 34)).sum()>l*.11 and not(n in('fx_cut2','fx_thrust') and s in 'TB'):k*=ss(c,0,1);hit.append(s)
+    if hit:CUTS.setdefault(n,[]).append(''.join(hit))
+    return q*k[...,None]
+CUTS={};SOFT={'fx_quake':.46,'fx_heavy':.46,'fx_up':.3,'fx_heal':.24,'fx_fire':.2,'fx_curse':.2,'fx_cut2':.2,'fx_thrust':.2,'ex_shadow':.24,'ex_breath':.16};TOP={'fx_down':.145,'fx_heal':.1} # pieces of the row above
 def sheets():
     for k,names in ROW.items():
         im=np.asarray(Image.open(R+k+'.png').convert('RGB')).astype('float32');H,W=im.shape[:2];cw,ch=W/6,H/4
         for r,n in enumerate(names.split()):
             out=np.zeros((768,1152,3),'float32')
             for c in range(6):
-                q=lev(im[round(r*ch):round((r+1)*ch),round(c*cw):round((c+1)*cw)]);h,w=q.shape[:2];yy,xx=np.mgrid[0:h,0:w];d=np.minimum(np.minimum(xx,w-1-xx)/w,np.minimum(yy,h-1-yy)/h);q*=ss(d,.0,.07)[...,None] # soft towards the border of the cell
+                q=lev(im[round(r*ch):round((r+1)*ch),round(c*cw):round((c+1)*cw)]);h,w=q.shape[:2];yy,xx=np.mgrid[0:h,0:w];d=np.minimum(np.minimum(xx,w-1-xx)/w,np.minimum(yy,h-1-yy)/h);q*=ss(d,.0,.07)[...,None];t=TOP.get(n);q=q*ss(yy/h,t-.02,t+.03)[...,None] if t else q;q=soft(q,n) # soft towards the border of the cell
                 q=cv2.resize(q,(384,384),interpolation=cv2.INTER_AREA);y,x=(c//3)*384,(c%3)*384;out[y:y+384,x:x+384]=q
             Image.fromarray(np.clip(out,0,255).astype('uint8')).save(A+n+'.webp',quality=86,method=6)
+    print('softened',CUTS)
     # single stills for older names: one good phase of several effects
     pick={'fx_ink':[('fx_burst',2),('fx_stamp',2),('fx_soak',2),('fx_break',3),('fx_fire',2),('fx_guard',2)],'fx_slash':[('fx_cut',2),('fx_cut2',2),('fx_claw',2),('fx_cut3',2),('fx_thrust',2),('fx_curse',2)]}
     for n,L in pick.items():
