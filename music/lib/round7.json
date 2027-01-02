@@ -1,0 +1,34 @@
+{
+ "playlist": "bfe86fde-33ad-4124-b07a-df40b8dffe34",
+ "numbers": {
+  "1": "8bcdb446 original",
+  "2": "dc96df64 pick",
+  "3": "af6e1ed9 pick",
+  "4": "00ec888f cover of No Signal (.6)",
+  "5": "930dbd66 No Signal + dc96df64",
+  "6": "f1f4540b mashup dc96df64 + af6e1ed9 (.65)",
+  "7": "6acac9d2 from the original, three phases"
+ },
+ "theme match (L=16 s windows)": {
+  "dc96df64": 0.85,
+  "af6e1ed9": 0.87,
+  "00ec888f": 0.96,
+  "930dbd66": 0.91,
+  "f1f4540b": 0.91,
+  "6acac9d2": ".77, original .90"
+ },
+ "weak points": {
+  "00ec888f": "fewest glitches, hard cut at the end",
+  "930dbd66": "fewer glitches",
+  "f1f4540b": "voice strained at 1:02, hard cut at the end",
+  "6acac9d2": "starts with one voice alone, calmest"
+ },
+ "left out": {
+  "1a822d51": "lead singer in front",
+  "98d22661": "strained solo at 1:27, loses energy",
+  "cf32a325": "2:02, theme once",
+  "c75b9ccc": "theme .70",
+  "4fcd0d8f": "theme lost",
+  "4151a339": "no choir"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "playlist": "a339fa8a-4f7e-4eca-bdf9-1dde3c2f7776",
+ "left in the playlist by the user (05:25), all with his heart": [
+  "8bcdb446",
+  "8e54119e",
+  "dc96df64",
+  "534c16c0",
+  "ad03a754",
+  "af6e1ed9"
+ ],
+ "my two picks (closest to the rest of the soundtrack), NOT downloaded": {
+  "dc96df64-01d6-4cdf-a832-9305dc55fd7a": "main: 3:27, 133 bpm, No Signal tune .70, same chord walk C Bb Ab Eb D as the original, distant choir",
+  "af6e1ed9-7bbd-4762-868c-dc6770b92327": "alternate: 2:07, 138 bpm, No Signal tune .71, same key, most glitches, chopped choir"
+ },
+ "yardstick": "songs in the game with the tune .54 to .86 (median .75), without it median .43",
+ "others": {
+  "8bcdb446": ".80, the original, in the game",
+  "ad03a754": ".48, mood fits, but one lead voice is as loud as the band",
+  "534c16c0": ".47, mood fits, other chords (around F)",
+  "8e54119e": ".44, slow and soft, mood furthest away"
+ },
+ "second check 05:55 (notes against notes, plus two critical listens each)": {
+  "result": "same two picks",
+  "where the theme is clearest": {
+   "dc96df64": [
+    "0:28",
+    "2:24",
+    "2:49"
+   ],
+   "af6e1ed9": [
+    "0:29",
+    "0:52",
+    "1:10"
+   ]
+  },
+  "chord steps shared with No Signal / the original": {
+   "dc96df64": [
+    0.46,
+    0.5
+   ],
+   "af6e1ed9": [
+    0.48,
+    0.34
+   ],
+   "ad03a754": [
+    0.12,
+    0.35
+   ],
+   "534c16c0": [
+    0,
+    0.11
+   ],
+   "8e54119e": [
+    0.13,
+    0.16
+   ]
+  },
+  "weak point": "af6e1ed9: voice comes in abruptly at 0:16, hard cut at the end; one listen called 0:27 off-key, the next one in tune: his ears decide",
+  "third": "ad03a754: has one stretch of the original at 0:46, lead voice more in front",
+  "playlist": "same six songs, he took his heart off 8e54119e",
+  "downloads left": 1
+ }
+}

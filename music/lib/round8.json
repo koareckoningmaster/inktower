@@ -1,0 +1,36 @@
+{
+ "playlist": "5d3cc9ca-bf5f-4968-9a58-a708d2a029d6",
+ "asked": "four more versions like number 2 (dc96df64): angry, cinematic, acoustic, drunk; melody and speed may vary, key stays",
+ "numbers": {
+  "1": "8bcdb446 original",
+  "2": "dc96df64 pick",
+  "3": "af6e1ed9 alternate",
+  "4": "73393561 angry",
+  "5": "3cc00c9c cinematic",
+  "6": "4d2913cb acoustic",
+  "7": "86637433 drunk"
+ },
+ "notes only (key fit to C minor, like number 2, No Signal theme, where)": {
+  "73393561": ".90 six times, theme .81; 0:26 1:27 2:26",
+  "3cc00c9c": ".88 six times, theme .82; 0:30 1:02 2:18; strings 1208 notes, brass 47, piano 57, no synth",
+  "4d2913cb": ".86 three times, theme .81; 0:45 1:46 2:05; steel guitar 1858, strings 496, piano 86, no distorted guitar, no synth",
+  "86637433": ".80 three times; 1:30 1:47 2:42; 6/4, tempo sinks from about 195 to 166"
+ },
+ "weak points": {
+  "73393561": "squeal 0:24, skip 1:19, one male screamer in front",
+  "3cc00c9c": "fewest drums: nearly none in the first 40 s, 1:40 to 2:00 and the last 25 s; not heard by the listening tool (daily limit)",
+  "4d2913cb": "tagger still says electronic; not heard by the listening tool (daily limit)",
+  "86637433": "voice breaks up at 1:06, 1:13, 1:37"
+ },
+ "second choices": {
+  "angry": "24c449da (crowd screams, little of the melody)",
+  "cinematic": "59db1113 (nearest to number 2, .99, but mostly synth and bass), c1ef1bd9",
+  "acoustic": "816bfee7 (more distorted guitar), 6ed9eb89 (theme .66)",
+  "drunk": "718e113a (real 3/4 waltz, few drums), 20ae62c7 (2:00, steady)"
+ },
+ "left out": {
+  "edb52f5a": "G minor",
+  "be0fb2f1": "G",
+  "d70f665a": "silly voice"
+ }
+}

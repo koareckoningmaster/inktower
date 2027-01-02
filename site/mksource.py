@@ -16,11 +16,11 @@ def tree(pats,skip=()):
     return n
 def code():
     # scripts, recipes, notes. No signed links and no recorded originals of the sound service (its rules do not allow passing them on by themselves)
-    print('code',tree(['build/*.js','build/*.py','build/*.sh','build/*.json','build/fix/*','build/tts1/*.mp3','gpt/*.py','gpt/*.json','anim/*.py','anim/*.sh','anim/*.json','sfx/*.py','music/*.py','music/songs_src.json','site/*','t/*.py','t/*.js','t/*.mjs','t/*.sh','lint/package.json','lint/eslint.config.mjs','art/*.js','art2/*.js','art2/*.txt','art2/refs.json','art3/*.js','art3/refs.json','art/pack/**/*.md','art/pack/**/*.txt','art2/pack/**/*.md','art2/pack/**/*.txt','art3/pack/**/*.md','art3/pack/**/*.txt','sheetsrc/**/*.webp','vfx/*.py','asr/*.py','moved/*'],
+    print('code',tree(['build/*.js','build/*.py','build/*.sh','build/*.json','build/fix/*','build/tts1/*.mp3','gpt/*.py','gpt/*.json','anim/*.py','anim/*.sh','anim/*.json','sfx/*.py','sfx/giant/*.json','sfx/giant/*.flac','music/*.py','music/songs_src.json','site/*','t/*.py','t/*.js','t/*.mjs','t/*.sh','lint/package.json','lint/eslint.config.mjs','art/*.js','art2/*.js','art2/*.txt','art2/refs.json','art3/*.js','art3/refs.json','art/pack/**/*.md','art/pack/**/*.txt','art2/pack/**/*.md','art2/pack/**/*.txt','art3/pack/**/*.md','art3/pack/**/*.txt','sheetsrc/**/*.webp','vfx/*.py','asr/*.py','moved/*'],
         skip=('study_before','lab_decks','music/dl.sh','sessions.txt','__pycache__')))
 def world():
     """the new world (December 31, 2026): prompts, tools, interface styles, films, and every painting as WebP"""
-    print('world',tree(['p/prompts/*','p/tools/*.py','p/tools/*.json','p/*.py','live/*.py','live/scenes.json','live/v/*.mp4','ui2/*.css','ui2/*.py','ui2/ui.js','music/songs_new.json','music/pick.json','music/ost.json','music/lib/round2.json']))
+    print('world',tree(['p/prompts/*','p/tools/*.py','p/tools/*.json','p/*.py','live/*.py','live/scenes.json','live/v/*.mp4','ui2/*.css','ui2/*.py','ui2/ui.js','music/songs_new.json','music/pick.json','music/ost.json','music/lib/round*.json']))
     from concurrent.futures import ThreadPoolExecutor
     L=[]
     for f in sorted(glob.glob(G+'p/raw/**/*.png',recursive=True)):

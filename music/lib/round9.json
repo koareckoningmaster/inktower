@@ -1,0 +1,47 @@
+{
+ "playlist": "62cfd0c7-4ac8-4406-baec-a98d7a5cd624",
+ "asked": "14:35 do round 8 again, ALL with glitches (some would maybe have won with them); 14:39 also a version of 2 or 3 whose choir is explicitly robotic: the rogue AI itself, haunting, digital, same general sound",
+ "numbers": {
+  "1": "8bcdb446 original",
+  "2": "dc96df64 pick",
+  "3": "af6e1ed9 alternate",
+  "4": "decd8598 angry",
+  "5": "c22d2591 cinematic",
+  "6": "9eb37296 acoustic",
+  "7": "f5421fe5 drunk",
+  "8": "623ef4f9 machine choir from 2",
+  "9": "df3b3deb machine choir from 3"
+ },
+ "glitch places a minute (music/glitch.py)": {
+  "1": 9.7,
+  "2": 10.8,
+  "3": 14.8,
+  "round 8 angry cinematic acoustic drunk": [
+   12.2,
+   3.5,
+   6.2,
+   7.0
+  ],
+  "4": 16.9,
+  "5": 15.4,
+  "6": 12.8,
+  "7": 10.9,
+  "8": 13.1,
+  "9": 16.4
+ },
+ "made how": {
+  "4": "mashup round-8 angry 73393561 + number 2",
+  "5": "mashup round-8 cinematic 3cc00c9c + No Signal 5d85f137",
+  "6": "mashup round-8 acoustic 4d2913cb + No Signal, negative electric guitar",
+  "7": "description with round-8 drunk 86637433 + number 2 as references",
+  "8": "mashup number 2 + b27e743e (a cappella vocoder choir made for this)",
+  "9": "mashup number 3 + b27e743e"
+ },
+ "second choices": {
+  "angry": "165b5c49, f7dfe062",
+  "cinematic": "713ea26f, bb8c7ea0",
+  "acoustic": "8adc5562, 49aa5ab2",
+  "drunk": "b8b6dff6 (closest to round 8), 3eb7685e",
+  "machine": "4ac2925c, be6b2045 (harsh, screamed), b44b1692 (human-sounding choir, nearest to 2)"
+ }
+}
