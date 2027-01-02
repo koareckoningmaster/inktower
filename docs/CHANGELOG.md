@@ -9,6 +9,7 @@
 - **Low health shows in the whole display, and now nobody can miss it.** At two fifths of your health it gets through to your display for the first time and runs over every part of it. After that, about every two seconds, several parts at once show their other face and slip sideways in red and cyan: the steel beam, your health, your power, the piles, the cards in your hand. Below twenty points they also jump out of their place and come loose. At ten or less it no longer goes away. The words on your cards stay still.
 - The last fight has a third song: The End of Silence, the other version.
 - The song no longer stumbles while somebody speaks, and it steps further back for the lines of the giant.
+- The attacks of the last boss are quieter: his growl before a blow by about eight decibels, the blows themselves by about five. They now sit under the song and the choir, next to your own cuts.
 - When you turn your phone or tablet, the place changes to the painting for that direction.
 
 ## January 1, 2027 · the last fight
