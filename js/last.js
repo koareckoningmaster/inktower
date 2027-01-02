@@ -19,22 +19,32 @@ const SAYS=[
  ['나는 너야.','I am you.'],
  ['왜 전화를 안 받았어?','Why didn’t you answer the phone?'],
  ['그게 마지막 전화였어.','That was the last call.'],
- ['이제 우리는 하나야.','Now we are one.']];/*says*/
+ /* from here on everybody speaks (sfx/amalgam.py). at: when each sign is said */
+ ['이제 우리는 하나야.','Now we are one.',{fx:'last_say1',ms:1700,at:[.48,1.01,1.95,2.28,2.55,3.38,3.76,4.09,4.42],beat:[1.5,1.59,1.68,1.76,1.83,1.89,3.4],cut:[[1.45,1.5],[2.95,3],[3.3,3.37]]}],
+ ['너도 들어와.','Come in. You too.',{fx:'last_say2',ms:2900,at:[.36,.8,1.55,1.87,2.11,2.42],beat:[1.56,2.92,3.42,3.88,4.3,4.68],cut:[[1.4,1.45]]}],
+ ['우리를 두고 가지 마!','Don’t leave us behind!',{fx:'last_say3',ms:2300,at:[.16,.34,.44,.74,.88,1.16,1.34,1.56,1.75],beat:[2.1,2.25,2.4,2.53,2.66,2.77,2.88,2.97,3.06,3.13,3.2,3.255,3.31,3.355,3.4,3.44],cut:[[3.485,3.61]]}]];/*says*/
 /* each of them once in a fight, and only while nothing has to be read or heard */
-const tell=(B,i,o)=>{const d=B.said=B.said||{},Q=B.tq=B.tq||new Set();if(d[i]||!W.tell||MT.bt!==B||B.g.over)return Promise.resolve(0);const t=now(),open=()=>B.ins&&B.ins.lastElementChild&&B.ins.style.visibility!=='hidden',free=()=>(B.g.turn>0||i===3)&&![...Q].some(x=>x<i)&&!document.querySelector('.ban')&&!document.querySelector('#modal').lastElementChild&&!document.querySelector('#ask').lastElementChild&&!W.own&&!W.singing()&&!A.now&&!(MT.tall&&open())&&!(MT.stage&&(MT.stage.film||MT.stage.fail))&&!MT.cover&&!document.hidden;d[i]=1;Q.add(i);return new Promise(ok=>{const go=()=>{if(MT.bt!==B||B.g.over)return ok(0);if(!free()){if(now()-t>((o&&o.wait)||24000)){d[i]=0;Q.delete(i);return ok(0)}return setTimeout(go,180)}Q.delete(i);W.tell(SAYS[i][0],SAYS[i][1],{ms:2200,way:'side',...(o||{})}).then(ok)};go()})};L.tell=tell;
+const tell=(B,i,o)=>{const d=B.said=B.said||{},Q=B.tq=B.tq||new Set();if(d[i]||!W.tell||MT.bt!==B||B.g.over)return Promise.resolve(0);const t=now(),open=()=>B.ins&&B.ins.lastElementChild&&B.ins.style.visibility!=='hidden',free=()=>(B.g.turn>0||i===3)&&![...Q].some(x=>x<i)&&!document.querySelector('.ban')&&!document.querySelector('#modal').lastElementChild&&!document.querySelector('#ask').lastElementChild&&!W.own&&!W.singing()&&!A.now&&!(MT.tall&&open())&&!(MT.stage&&(MT.stage.film||MT.stage.fail))&&!MT.cover&&!document.hidden;d[i]=1;Q.add(i);return new Promise(ok=>{const go=()=>{if(MT.bt!==B||B.g.over)return ok(0);if(!free()){if(now()-t>((o&&o.wait)||24000)){d[i]=0;Q.delete(i);return ok(0)}return setTimeout(go,180)}Q.delete(i);const q=SAYS[i][2]||{};W.tell(SAYS[i][0],SAYS[i][1],{ms:2200,way:'side',...q,...(o||{}),on:()=>{/* when the line is stuck, he is stuck in it as well, with the face of the other one */if(!q.beat||X.soft())return;for(const b of q.beat)setTimeout(()=>{const v=MT.bt===B&&[...B.vs.values()].find(v=>v.last&&!v.dead);if(v&&W.own&&W.own.k===SAYS[i][0]){wear(v.unit,rnd(40,90),{mute:1});v.unit.jt=Math.max(v.unit.jt||0,9*MT.u)}},b*1000)}}).then(ok)};go()})};L.tell=tell;
+/* ---------- from far away ---------- */
+/* the last form is so large that the camera has to stand far back: another painting of the same hall. Everybody of normal size becomes small in it,
+   the old man as well when he shows for a blink */
+const FAR='bg_boss_mukwang_far';
+const wide=async B=>{if(B.far!=null)return;if(!MT.HASB||!MT.HASB.has(FAR)){B.far=0;return}B.far=1;await MT.setScene(FAR,3,0)};
+/* the camera draws back: at first he stands there as large as he always did, then one sees what stands in front of him. The floor moves with his feet */
+const pull=(B,ms)=>{const S=MT.stage,c=S.cam,k=B.fz,u=MT.u,near=MT.tall?S.W*.19:Math.max(S.W*.155,190*u),ax=(near-B.me.x/k)/(1-1/k),ay=B.ground,o={v:0,get k(){return this.v},set k(v){this.v=v;const z=Math.pow(1/k,1-v);c.z=z;c.x=(ax-S.W/2)*(1-1/z);c.y=(ay-S.H/2)*(1-1/z)}};o.k=0;return S.to(o,{k:1},ms,'io').then(()=>{c.x=c.y=0;c.z=1})};
 /* ---------- pictures ---------- */
 const mask=(S,n)=>{const k='mask:'+n;if(!MT.MASKS||!MT.MASKS[n]||S.tex[k])return;const T=S.tex[k]={};const im=new Image();im.onload=()=>{T.im=im;S.upload(T)};im.src='data:image/png;base64,'+MT.MASKS[n]};
 const has=n=>!!(MT.UNITS||{})[n],there=(S,n)=>{const T=S.tex[url(n)];return !!(T&&T.t)},seen=(S,n)=>{const T=S.tex[shot(n)];return !!(T&&T.t)};
 /* one after the other, long before they are needed, so the fight never stutters */
 L.load=B=>{if(B.lastP)return B.lastP;const S=MT.stage;if(!S||!S.gl||!has(NEW))return B.lastP=Promise.resolve(0);S.keepU=[OLD,NEW];/* a phone has no room for all his old moves besides the film */if(S.low||Math.min(S.W,S.H)<520)S.celMax=60e6;const U=[NEW,...KEYS.map(k=>NEW+'_'+k),...HERO[NEW],NEW+'_k1h',NEW+'_windup',NEW+'_attack',NEW+'_hurt',...HERO[NEW+'_windup'],...HERO[NEW+'_attack']].filter(has);
-  return B.lastP=(async()=>{try{await W.ready()}catch(e){}for(const n of U.slice(0,11)){if(MT.bt!==B)return 0;await S.load(url(n));mask(S,n)}for(const c of [...SHOTS,'c1h']){if(MT.bt!==B)return 0;if(MT.EVS&&!MT.EVS.has('last_'+c))continue;await S.load(shot(c))}try{X.sheet(S,'침묵은');X.sheet(S,'끝');X.sheet(S,'끝났어');X.sheet(S,ALL);X.strip(S,ALLE,1)}catch(e){}B.lastOk=1;for(const n of U.slice(11)){if(MT.bt!==B)return 0;await S.load(url(n));mask(S,n)}return 1})()};
+  return B.lastP=(async()=>{try{await W.ready()}catch(e){}for(const n of U.slice(0,11)){if(MT.bt!==B)return 0;await S.load(url(n));mask(S,n)}if(MT.HASB&&MT.HASB.has(FAR)){if(MT.bt!==B)return 0;await S.load('img/bg/'+FAR+(MT.tall&&MT.HASB.has(FAR+'_tall')?'_tall':'')+'.webp')}for(const c of [...SHOTS,'c1h']){if(MT.bt!==B)return 0;if(MT.EVS&&!MT.EVS.has('last_'+c))continue;await S.load(shot(c))}try{for(const q of [...SAYS,...VOW]){const k=MT.lineKey&&MT.lineKey(q[0]);if(k&&A.ctx)A.clip(k)/* the voices lie ready */}}catch(e){}try{X.sheet(S,'침묵은');X.sheet(S,'끝');X.sheet(S,'끝났어');X.sheet(S,ALL);X.strip(S,ALLE,1)}catch(e){}B.lastOk=1;for(const n of U.slice(11)){if(MT.bt!==B)return 0;await S.load(url(n));mask(S,n)}return 1})()};
 /* what only the film needed leaves the graphics card again */
 const tidy=S=>{for(const k of KEYS)if(k!=='k1')S.free(url(NEW+'_'+k));for(const c of [...SHOTS,'c1h'])S.free(shot(c));for(const n of ['g1_','g2_','m2_','m3_','m4_'])S.free(url(n+OLD));for(const k in S.tex)if(/^img\/a\/(?:[gm]_)?boss_mukwang_(?!die)/.test(k)&&S.tex[k].t)S.free(k)};
 /* ---------- the form ---------- */
 /* which way its own picture is torn: 1 bands, 2 tape, 3 blocks, 5 smear, 6 running colors, 7 scanner, 9 slices */
 const SELF=[1,1,9,3,5,2,6,7];
 const size=()=>{const u=(MT.UNITS||{})[NEW]||[1,1];return u[1]/u[0]};
-L.height=(W,u,tall,G,top)=>tall?Math.min(W*.84*size(),(G-top)*.8):Math.min(G-44*u,W*.5*size());
+L.height=(W,u,tall,G,top,far)=>far?(tall?Math.min(W*1.06*size(),(G-top)*.97):Math.min(G*1.07,W*.5*size())):tall?Math.min(W*.84*size(),(G-top)*.8):Math.min(G-44*u,W*.5*size());
 const possess=U0.possess;U0.possess=function(){possess.call(this);const H=this.gh;if(this.base!==NEW||!H)return;Object.assign(H,{last:1,twin:true,mir:null,mode:0,mt:0,nk:0,np:0,kt:.3,at:.5,nh:rnd(900,2200),no:rnd(4200,8000),set:null,m:1,k:.3,amp:.5,up:1,nb:rnd(2000,5000)});this.pm={cast:'windup'}};
 /* the man he fights. ms: how long, twice: two of them, one after the other */
 const wear=(U,ms,o)=>{const H=U.gh,L=HERO[U.name];if(!H||!H.last||H.off||!MT.glOn())return 0;const P=(L||[]).filter(n=>there(U.S,n));if(!P.length)return 0;let n=any(P);for(let i=0;i<6&&P.length>1&&n===H.nm;i++)n=any(P);H.nm=n;H.set=[n,n];H.mode=1;H.pn=U.name;H.mx=0;H.m=any([1,1,3,9,5]);H.c1=turn(H.c1);H.c2=turn(H.c2);H.kt=rnd(.9,1.03);H.am=rnd(.25,.7);H.mt=H.t+(ms||rnd(100,290));H.tw=o&&o.twice||0;if(!(o&&o.mute)&&Math.random()<.35)fx('g_slip',{v:.15,r:rnd(.7,1.1)});return 1};
@@ -59,7 +69,7 @@ const live=(U,dt)=>{const H=U.gh,ms=dt*1000,S=U.S,q=MT.glq(),g=q<1||S.calm?2.4:1
   if(H.he){if(t>H.he){H.he=0;H.ho=0;H.nb=t+rnd(3800,9500)*g}else if(t>H.hj){H.hj=t+rnd(60,200);H.hs=turn(H.hs)}}else if(t>H.nb){H.he=t+rnd(180,460);H.hj=0;H.ho=rnd(.34,.46)}
   if(U.dead)return;if(t>(H.ni||(H.ni=t+rnd(4000,8000)))){H.ni=t+rnd(6500,14000);if(!A.now&&!W.own)fx('last_idle',{v:rnd(.5,.9),p:.35})}const f=.55+.45*clamp((H.hp==null?AT:H.hp)/AT,0,1);
   if(t>H.nh){H.nh=t+rnd(1500,4300)*f*g;wear(U,0,{twice:Math.random()<.4?1:0})}
-  else if(t>H.no){H.no=t+rnd(6000,13500)*f*g;was(U)}};
+  else if(t>H.no){if(U.name!==NEW){H.no=t+500;return}/* never in the middle of a blow */H.no=t+rnd(6000,13500)*f*g;was(U)}};
 const haunt=U0.haunt;U0.haunt=function(dt){return this.gh&&this.gh.last?live(this,dt):haunt.call(this,dt)};
 /* the picture over the picture: its own, or somebody else's */
 const faces=S0.faces;S0.faces=function(x){const H=x.gh;if(!H||!H.last)return faces.call(this,x);if(H.off||H.k<=.01)return null;let n=H.set?H.set[0]:x.name;const man=n==='@'&&H.man;if(man)n=man.n;else if(n==='@')return null;const T=this.tex[url(n)];if(!T||!T.t)return null;return [{n:1,T,M:this.tex['mask:'+n],m:man?man.dim():x.dim(n),dx:man?man.dx():0,rg:[0,0,1,1],gd:[1,1]}]};
@@ -68,7 +78,7 @@ const mirror=U0.mirror;U0.mirror=function(ms,o){const H=this.gh;if(H&&H.last)ret
 const reveal=U0.reveal;U0.reveal=function(ms,must){if(!this.gh||!this.gh.last)return reveal.call(this,ms,must);wear(this,rnd(160,320),{twice:1})};
 /* when it strikes, he strikes himself */
 const pose=U0.pose;U0.pose=function(p){const r=pose.call(this,p),H=this.gh;if(H&&H.last&&!this.dead&&!H.film&&(p==='attack'||p==='windup'||p==='cast')&&Math.random()<(p==='attack'?.85:.5)){const n=this.name;setTimeout(()=>{if(this.name===n&&!this.dead)wear(this,rnd(110,230),{twice:p==='attack'?1:0})},p==='attack'?rnd(20,70):rnd(90,220))}return r};
-const hurt=U0.hurt;U0.hurt=function(face,k){hurt.call(this,face,k);const H=this.gh;if(!H||!H.last||H.off||H.film||this.dead||!MT.glOn()||H.t<(H.nq||0))return;H.nq=H.t+420;const r=Math.random();if(r<.2)was(this,rnd(110,190));else{H.mode=0;H.set=null;H.m=any([9,1,3,5]);H.k=H.kt=.85;H.at=1;H.np=H.t+rnd(120,220);if(r<.75)setTimeout(()=>{if(!this.dead)wear(this,rnd(90,210),{twice:r<.45?1:0})},rnd(310,420))}};
+const hurt=U0.hurt;U0.hurt=function(face,k){hurt.call(this,face,k);const H=this.gh;if(!H||!H.last||H.off||H.film||this.dead||!MT.glOn()||H.t<(H.nq||0))return;H.nq=H.t+420;const r=Math.random();if(r<.14)was(this,rnd(90,150));else{H.mode=0;H.set=null;H.m=any([9,1,3,5]);H.k=H.kt=.85;H.at=1;H.np=H.t+rnd(120,220);if(r<.75)setTimeout(()=>{if(!this.dead)wear(this,rnd(90,210),{twice:r<.45?1:0})},rnd(310,420))}};
 const release=U0.release;U0.release=function(){if(this.gh&&this.gh.last){this.gh.off=1;this.gh.k=0;this.gh.ho=0;return}return release.call(this)};
 /* where its mouth is, for the moments when the picture jumps close */
 L.mouth=U=>[U.x+U.ox-.277*U.h,U.y+U.oy-.455*U.h];
@@ -109,7 +119,7 @@ class Film{
   skip(){if(this.end)return;A.jump('machine',T1-.02);if(this.snd)try{this.snd.stop()}catch(e){}this.close()}
   close(){if(this.end)return;this.end=1;clearTimeout(this.tm);const S=this.S;S.film=null;S.cam.x=S.cam.y=0;S.cam.z=1;S.bg.dim=this.keep.dim;this.B.hero.vis=this.keep.hv;this.done(1)}
   enter(s){const S=this.S,f=this;f.s=s;f.sd=rnd(1,90);f.nx=0;f.hv=null;f.j=-1;if(s.sh&&!f.soft)S.shake(s.sh);const M=f.M,H=M.gh;
-    X.pageAs(true,s.k==='hit'&&!f.soft);S.bg.dim=s.k==='hit'?f.keep.dim:.5;f.B.hero.vis=s.k==='hit';f.O.vis=s.k==='hit';M.vis=s.k==='set'||s.k==='storm';if(s.n&&s.k==='set')f.put(NEW+'_'+s.n);H.film=1;H.set=null;H.ho=0;H.m=any([1,1,3]);H.c1=rnd(1,60);H.c2=rnd(1,60);H.c3=rnd(1,60);
+    if(s.k==='card')wide(f.B);/* behind the black picture the hall changes */X.pageAs(true,s.k==='hit'&&!f.soft);S.bg.dim=s.k==='hit'?f.keep.dim:.5;f.B.hero.vis=s.k==='hit';f.O.vis=s.k==='hit';M.vis=s.k==='set'||s.k==='storm';if(s.n&&s.k==='set')f.put(NEW+'_'+s.n);H.film=1;H.set=null;H.ho=0;H.m=any([1,1,3]);H.c1=rnd(1,60);H.c2=rnd(1,60);H.c3=rnd(1,60);
     if(s.slam&&!f.soft){const x=M.x+(1250-AX)*M.h/body(),y=M.y-.33*M.h,u=MT.u,z=S.cam.z||1;S.bits('shard',x,y,22,{v:760,w:M.h*.3,h:M.h*.3,s:8*u,sp:6.28});S.bits('wisp',x,y,8,{v:260,w:M.h*.4,h:M.h*.3,sp:6.28,s:26*u,al:.5});S.blocks&&S.blocks(x,y,26,{w:M.h*.7,h:M.h*.7,s:1.2})}}
   put(n){const M=this.M;if(M.name===n)return;if(!there(this.S,n))return;M.name=n;M.tex=url(n);M.xf=null}
   lens(b,z){const S=this.S,M=this.M,s=M.h/body(),c=S.cam;c.x=M.x+((b[0]+b[2])/2-AX)*s-S.W/2;c.y=M.y-(AY-(b[1]+b[3])/2)*s-S.H/2;c.z=Math.min(S.W/((b[2]-b[0])*s),S.H/((b[3]-b[1])*s))*z}
@@ -145,7 +155,7 @@ class Film{
     const K=X.target(S),gl=S.gl;gl.bindFramebuffer(gl.FRAMEBUFFER,K.f);scene();gl.bindFramebuffer(gl.FRAMEBUFFER,null);X.broken(S,K.t,{s:f.sq,k,dk,roll,bit,zm:1})}
 }
 /* ---------- from one to the other ---------- */
-const change=(B,v,M)=>{const O=v.unit;v.old=O;v.unit=M;v.last=1;O.vis=false;if(O.gh){O.gh.film=1;O.gh.off=1;O.gh.k=0;O.gh.set=null}M.vis=true;M.al=1;M.sx=M.sy=1;M.ox=M.oy=0;M.name=NEW;M.tex=url(NEW);M.xf=null;M.live=1;const H=M.gh;H.film=0;H.set=null;H.mode=0;H.man={n:OLD,dim:()=>O.dim(OLD),dx:()=>0};
+const change=(B,v,M)=>{const O=v.unit;v.old=O;v.unit=M;v.last=1;O.vis=false;if(O.gh){O.gh.film=1;O.gh.off=1;O.gh.k=0;O.gh.set=null}if(B.far)O.h*=B.fz;/* he shows as small as everybody else */M.vis=true;M.al=1;M.sx=M.sy=1;M.ox=M.oy=0;M.name=NEW;M.tex=url(NEW);M.xf=null;M.live=1;const H=M.gh;H.film=0;H.set=null;H.mode=0;H.man={n:OLD,dim:()=>O.dim(OLD),dx:()=>0};
   const w=v.dom.querySelector('.who');if(w)w.innerHTML=`${MT.esc(L.k)}<small>${MT.esc(L.e)}</small>`;v.dom.classList.add('gh','lst');const mt=MT.box&&MT.box.meta;if(mt&&!mt.last){mt.last=1;MT.save&&MT.save()}v.ik=null;B.layout(1);M.preload()};
 /* the last blow has landed: now it happens. Done when he can go on playing */
 L.go=async B=>{const v=B.due;B.due=null;const S=MT.stage;if(!v||v.dead||v.last||!S||!has(NEW))return;const u=MT.u;A.hush&&A.hush();
@@ -156,14 +166,18 @@ L.go=async B=>{const v=B.due;B.due=null;const S=MT.stage;if(!v||v.dead||v.last||
     if(!X.soft())A.brk({k:'stop',dur:.42,rest:4});const pre=[fx('x_loss',{v:.5}),fx('v_mukwang',{r:.7,v:.9})];O.jt=22*u;S.shake(14);S.stop(150);if(O.mirror)O.mirror(900,{mute:1});await S.wait(430);if(v.dead||MT.bt!==B){S.units=S.units.filter(x=>x!==M);return}
     M.x=O.x;M.y=v.y;const f=new Film(B,v,M);const song=await Promise.race([A.jump('machine',T0),new Promise(r=>setTimeout(()=>r(0),500))]);if(A.gx)A.gx.port.postMessage({k:'clear'});MT.back();for(const s of pre)try{s&&s.stop()}catch(e){}f.snd=A.fx('last_film',{v:.85,j:0});/* the choir stands in front of everything now */A.soft(1.9,.06);f.n=f.t0=now();f.t=T0;f.song=song;S.film=f;S.px=null;await f.p;}
   /* it lands */
-  X.pageAs(true,false);change(B,v,M);S.bg.dim=B.dim0||0;const H=B.hero;H.vis=true;MT.back();if(A.gx)A.gx.port.postMessage({k:'clear'});
-  const soft=X.soft(),x=M.x,y=M.y,z=M.h;M.sy=soft?1:.84;M.sx=soft?1:1.1;S.to(M,{sy:1,sx:1},620,'back');S.cam.x=S.cam.y=0;if(!soft){S.cam.z=1.13;S.to(S.cam,{z:1},900,'out3');S.shake(30);S.stop(70);MT.post&&MT.post({must:1,mute:1,L:3,n:['loss','slice'],ms:420})}
+  X.pageAs(true,false);await wide(B);B.layout(1);change(B,v,M);S.bg.dim=B.dim0||0;const H=B.hero;H.vis=true;MT.back();if(A.gx)A.gx.port.postMessage({k:'clear'});
+  const soft=X.soft(),x=M.x,y=M.y,z=M.h;M.sy=soft?1:.84;M.sx=soft?1:1.1;S.to(M,{sy:1,sx:1},620,'back');S.cam.x=S.cam.y=0;const far=B.far&&!soft,P=far?pull(B,2600):null;if(!soft){if(!far){S.cam.z=1.13;S.to(S.cam,{z:1},900,'out3')}S.shake(30);S.stop(70);MT.post&&MT.post({must:1,mute:1,L:3,n:['loss','slice'],ms:420})}
   fx('last_land',{v:1,j:0});A.soft(1.35,.4);setTimeout(()=>A.soft(1),3200);S.light(x,y-z*.5,520*u,[1,.5,.5],.5,420);S.strip('fx_quake',x,y-z*.1,z*1.5,{ms:900,op:.95,under:1,add:.35,tint:[.9,.8,.85]});S.bits('stone',x,y-10*u,16,{v:620,a:-Math.PI/2,sp:2.2,w:z*.7,s:13*u});S.bits('wisp',x,y-14*u,12,{v:300,w:z*.9,a:-Math.PI/2,sp:2.8,s:34*u,al:.45});if(S.blocks)S.blocks(x,y-z*.5,40,{w:z*.9,h:z*.9,s:1.5*u+.4});
   /* and he is pushed back by it */
-  H.ox=-60*u;H.wind=-2.4;if(H.has('guard'))H.pose('guard');S.to(H,{ox:0},900,'out3');setTimeout(()=>{if(!H.dead&&H.name.endsWith('_guard'))H.pose('')},1100);
-  if(M.storm)M.storm(520);await S.wait(260);X.pageAs(false);B.sync();B.banner(L.k,L.e,1750,'foe');tidy(S);await S.wait(1500);
-  tell(B,3,{ms:2400});await S.wait(260)};
+  H.ox=-60*B.hu();H.wind=-2.4;if(H.has('guard'))H.pose('guard');S.to(H,{ox:0},900,'out3');setTimeout(()=>{if(!H.dead&&H.name.endsWith('_guard'))H.pose('')},far?2300:1100);
+  if(M.storm)M.storm(520);if(far){/* the ground shakes as long as he rises, and dust blows past the man */fx('last_wide',{v:1,j:0});for(let i=0;i<9;i++)setTimeout(()=>{if(MT.bt!==B)return;S.shake(15-i*1.4);S.bits('wisp',H.x+rnd(40,260)*u,y-rnd(0,90)*u,3,{v:420,a:Math.PI,sp:.5,w:120*u,s:15*u+2,al:.3});if(i%2)S.bits('stone',H.x+rnd(60,300)*u,y-6*u,3,{v:300,a:-2.2,sp:.9,w:120*u,s:5*u+1})},i*210);setTimeout(()=>{if(!M.dead&&M.storm)M.storm(360)},1500);await P}else await S.wait(260);X.pageAs(false);B.sync();B.banner(L.k,L.e,1750,far?'foe low':'foe');tidy(S);await S.wait(1500);
+  tell(B,3);await S.wait(260)};
 /* ---------- and how it ends ---------- */
+/* what the man who won answers. It is the answer to the call that nobody picked up. A tap goes on */
+const VOW=[['미안해… 받았어야 했는데.','I’m sorry… I should have answered.',{fx:'last_vow1',ms:550,at:[.76,.93,1.12,1.32,2.27,2.42,2.50,2.66,2.82,3.02,3.21,3.4]}],
+ ['잊지 않을게.','I won’t forget.',{fx:'last_vow2',ms:2700,at:[.10,.40,1.28,1.48,1.72,1.95]}]];/*vow*/
+const answer=async i=>{if(!W.tell)return 0;const t=now(),on=e=>{if(now()-t<700||!W.own||e.type==='keydown'&&e.repeat)return;W.own.end=0;A.hush&&A.hush()};for(const k of ['pointerdown','keydown'])R.addEventListener(k,on,{passive:true});const r=await Promise.race([W.tell(VOW[i][0],VOW[i][1],{way:'film',plain:1,...VOW[i][2]}),new Promise(r=>setTimeout(r,9500))]);for(const k of ['pointerdown','keydown'])R.removeEventListener(k,on);return r};
 /* everybody lets go of him at once. What is left is an old man on his knees, and for a blink it is you */
 L.fall=async(B,v)=>{const S=MT.stage,M=v.unit,H=M.gh,u=MT.u,soft=X.soft(),m=M.h/body();B.sync();B.back();B.closeIns&&B.closeIns();A.hush&&A.hush();if(W.own)W.own.end=0;S.stop(120);MT.halt&&MT.halt();fx('last_fall',{v:1,j:0});S.shake(22);M.jt=26*u;M.pose('hurt');
   if(!soft&&MT.glOn()){H.film=1;const P=HERO[NEW].filter(n=>there(S,n));for(let i=0;i<9;i++){const n=i%4===3?'@':P.length?P[i%P.length]:null;M.name=NEW;M.tex=url(NEW);H.set=n?[n,n]:null;H.k=n==='@'?1.2:.97;H.amp=.5+.3*Math.random();H.m=any([1,3,5]);H.c1=rnd(1,60);H.c2=rnd(1,60);H.c3=rnd(1,60);H.lag=null;S.shake(5);if(S.blocks)S.blocks(M.x+rnd(-.3,.3)*M.h,M.y-M.h*rnd(.2,.8),9,{w:M.h*.5,h:M.h*.4,s:1.4*u+.4});await S.wait(i<5?92:70)}}
@@ -171,24 +185,25 @@ L.fall=async(B,v)=>{const S=MT.stage,M=v.unit,H=M.gh,u=MT.u,soft=X.soft(),m=M.h/
   X.pageAs(true,false);const kn=has(NEW+'_k1')?NEW+'_k1':null;S.bits('wisp',M.x,M.y-M.h*.5,18,{v:360,w:M.h*.8,h:M.h*.7,sp:6.28,s:40*u,al:.4});if(S.blocks)S.blocks(M.x,M.y-M.h*.5,90,{w:M.h,h:M.h*.9,s:1.7*u+.5});S.paper(M.x,M.y-M.h*.6,26,{v:430,w:M.h*.8,h:M.h*.6,s:12*u});MT.post&&!soft&&MT.post({must:1,mute:1,L:3,n:['loss','slice'],ms:360});
   if(kn){await S.load(url(kn));const g=S.unit({name:NEW,x:M.x,y:M.y,z:9,h:M.h});g.gh.film=1;g.gh.set=null;/* the body tears away upwards */M.name=kn;M.tex=url(kn);M.xf=null;M.sx=M.sy=1;H.k=0;H.set=null;g.gh.m=6;g.gh.k=.6;g.gh.amp=1;S.to(g,{diss:1},760,'lin').then(()=>{g.vis=false;S.units=S.units.filter(x=>x!==g)});M.jt=0;M.halo=.3;
     /* and we come closer */
-    const tall=S.W<S.H*.8,z=tall?2.5:2.7,cx=M.x-(tall?90:430)*m,cy=M.y-(tall?420:300)*m;S.to(S.cam,{z,x:clamp(cx-S.W/2,-S.W*(.5-.5/z),S.W*(.5-.5/z)),y:clamp(cy-S.H/2,-S.H*(.5-.5/z),S.H*(.5-.5/z))},1900,'io');S.to(S.bg,{dim:.3},1500);await S.wait(1900);
+    const tall=S.W<S.H*.8,z=(tall?2.5:2.7)*(B.far?L.height(MT.W,u,MT.tall,B.ground,S.topY)/M.h:1),cx=M.x-(tall?90:430)*m,cy=M.y-(tall?420:300)*m;S.to(S.cam,{z,x:clamp(cx-S.W/2,-S.W*(.5-.5/z),S.W*(.5-.5/z)),y:clamp(cy-S.H/2,-S.H*(.5-.5/z),S.H*(.5-.5/z))},1900,'io');S.to(S.bg,{dim:.3},1500);await S.wait(1900);
     /* who kneels there. He sees himself, and now he has an answer */
     const me=NEW+'_k1h',put=(n,q)=>{M.name=n;M.tex=url(n);if(q){fx('g_slip',{v:.34,r:.8});if(S.blocks)S.blocks(M.x-90*m,M.y-210*m,7,{w:M.h*.22,h:M.h*.16,s:.7*u+.2})}};
     if(has(me)&&MT.glOn()){await S.load(url(me));for(const [n,ms] of [[me,90],[kn,70],[me,110]]){put(n,n===me);await S.wait(ms)}}
-    if(W.tell)await Promise.race([W.tell('잊지 않을게.','I won’t forget.',{ms:1900,way:'film',plain:1}),new Promise(r=>setTimeout(r,5200))]);if(M.name===me){for(const [n,ms] of [[kn,70],[me,80],[kn,620]]){put(n,n===me);await S.wait(ms)}}}
-  else if(W.tell)await W.tell('잊지 않을게.','I won’t forget.',{ms:1900,way:'film',plain:1});
+    /* first he looks at himself, and then at the old man again */
+    await answer(0);if(M.name===me)for(const [n,ms] of [[kn,70],[me,90],[kn,60],[me,50],[kn,320]]){put(n,n===me);await S.wait(ms)}else await S.wait(260);await answer(1)}
+  else{await answer(0);await answer(1)}
   H.off=1;H.k=0;v.kn=1};
 /* the old man turns to ash, without a sound of the fight. He is no enemy any more */
-const ash=async(B,v,d)=>{const S=MT.stage,M=v.unit,u=MT.u,m=M.h/body();v.dead=1;B.sync();if(B.tg===v)B.aimAt(null);if(v.bub){v.bub.remove();v.bub=null}v.dom.remove();M.dead=1;M.live=0;fx('last_ash',{v:.9});for(let i=0;i<14;i++)S.wait(i*90).then(()=>{const y=M.y-(430-i*26)*m;S.bits('fleck',M.x-40*m,y,5,{v:90,a:-Math.PI/2,sp:1.8,w:420*m,h:40*m,s:7*u+1,c:[.2,.18,.22]});S.bits('wisp',M.x-40*m,y,1,{v:70,w:300*m,s:20*u,al:.25});if(i%3===0)S.glow(M.x-40*m,y,2,{w:300*m,v:120,c:[.62,.55,1],s:5*u+1})});S.to(M,{halo:0},900);await S.to(M,{diss:1},1500,'lin');M.vis=false;S.to(S.cam,{x:0,y:0,z:1},900,'io');S.to(S.bg,{dim:B.dim0||0},900);B.vs.delete(d.t);/* the page stays away until the fight is cleared up */setTimeout(()=>{if(MT.bt===B||!MT.bt)X.pageAs(false)},7000);await S.wait(700)};
+const ash=async(B,v,d)=>{const S=MT.stage,M=v.unit,u=MT.u,m=M.h/body();v.dead=1;B.sync();if(B.tg===v)B.aimAt(null);if(v.bub){v.bub.remove();v.bub=null}v.dom.remove();M.dead=1;M.live=0;fx('last_ash',{v:.9});for(let i=0;i<14;i++)S.wait(i*90).then(()=>{const y=M.y-(430-i*26)*m;S.bits('fleck',M.x-40*m,y,5,{v:90,a:-Math.PI/2,sp:1.8,w:420*m,h:40*m,s:7*u+1,c:[.2,.18,.22]});S.bits('wisp',M.x-40*m,y,1,{v:70,w:300*m,s:20*u,al:.25});if(i%3===0)S.glow(M.x-40*m,y,2,{w:300*m,v:120,c:[.62,.55,1],s:5*u+1})});S.to(M,{halo:0},900);await S.to(M,{diss:1},1500,'lin');M.vis=false;/* and he stands alone in the great hall */S.to(S.cam,{x:0,y:0,z:1},B.far?2600:900,'io');S.to(S.bg,{dim:B.dim0||0},B.far?2400:900);B.vs.delete(d.t);/* the page stays away until the fight is cleared up */setTimeout(()=>{if(MT.bt===B||!MT.bt)X.pageAs(false)},9000);await S.wait(B.far?2200:700)};
 /* ---------- the fight ---------- */
 const SAFE=new Set(['toDiscard','gone','again','turn','ready','enemyAct','idle','discardHand','draw']);
 const ev=B0.fx;B0.fx=function(n,d){if(this.due&&SAFE.has(n)){const go=L.go(this).catch(e=>{console.error('last',e);const S=MT.stage;if(S.film)S.film.close();X.pageAs(false)});return go.then(()=>ev.call(this,n,d))}return ev.call(this,n,d)};
-const hit=B0.on_hit;B0.on_hit=async function(d){await hit.call(this,d);if(!this.fin3||this.g.over)return;const v=this.vw(d.t);if(!v||v.dead||v.last||!v.e.def.final)return;const k=v.e.hp/v.e.maxHp;if(k<=AT&&v.e.hp>0&&has(NEW))this.due=v};
+const hit=B0.on_hit;B0.on_hit=async function(d){await hit.call(this,d);if(!this.fin3||this.g.over)return;const v=this.vw(d.t);if(!v||v.dead||!v.e.def.final)return;const k=v.e.hp/v.e.maxHp;if(v.last){if(k>0&&k<=.11&&!(this.said&&this.said[5]))tell(this,5,{wait:9000});return}if(k<=AT&&v.e.hp>0&&has(NEW))this.due=v};
 const sync=B0.sync;B0.sync=function(){sync.call(this);if(this.fin3&&!this.lastP&&this.g&&this.g.E){const e=this.g.E.find(e=>e.def.final);if(e&&e.hp>0&&e.hp/e.maxHp<=EARLY)L.load(this)}};
 const die=B0.on_die;B0.on_die=async function(d){const v=this.vw(d.t);this.due=null;if(v&&v.last&&!v.dead&&!v.gone1){v.gone1=1;await L.fall(this,v);if(v.kn)return ash(this,v,d)}return die.call(this,d)};
 /* what he says, he says with the face of the man he fights: first what he is, as soon as it is quiet in the second turn, and after every gate what he found in there */
 const face=(B,i)=>{tell(B,i,{wait:30000});const c=setInterval(()=>{if(W.own&&W.own.k===SAYS[i][0]){clearInterval(c);const v=[...B.vs.values()].find(v=>v.e.def.final);if(v&&!v.dead&&!v.last)v.unit.mirror(4300)}else if(MT.bt!==B||!B.said[i])clearInterval(c)},80);setTimeout(()=>clearInterval(c),40000)};
-const onTurn=B0.on_turn;B0.on_turn=async function(d){const r=await onTurn.call(this,d);if(this.fin3&&d.me&&d.n===2&&!(this.said&&this.said[0]))setTimeout(()=>{if(MT.bt===this&&!this.g.over&&!(this.said&&this.said[0]))face(this,0)},600);return r};
+const onTurn=B0.on_turn;B0.on_turn=async function(d){const r=await onTurn.call(this,d);if(this.fin3&&d.me&&d.n===2&&!(this.said&&this.said[0]))setTimeout(()=>{if(MT.bt===this&&!this.g.over&&!(this.said&&this.said[0]))face(this,0)},600);if(this.fin3&&d.me){const v=[...this.vs.values()].find(v=>v.last&&!v.dead);if(v&&!(this.said&&this.said[4]))setTimeout(()=>{if(MT.bt===this&&!this.g.over)tell(this,4,{wait:9000})},500)}return r};
 const exam=B0.exam;B0.exam=async function(q,e){const r=await exam.call(this,q,e);if(this.fin3&&!this.g.over)setTimeout(()=>face(this,Math.min(2,e.gi||1)),500);return r};
-const stopAll=B0.stopAll;B0.stopAll=function(){const S=MT.stage;if(this.fin3&&S){if(S.film)S.film.close();S.keepU=null;S.celMax=0;X.pageAs(false)}return stopAll.call(this)};
+const stopAll=B0.stopAll;B0.stopAll=function(){const S=MT.stage;if(this.fin3&&S){if(S.film)S.film.close();S.keepU=null;S.celMax=0;S.bg.lock=0;X.pageAs(false)}return stopAll.call(this)};
 })(typeof window!=='undefined'?window:globalThis);

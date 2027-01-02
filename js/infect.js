@@ -1,7 +1,7 @@
 /* infect.js : when little is left of him, the rogue AI also gets into everything he sees of himself: health, power, cards, piles, signs, the map.
    It never replaces a part. The sick picture of a part has one and the same cut as the healthy one (tools/ui.py) and lies over it like a second
-   exposure: see-through, for a moment, often only in a band, in crumbs or in a strip. Nothing at all above two fifths of his health, seldom below
-   that, and at ten points or less it does not go away any more. Korean that has to be read is never touched.
+   exposure: see-through, for a moment, often only in a band, in crumbs or in a strip. Nothing at all above two fifths of his health. Korean that has to be read is never touched.
+   Under two fifths of his health it shows every few seconds, under twenty points the parts also move and tear, at ten it does not go away.
    states: 1 2 3 w: its own metal turns into mouths | a: the face of the rogue AI | h o: hollow, black with a red and a cyan edge */
 (R=>{
 const MT=R.MT,$=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>[...(r||document).querySelectorAll(q)],now=()=>performance.now();
@@ -44,7 +44,7 @@ const expose=(z,ms,top,stay,n)=>{if(!z.animate)return;if(z.za)for(const a of z.z
   const m=hold?null:stencil(z,ms,n),j=()=>top*rnd(.55,1),a=z.animate([{opacity:s0},{opacity:j(),offset:.13},{opacity:top*rnd(.12,.3),offset:.25},{opacity:top,offset:.38},{opacity:j(),offset:.55},{opacity:top*.85,offset:.74},{opacity:hold}],{duration:ms,easing:'linear'});z.za=[a,m].filter(Boolean);z.zt=now()+ms;a.finished.then(()=>{if(m)m.cancel();stencil(z,0,0)},()=>0);return a};
 const fade=(z,ms)=>{if(!z||!(z.zs>0))return;const s=z.zs;z.zs=0;z.style.opacity='0';if(z.animate)z.za=[z.animate([{opacity:s},{opacity:s*.3,offset:.3},{opacity:s*.7,offset:.45},{opacity:0}],{duration:ms||600})]};
 /* L 2 or 3. o: top how strong at most, stay how much remains, ms, n which stencil, v which picture */
-const flick=(p,e,L,o)=>{o=o||{};L=clamp(L,2,3);if(e.zl&&e.zl.zt>now()&&!o.now)return false;const pool=p[L].filter(v=>ready(p,v));if(!pool.length)return false;const z=layer(e,p),v=o.v||draw(pool);hang(z,p,v);expose(z,o.ms||rnd(300,620)+(L-2)*120,o.top||(L>=3?rnd(.72,.96):rnd(.5,.72)),o.stay,o.n);
+const flick=(p,e,L,o)=>{o=o||{};L=clamp(L,2,3);if(e.zl&&e.zl.zt>now()&&!o.now)return false;const pool=p[L].filter(v=>ready(p,v));if(!pool.length)return false;const z=layer(e,p),v=o.v||draw(pool);hang(z,p,v);expose(z,o.ms||rnd(360,720)+(L-2)*60,o.top||(L>=3?rnd(.72,.96):rnd(.62,.86)),o.stay,o.n);
   const S=MT.stage;if(L>=3&&S&&S.blocks&&!S.low&&OWN.has(p.n)&&p.n!=='top'&&Math.random()<.5){const r=e.getBoundingClientRect();S.blocks(r.left+r.width/2,r.top+r.height/2,5,{w:r.width*1.2,h:r.height*1.15,s:clamp(MT.u*1.5,.9,2)})}return true};
 const list=p=>p.all?$$(p.q):[$(p.q)].filter(Boolean);
 const live=()=>PARTS.map(p=>[p,list(p).filter(e=>seen(e)&&!e.closest('[aria-hidden=true]')&&!(e.zl&&e.zl.zt>now()))]).filter(x=>x[1].length);
@@ -67,7 +67,7 @@ const dire=()=>{const r=MT.run;return !!(r&&(MT.direAs!=null?MT.direAs:r.hp>0&&r
 const loose=(L,rd)=>{const E=live().filter(x=>OWN.has(x[0].n)).flatMap(([p,l])=>l.map(e=>[p,e])),H=hand(),hard=L>=3,k=hard?rnd(.75,1.25):rnd(.45,.85),hit=(p,e,d)=>setTimeout(()=>{if(off()||!e.isConnected)return;const ms=rnd(150,330)*(hard?1.25:1);rip(e,ms,k*(p.n==='top'?1.3:1));if(p.n!=='top')jolt(e,ms,k*(p.n==='pile'?.7:1));if(Math.random()<.6)flick(p,e,hard?3:2,{ms:ms*1.5,stay:e.zl&&e.zl.zs||0,now:1})},d),hc=(e,d)=>setTimeout(()=>{if(off()||!e.isConnected||e.v&&e.v.big)return;const ms=rnd(140,300);rip(e,ms,k*.8);if(!rd)jolt(e,ms,k*.5);if(Math.random()<.5)card(e,hard?3:2,{ms:ms*1.6})},d);if(!E.length&&!H.length)return;const r=Math.random();
   if(r<(hard?.34:.2)){/* it runs through everything from left to right */const A=[...E.filter(x=>x[0].n!=='top').map(([p,e])=>[e,()=>hit(p,e,0)]),...(rd?[]:H.map(e=>[e,()=>hc(e,0)]))].map(x=>[x[0].getBoundingClientRect().left,x[1]]).sort((a,b)=>a[0]-b[0]);A.forEach((x,i)=>setTimeout(x[1],i*rnd(38,70)))}
   else if(H.length&&!rd&&r<.58){const n=hard?2+Math.floor(Math.random()*3):1+(Math.random()<.4);for(let i=0;i<n;i++)hc(any(H),i*rnd(30,110))}
-  else if(E.length){const n=hard?2:1;for(let i=0;i<n;i++){const [p,e]=any(E);hit(p,e,i*rnd(40,140))}}
+  else if(E.length){const n=hard?2:1+(Math.random()<.45);for(let i=0;i<n;i++){const [p,e]=any(E);hit(p,e,i*rnd(40,140))}}
   /* at the very end the whole display lurches */
   if(hard&&!rd&&Math.random()<.3)for(const q of ['#bt','#hand','#top']){const e=$(q);if(e)e.animate([{translate:`${(rnd(8,17)*(Math.random()<.5?-1:1)*MT.u).toFixed(0)}px 0`,easing:'steps(1)'},{translate:`${(rnd(-7,7)*MT.u).toFixed(0)}px 0`,easing:'steps(1)'},{translate:'0 0'}],{duration:rnd(90,170)})}
   fx('g_slip',{v:hard?.3:.2,r:rnd(.8,1.25)})};
@@ -84,10 +84,10 @@ MT.zalgo=(e,ms,k)=>{if(!e||e.zg)return;const L=[];const w=n=>{for(const c of n.c
 const off=()=>MT.quietEyes(),reading=()=>!!$('#ins .op:not(:disabled),#ask .op:not(:disabled),#modal .op:not(:disabled)')||MT.clearEyes();
 /* a wrong answer: for a moment the page belongs to the other one */
 const ans=MT.A.ans;if(ans)MT.A.ans=function(ok,...a){if(!ok&&!off()&&MT.sick()>=2){const e=$('#ins .sheet,#modal .sheet,.sheet');if(e)panel(e,MT.sick(),{ms:520})}return ans.call(this,ok,...a)};
-let was=0,next=now()+9000,hpWas=null,zal=0;const T=new WeakMap();
+let was=0,wasD=false,next=now()+9000,hpWas=null,zal=0;const T=new WeakMap();
 const calmAll=ms=>{for(const p of PARTS)for(const e of list(p))fade(e.zl,ms);for(const e of $$('#hand .card'))fade(e.zl,ms)};
 /* his health crosses a line */
-const change=(L,o)=>{fetchTo(Math.min(3,L+1));if(L<3)calmAll(900);if(L===2&&o<2){next=now()+rnd(2500,5000);const e=$('.foe.me .bar');if(e)setTimeout(()=>{if(MT.sick()===2)flick(PARTS[0],e,2,{ms:700})},400)}
+const change=(L,o)=>{fetchTo(Math.min(3,L+1));if(L<3)calmAll(900);if(L===2&&o<2){/* two fifths: the first time it gets through to his own display. It runs over every part once, and the picture slips */next=now()+rnd(2200,3600);const go=(k=0)=>{if(MT.sick()!==2||k>20)return;if(!PARTS[0][2].some(v=>ready(PARTS[0],v)))return setTimeout(go,150,k+1);let d=0;for(const [p,E] of live().filter(x=>OWN.has(x[0].n)))for(const e of E){setTimeout(()=>{if(MT.sick()===2)flick(p,e,2,{ms:rnd(520,820),top:rnd(.8,1),now:1})},d);d+=85}if($('#bt')){fx('g_big',{v:.42,r:1.15});if(MT.post)MT.post({must:1,mute:1,L:2,ms:360})}};setTimeout(go,380)}
   if(L===3){/* ten points or less: it takes hold of everything, one after the other */let d=0;for(const [p,E] of live().filter(x=>OWN.has(x[0].n)))for(const e of E){setTimeout(()=>{if(MT.sick()===3)flick(p,e,3,{ms:rnd(700,1100),top:1,stay:rnd(.45,.75),now:1})},d);d+=90}hand().forEach((e,i)=>setTimeout(()=>{if(MT.sick()===3)card(e,3,{ms:rnd(500,900),top:1})},160+i*70));fx('g_big',{v:.7});if(MT.post)MT.post({must:1,ms:620})}};
 /* he lost health: the blow goes through his eyes as well */
 MT.struck=n=>{const L=MT.sick();if(off()||!(n>0)||L<2)return;if(dire()){const k=L>=3?1.5:1.1;for(const [p,E] of live())if(OWN.has(p.n))for(const e of E){rip(e,rnd(220,420),k);if(p.n!=='top')jolt(e,rnd(240,420),k)}}const r=MT.run,f=r?n/r.maxHp:0;fetchTo(L);for(const [p,E] of live()){if(!OWN.has(p.n)||p.n!=='bar'&&(L<3||Math.random()>.35+f))continue;for(const e of E)flick(p,e,L,{ms:260+900*Math.min(.4,f),stay:e.zl&&e.zl.zs||0,now:1})}if(L>=3)for(const e of hand())if(Math.random()<.35)card(e,3,{ms:rnd(240,420)})};
@@ -96,16 +96,16 @@ MT.feel=()=>{const r=MT.run;if(!r){hpWas=null;return}if(hpWas!=null&&r.hp<hpWas&
 /* signs whose letters may fall apart */
 const SIGN=['.end small','#top .mid small','.foe .who small','.ttl.rib small','.mi small','.li .fx small'];
 const sign=(ms,k)=>{const e=any(SIGN.flatMap(q=>$$(q)).filter(seen).concat([null]));if(e)MT.zalgo(e,ms,k)};
-const tick=()=>{if(document.hidden)return;const L=MT.run?MT.sick():0,t=now();if(off()){if(was){was=0;calmAll(200)}return}if(L!==was){const o=was;was=L;change(L,o)}if(dire()&&!MT.clearEyes()){const rd=reading();if(nextR-t>9000)nextR=t+1500;if(t>nextR){nextR=t+(L>=3?rnd(520,1700):rnd(1500,3900))*(rd?1.9:1);fetchTo(L>=3?3:2);loose(L,rd)}}if(!MT.run||L<2||MT.clearEyes())return;const rd=reading();
+const tick=()=>{if(document.hidden)return;const L=MT.run?MT.sick():0,t=now();if(off()){if(was){was=0;calmAll(200)}return}if(L!==was){const o=was;was=L;change(L,o)}{const d=dire();if(d&&!wasD&&L===2&&!MT.clearEyes()&&$('#bt')){fetchTo(3);for(let i=0;i<3;i++)setTimeout(()=>{if(dire()&&!off())loose(i===1?3:2,reading())},250+i*rnd(260,420));nextR=t+2600}wasD=d}if(dire()&&!MT.clearEyes()){const rd=reading();if(nextR-t>9000)nextR=t+1500;if(t>nextR){nextR=t+(L>=3?rnd(520,1700):rnd(1100,2700))*(rd?1.9:1);fetchTo(L>=3?3:2);loose(L,rd)}}if(!MT.run||L<2||MT.clearEyes())return;const rd=reading();
   if(L===3){/* what stays: every part of his own sight, always in motion */
     for(const [p,E] of live()){if(!OWN.has(p.n))continue;for(const e of E){if(t<(T.get(e)||0))continue;T.set(e,t+rnd(420,1900));flick(p,e,3,{ms:rnd(300,820),stay:Math.random()<.1?0:rnd(.45,.92)})}}
     for(const e of hand()){if(t<(T.get(e)||0))continue;T.set(e,t+rnd(900,3400));card(e,3,{ms:rnd(320,760),stay:Math.random()<.4?rnd(.3,.6):0})}
     if(t>zal){zal=t+rnd(2200,5600);sign(rnd(220,520),.8)}}
-  if(t<next)return;next=t+(L===2?rnd(5500,13000):rnd(1600,4200));
+  if(t<next)return;next=t+(L===2?rnd(1700,4300)*(rd?1.6:1):rnd(1600,4200));
   /* what only flashes by. While a question is open, the page itself stays clean */
   const S=live().filter(x=>!(L===3&&OWN.has(x[0].n))&&!(rd&&/^(btn|li|rib)$/.test(x[0].n))),H=hand();
   if(H.length&&L===2&&Math.random()<.42){card(any(H),2);if(Math.random()<.3)setTimeout(()=>{const q=hand();if(q.length)card(any(q),2)},rnd(80,260))}
-  else if(S.length){let s=0;for(const [p] of S)s+=p.w;let q=Math.random()*s,j=0;for(;j<S.length-1&&(q-=S[j][0].w)>=0;j++);flick(S[j][0],any(S[j][1]),L)}
+  else if(S.length){let s=0;for(const [p] of S)s+=p.w;let q=Math.random()*s,j=0;for(;j<S.length-1&&(q-=S[j][0].w)>=0;j++);flick(S[j][0],any(S[j][1]),L);if(L===2&&!rd&&Math.random()<.45){const q=any(S.filter(x=>x!==S[j]).concat([S[0]]));setTimeout(()=>{if(MT.sick()===2)flick(q[0],any(q[1]),2)},rnd(60,300))}}
   if($('#map .sh')&&Math.random()<(L===3?.7:.35))MT.hauntMap(L,rnd(420,800));
   if(L===2&&Math.random()<.14)sign(rnd(140,300),.5);
   fx('g_tick',{v:L===3?.3:.18,r:rnd(.85,1.2)})};

@@ -1,5 +1,15 @@
 # Changelog
 
+## January 1, 2027 · the giant
+
+- **The last form is gigantic.** When it lands, the camera draws back and back: the same hall, the same throne, the same wet floor, only now you see how large the hall is and how small you are in it. You stand on the same slab as before, at less than half your size, and it towers over you. The old man who shows for a blink is as small as you are. Floor, throne and people shrink by exactly the same measure on every screen.
+- **The hall itself has two other faces**: pillars made of people, and the thing that lives behind the throne.
+- **It speaks with everybody at once.** Fourteen voices, men and women, old and young, machines and demons, read each of its lines. Single voices at first, mouth to mouth through the hall; then all of them in the same breath. They stutter, they get stuck, they tear off, and the letters and its body tear with them. Every word can still be understood. While it only stands there, somebody in it murmurs.
+- **Your answer at the end has a new voice**, close, low and tired, in an empty hall, and it says the sentence that was missing: 미안해… 받았어야 했는데. A tap goes on.
+- **Low health shows in the whole display, and now nobody can miss it.** At two fifths of your health it gets through to your display for the first time and runs over every part of it; after that something flickers every few seconds. Below twenty points parts jump, tear and slip. At ten or less it no longer goes away.
+- The last fight has a third song: The End of Silence, the other version.
+- When you turn your phone or tablet, the place changes to the painting for that direction.
+
 ## January 1, 2027 · the last fight
 
 - **The choir has words, and you see them.** In the last fight the lines the machine choir sings tear into the picture at the moment they are sung: huge letters made of singing faces, in Korean with the meaning below. At the strongest ones the whole game fails for a second or two and the word stands alone in the dark. A tap brings the game back at once.
