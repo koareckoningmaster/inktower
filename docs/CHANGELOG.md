@@ -1,5 +1,17 @@
 # Changelog
 
+## January 1, 2027 · the last fight
+
+- **The choir has words, and you see them.** In the last fight the lines the machine choir sings tear into the picture at the moment they are sung: huge letters made of singing faces, in Korean with the meaning below. At the strongest ones the whole game fails for a second or two and the word stands alone in the dark. A tap brings the game back at once.
+- **The last administrator wears your face.** For a few seconds at a time he looks like you, and like three things a machine would make of you. He has read in your head why you cannot forgive yourself, and he says it.
+- **A last form.** When a quarter of his health is left, he falls on his knees and everyone he ever connected breaks out of his back. An eight second film, painted picture by picture and cut to the music. After it you fight all of them in one body that never stops glitching: you show in it again and again, and sometimes the old man as he was. His moves and numbers are the same as before.
+- **A new ending of the fight**, quiet, with an answer.
+- **His file shows all of it**: once you have met them, the faces he borrows and his last form are in the book of enemies, with a button to change between the two.
+- While words stand in the picture, the turn banner is small and stays below them.
+- The fourth memory tells what happened on the last night.
+- New sounds for all of it, cut by hand to the pictures. Five new spoken lines.
+- The glitch switch in the settings works here too: “gentle” shows far less, “off” shows the film without any flicker.
+
 ## January 1, 2027 · the machine sings
 
 - **The End of Silence**, the music of the last fight, has a new main recording: faster, heavier, full of glitches, and its choir is the machine itself, singing with all the voices it took. It is the first song you hear the next time you reach the last fight.

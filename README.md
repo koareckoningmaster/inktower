@@ -25,7 +25,7 @@ The game used to be called 묵탑 Ink Tower. The address stayed the same, and so
 | Sound effects | recorded with ElevenLabs (elevenlabs.io), mixed for this game by `sfx/mix.py` | |
 | Pictures | painted with Seedream through Higgsfield, then cut out and assembled by hand-written tools | |
 | Animation and living paintings | made from those pictures with Higgsfield, then cut out, timed and colored by hand-written tools | |
-| Fonts | Do Hyeon, Gugi, IBM Plex Sans KR, Noto Emoji (one-color signs) | SIL Open Font License 1.1 |
+| Fonts | Do Hyeon, Gugi, Black Han Sans, IBM Plex Sans KR, Noto Emoji (one-color signs) | SIL Open Font License 1.1 |
 | Reading the connect code | jsQR (`lib/jsQR.js`) | Apache License 2.0 |
 | Drawing the connect code | uqr (`lib/uqr.mjs`) | MIT |
 

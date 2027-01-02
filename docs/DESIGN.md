@@ -83,11 +83,21 @@ The settings have “Glitches and horror flashes”: normal, gentle, off. Gentle
 - **One painter, one hand**: everything is gouache-like digital painting made with Seedream, always with the same style text and the same reference pictures (`p/` on the `source` branch, `tools/art1.js`). Visible dry strokes, adults with real faces, deep shadow, one or two strong lights. Nothing glossy, nothing that looks like an animated film.
 - **Color**: dark but colorful. Every place has its own light (teal, orange, violet, rose), figures have one accent of their own. Different colors of the same thing are made with masks on the accent only, never as a tint over the whole picture.
 - **Real weapons**: knives, a hooked cane, a sledge hammer, a flamethrower, a riot shield. Nobody fights with a random object.
-- **Nobody looks like the hero.** Hood, bone mask and long oxblood coat are his alone.
+- **Nobody looks like the hero.** Hood, bone mask and long oxblood coat are his alone. There is one exception, and it means something: the last boss puts on his face (see *The last fight*).
 - Fighters have feet on the floor of the arena; `units.json` stores where the feet are.
 - Things close to the eye frame some arenas (`stage.front()`). They are drawn behind the fighters and move aside until they cover nobody.
 - Bars, plates, cards, tooltips, the map and the cursor are painted parts cut by `p/tools/ui.py`. Each has a worn, a broken and a horror version.
 - No enemies in the interface, no blood, no open wounds, no children in horror pictures.
+
+## The last fight
+
+The last administrator is the AI that was built to connect everyone. It reads what the man in front of it cannot forgive himself: on the last night his little brother called, and he did not pick up (the fourth memory). Everything in this fight comes from that.
+
+- **The song has words.** A choir of machines sings in Korean. `js/choir.js` knows to a hundredth of a second when each syllable is sung (measured on the voices alone) and lets it tear in behind the fighters, in letters made of singing faces: as film, dripping, from the side, as a swarm. At the strongest words the whole game fails: the page is gone, the picture rolls, freezes and breaks, and the word stands alone in the middle. It stands clear long enough to be read, the meaning is below it, and a tap brings the game back. Never during a test.
+- **The mirror.** The boss shows up as the hero for two to four seconds, and in between as three things the machine makes of him (`MIRROR` in `js/haunt.js`). The less is left of him, the more often. In the second turn, as soon as it is quiet, he says what he is, and after each gate what he found, one short line each time.
+- **The last form.** At a quarter of his health a film of eight seconds runs (`js/last.js`), cut to the song: painted key pictures, a lens that moves over the stage, close shots, the words, and for a blink the hero in place of the old man. Then everyone he ever connected stands there in one body, and the old man kneels below like an empty shell. This form is always torn: its own picture over itself, the hero in five shapes, and now and then the old man as he was. Rules, moves and numbers do not change.
+- **The end** is quiet. Everybody breathes out, the old man kneels alone, for a moment it is the hero who kneels there, and he answers.
+- With the glitch switch on “gentle” there is much less of it, with “off” the film shows its pictures plain and nothing flickers.
 
 ## Motion
 
@@ -100,12 +110,13 @@ The settings have “Glitches and horror flashes”: normal, gentle, off. Gentle
 
 ## Sound rules
 
-- Every effect is a recording or layered from recordings (`sfx/mix.py`, 171 sounds with 516 takes, so nothing repeats exactly). Steel, glass, neon hum, relays, batteries, tape, spray cans, rain. Each enemy has a voice of its own (`v_*`, `VOICE` in `battle.js`).
+- Every effect is a recording or layered from recordings (`sfx/mix.py`, 178 sounds with 533 takes, so nothing repeats exactly). Steel, glass, neon hum, relays, batteries, tape, spray cans, rain. Each enemy has a voice of its own (`v_*`, `VOICE` in `battle.js`).
 - Glitches are heard too, but like an instrument: a tape that slips, a modem, one short screech. Never constant noise.
 - Right answers climb a five-tone scale while the streak lasts. That is the only sound that is allowed to be a tune.
 - Eight backgrounds (alley, platform, server hall, fire, shop, rooftop, water, title) lie under the music (`sfx/amb.py`).
 - Music: pools for every place, one song each for the title, the last fight and the two endings. A song plays to its last note and then blends into the next one of its pool; after an elite or a shop the song before goes on where it stopped.
 - **The sound of the soundtrack**: a detuned piano, bowed cello, upright bass and live drums in an empty concrete room, torn by digital damage. Real instruments against harsh machines. Only a trace of Korean color, a far haegeum. Shops, camps and helpers can be calm, sly or eerie, but stay in the same room.
+- Scenes that are cut like a film have one sound track each, cut by hand to the same times as the pictures (`sfx/filmsound.py`): every blow sits on its cut, and there is silence where the choir has to stand alone.
 - Voices always win: music ducks while Korean is spoken.
 - All Korean is spoken by Supertonic 3, the voices of the Hanja app, at one calm pace whoever speaks: about 3.8 syllables a second for short words, 4.4 for longer ones, 5.1 to 5.4 in sentences (`build/voice.py`). Yes/no questions are recorded until the voice rises at the end. The settings have a slider for the speed.
 - The story is spoken. `build/story.js` collects every line from the game code and gives it a speaker; `MT.tell` in `ui.js` plays it and lights up the line. **After changing a story line, run `build/voices.sh`**, or the new line stays silent.

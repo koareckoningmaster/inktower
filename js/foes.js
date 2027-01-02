@@ -95,7 +95,7 @@ haetae:['g','온 나라의 메시지를 검사하던 인공지능이 경찰의 �
 painter:['p','빈 탑에서 혼자 그림을 그리는 노인이다.','An old man who paints alone in the empty tower.'],
 bulgasari:['a','산에서 내려온 멧돼지다. 쇠를 먹고 산다.','A wild boar that came down from the mountains. It lives on iron.'],
 gangcheori:['g','발전소 인공지능과 함께 타 버린 기술자다. 아직도 불을 끄지 못한다.','An engineer who burned up together with the power station’s AI. He still can’t put out the fire.'],
-mukwang:['g','모두를 연결하려고 만든 마지막 인공지능이다. 끝났다는 것을 받아들이지 못한다.','The last AI, built to connect everyone. It can’t accept that it is over.']};
+mukwang:['g','모두를 연결하려고 만든 마지막 인공지능이다. 끝났다는 것을 받아들이지 못한다. 상대의 죄책감을 읽고 그 사람의 얼굴로 나타난다.','The last AI, built to connect everyone. It can’t accept that it is over. It reads the guilt of whoever stands before it and appears with that person’s face.']};
 MT.WHAT={p:['사람','Person'],a:['짐승','Animal'],g:['인공지능에 감염된 사람','Person infected by a rogue AI']};
 /* who you meet: the first fights of an act come from the easy list */
 MT.ENC={

@@ -28,9 +28,14 @@ MT.PACE=PACE;
 const REST={1:{k:.8,am:.1},2:{k:.8,am:.12},3:{k:.79,am:.12},4:{k:.66,am:.1,lv:6},5:{k:.74,am:.16},6:{k:.86,am:.22},7:{k:.56,am:.4},8:{k:.0,am:.25},9:{k:.74,am:.1},10:{k:.7,am:.3}};
 /* ten ways to break, all equally likely. Only the same one never comes twice in a row */
 const ALL=[TEAR,TAPE,BLOCK,DITHER,MOSH,SORT,SCAN,DOUBLE,SLICE,GLASS],kind=not=>any(ALL.filter(m=>m!==not));
+/* the last administrator reads what the man before him cannot forgive himself, and puts on his face. This is no blink: he is meant to see it.
+   me: the boss with the look of the hero, more: what the machine makes of that look. low: pauses, up: how long it stays, odds: how often it is this
+   and not the old horror. Three stages, by what is left of the boss */
+const MIRROR={boss_mukwang:{me:'m1_boss_mukwang',more:['m2_boss_mukwang','m3_boss_mukwang','m4_boss_mukwang'],low:[[9000,16000],[6000,11000],[3000,6000]],up:[[2000,3000],[2400,3700],[2800,4600]],odds:[.6,.75,.85]}};
+const HARD=[TEAR,BLOCK,MOSH,SORT,SLICE,DITHER],stage=H=>H.hp==null||H.hp>.66?0:H.hp>.33?1:2;
 U0.possess=function(){const n=this.base,U=MT.UNITS||{},S=this.S,hero=n.startsWith('hero'),twin=!!U['g1_'+n];if(!twin&&!/^(en|el|boss)_/.test(n))return;const st=act();
   this.gh={k:0,amp:.12,mx:Math.random()<.5?0:1,m:GLASS,lv:0,t:0,q:[],c1:rnd(1,60),c2:rnd(1,60),c3:rnd(1,60),n1:0,n2:0,n3:0,ns:rnd(1600,3600),nt:rnd(6000,11000),nw:rnd(1200,3000),nf:0,st,ho:0,hs:rnd(1,60),hn:rnd(40000,200000),he:0,col:EDGE[st]||EDGE[1],hero,twin,on:1,up:0,tu:rnd(1500,3400),off:0,vs:1,vz:1.06};
-  if(!twin)return;for(const g of ['g1_','g2_']){S.load('img/u/'+g+n+'.webp');const m='mask:'+g+n;if(MT.MASKS&&MT.MASKS[g+n]&&!S.tex[m]){const T=S.tex[m]={};const im=new Image();im.onload=()=>{T.im=im;S.upload(T)};im.src='data:image/png;base64,'+MT.MASKS[g+n]}}};
+  if(!twin)return;const D=MIRROR[n],all=D?[D.me,...D.more].filter(x=>U[x]):[];if(all.length>1){this.gh.mir=D;this.gh.all=all}for(const g of ['g1_'+n,'g2_'+n,...all]){S.load('img/u/'+g+'.webp');const m='mask:'+g;if(MT.MASKS&&MT.MASKS[g]&&!S.tex[m]){const T=S.tex[m]={};const im=new Image();im.onload=()=>{T.im=im;S.upload(T)};im.src='data:image/png;base64,'+MT.MASKS[g]}}};
 /* a script, one step after the other: {ms, k from, to until, am, m kind, mx which face, lv colors, cut 0: the pattern stays} */
 const st=(ms,k,am,o)=>({ms,k,am,...(o||{})});
 const run=(H,L,end)=>{H.q=L;H.i=0;H.end=end||null;H.u=0};
@@ -49,9 +54,11 @@ COME[TAPE]=COME[BLOCK]=COME[TEAR];
 const BRIEF=m=>m===GLASS?COME[GLASS](m):m===DITHER||m===SORT||m===MOSH?[st(150,.1,.9,{m,to:.6}),st(70,.6,1,{m,cut:0})]:[st(60,.5,1,{m}),st(50,.1,.9,{m}),st(80,.7,1,{m})];
 const gone=m=>({[GLASS]:[st(70,.5,.8,{m}),st(50,.16,1,{m}),st(150,.4,.6,{m,to:0})],[DITHER]:[st(260,.62,.3,{m,to:-.1,lv:4})],[MOSH]:[st(90,.7,1,{m,to:.45}),st(160,.45,1,{m,to:-.1,cut:0})],[SORT]:[st(300,.86,.9,{m,to:-.1})],[SLICE]:[st(70,.6,1,{m}),st(70,.3,1,{m})],[SCAN]:[st(180,.6,1,{m,to:0,cut:0})],[DOUBLE]:[st(60,.6,1,{m}),st(60,.2,1,{m})]}[m]||[st(60,.5,1,{m}),st(50,.68,1,{m}),st(70,.22,.9,{m})]);
 /* it shows itself: for a blink while he is well, longer the less is left of him */
-U0.show=function(ms,m){const H=this.gh;if(!H||!H.twin||H.off||H.hero||this.dead)return;const L=MT.sick(),P=PACE[L];m=m||kind(H.m);const t=ms||rnd(P.up[0],P.up[1]);H.up=1;H.mx=Math.random()<.5?0:1;if(m===GLASS){H.c1=H.v!=null?H.v:Math.floor(rnd(0,4))+4*Math.floor(rnd(0,14));H.vz=rnd(1.03,1.12)}const q=(L?COME[m]||COME[TEAR]:BRIEF)(m);H.tu=H.t+t+q.reduce((a,x)=>a+x.ms,0);run(H,q,()=>{H.m=m});this.shards(L?5:3);fx('g_slip',{v:.24+.06*L})};
+U0.show=function(ms,m){const H=this.gh;if(!H||!H.twin||H.off||H.hero||this.dead)return;if(H.mir&&!m&&Math.random()<H.mir.odds[stage(H)]&&this.mirror(ms))return;H.set=null;const L=MT.sick(),P=PACE[L];m=m||kind(H.m);const t=ms||rnd(P.up[0],P.up[1]);H.up=1;H.mx=Math.random()<.5?0:1;if(m===GLASS){H.c1=H.v!=null?H.v:Math.floor(rnd(0,4))+4*Math.floor(rnd(0,14));H.vz=rnd(1.03,1.12)}const q=(L?COME[m]||COME[TEAR]:BRIEF)(m);H.tu=H.t+t+q.reduce((a,x)=>a+x.ms,0);run(H,q,()=>{H.m=m});this.shards(L?5:3);fx('g_slip',{v:.24+.06*L})};
 /* and lets go again: only the person stands there */
-U0.leave=function(){const H=this.gh,P=PACE[MT.sick()];H.up=0;H.tu=H.t+rnd(P.low[0],P.low[1]);run(H,gone(H.m),()=>{H.k=0;H.lv=0})};
+U0.leave=function(){const H=this.gh,P=PACE[MT.sick()],low=H.mir?H.mir.low[stage(H)]:P.low;H.up=0;H.tu=H.t+rnd(low[0],low[1]);run(H,gone(H.m),()=>{H.k=0;H.lv=0;H.set=null})};
+/* the face of the man he fights. It tears in, stays for a few seconds, and in the middle of it the machine shows what it is made of. o.more: begins with that */
+U0.mirror=function(ms,o){o=o||{};const H=this.gh,D=H&&H.mir;if(!D||H.off||this.dead||MT.quietEyes()||!this.S.tex['img/u/'+D.me+'.webp']||!this.S.tex['img/u/'+D.me+'.webp'].t)return 0;const p=stage(H),m=any(HARD.filter(x=>x!==H.m)),t=Math.max(ms||0,rnd(D.up[p][0],D.up[p][1]));H.fc=any(H.all.slice(1).filter(x=>x!==H.fc));H.set=[D.me,H.fc];H.mx=o.more?1:0;H.up=2;const q=COME[m](m);H.tu=H.t+t+q.reduce((a,x)=>a+x.ms,0);H.fl=H.t+rnd(.38,.6)*t;run(H,q,()=>{H.m=m});this.shards(8);if(!o.mute)fx('g_slip',{v:.36,r:rnd(.8,.95)});return t};
 /* when an enemy acts, it is often the machine that strikes */
 U0.reveal=function(ms,must){const H=this.gh;if(!H||!H.twin||H.off||H.hero||MT.quietEyes()||!must&&Math.random()>PACE[MT.sick()].act)return;if(H.up)H.tu=Math.max(H.tu,H.t+ms);else this.show(ms)};
 /* it takes hold of him: the hero, when little is left of him */
@@ -77,6 +84,8 @@ U0.haunt=function(dt){const H=this.gh;const ms=dt*1000;H.t+=ms;const t=H.t,still
   if(!H.twin){H.k=0;H.lv=0;if(L&&t>H.ns&&!this.dead){H.ns=t+rnd(3500,9000)*[1,1,.55,.2][L];const r=Math.random();run(H,r<.6?[st(rnd(50,95),0,0,{lv:blink()})]:[st(rnd(140,320),0,0,{lv:RUN})])}return}
   if(!H.up){H.k=0;H.lv=0;if(t>H.tu&&!this.dead)this.show();return}
   if(t>H.tu&&!this.cl){this.leave();return}
+  if(H.up===2){/* nearly whole, so he can be recognized; only a few bands of the old man are left. Once or twice it turns into something worse and back */
+    const c=this.cl;H.win=null;H.lv=0;H.k=(c?.93:.89)+.035*Math.sin(t*.0013+this.ph);H.amp=c?.24:.13;if(!c&&t>H.fl&&H.tu-t>420){const to=H.mx>.5?0:1,m=H.m,n=HARD.includes(m)?m:TEAR;H.fl=t+(to?rnd(460,1250):rnd(800,1700));if(!to)H.fc=any(H.all.slice(1).filter(x=>x!==H.fc));run(H,[st(55,.55,1,{m:SLICE}),st(45,.24,1,{m:TEAR,mx:to}),st(95,1,1,{m:TEAR}),st(50,.7,.9,{m:n})],()=>{H.m=m;if(!to)H.set=[H.mir.me,H.fc]});this.shards(4);fx('g_slip',{v:.2,r:to?.72:1.05})}return}
   /* through one slot the eyes of the person look out */
   if(t>H.nw){if(H.win){H.win=null;H.nw=t+rnd(1800,5200)}else{H.eye=1;H.nw=t+rnd(900,2600)}}if(H.eye){const C=this.core()||[930,0,0,200];H.win=[C[1]/1000,(C[0]-66)/1000,.075+.03*Math.random(),.017+.006*Math.random()];H.eye=0}
   const c=this.cl,Q=REST[H.m]||REST[1];H.lv=Q.lv||0;
@@ -89,7 +98,7 @@ U0.haunt=function(dt){const H=this.gh;const ms=dt*1000;H.t+=ms;const t=H.t,still
   if(t>H.ns){H.ns=t+rnd(1900,5200)*[1.3,1,.7,.35][L];const r=Math.random(),m=H.m;if(r<P.blink)run(H,[st(rnd(50,95),H.k,.8,{m,lv:blink()})]);else if(r<P.blink+.16)run(H,[st(rnd(160,360),H.k,.6,{m,lv:RUN})]);else if(m!==DOUBLE&&m!==GLASS)run(H,r<.5?[st(60,Q.k-.18,1),st(50,Q.k-.02,.6)]:r<.75?[st(50,Q.k-.1,.9),st(40,Q.k+.04,.3),st(60,Q.k-.2,1)]:[st(110,.5,1,{m:SLICE})],()=>{H.m=m})}};
 /* a heavy blow shakes the picture: what was hidden shows for a moment, what was there lets go */
 const hurt=U0.hurt;U0.hurt=function(face,k){hurt.call(this,face,k);const H=this.gh;if(!H||H.off||H.hero||MT.quietEyes()||H.t<(H.nh||0))return;H.nh=H.t+600;const L=MT.sick(),P=PACE[L];if(!H.twin){if(L&&Math.random()<P.blink*1.4)run(H,[st(rnd(45,80),0,0,{lv:blink()})]);return}
-  const m=H.m;if(H.up){if(k>=.8&&L<3&&Math.random()<.45)this.leave();else run(H,[st(50,H.k*.6,1,{m:SLICE}),...(Math.random()<P.blink*1.3?[st(rnd(45,80),Math.max(.5,H.k),1,{m,lv:blink()})]:[]),st(60,H.k,1,{m})],()=>{H.m=m})}else if(Math.random()<.22+.2*L)this.show(rnd(160,420))};
+  const m=H.m;if(H.up){if(k>=.8&&L<3&&H.up!==2&&Math.random()<.45)this.leave();else run(H,[st(50,H.k*.6,1,{m:SLICE}),...(Math.random()<P.blink*1.3?[st(rnd(45,80),Math.max(.5,H.k),1,{m,lv:blink()})]:[]),st(60,H.k,1,{m})],()=>{H.m=m})}else if(Math.random()<.22+.2*L)this.show(rnd(160,420))};
 const die=U0.die;U0.die=function(f){if(this.gh&&!this.gh.hero)this.release();return die.call(this,f)};
 /* ---------- splinters of a picture ---------- */
 const BC={1:[[.25,.95,1],[1,.22,.3],[.92,.97,1]],2:[[1,.55,.2],[1,.25,.72],[.3,.95,.85]],3:[[.72,.5,1],[.3,.95,1],[1,.25,.4]]};

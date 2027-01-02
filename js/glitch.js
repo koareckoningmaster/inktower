@@ -19,12 +19,12 @@ const OWN={
  3:[[4,p=>({k:'drop',dur:p*.75})],[4,p=>({k:'crush',dur:p*2})],[3,p=>({k:'skip',len:Math.min(.075,p/8),n:Math.round(p/.075),knock:0})],[1,p=>({k:'screech',dur:p})]]};
 const pick=L=>{let s=0;for(const x of L)s+=x[0];let r=Math.random()*s;for(const x of L)if((r-=x[0])<0)return x;return L[0]};
 const len=o=>o.dur||o.len*(o.n||3);
-const BREAKS=new Set('en_egg en_water boss_jangsanbeom boss_imugi en_dark en_tigerghost en_rat el_yeongno boss_gumiho en_haetae el_gangcheori boss_mukwang'.split(' '));
+const BREAKS=new Set('en_egg en_water boss_jangsanbeom boss_imugi en_dark en_tigerghost en_rat el_yeongno boss_gumiho en_haetae el_gangcheori boss_mukwang boss_last'.split(' '));
 MT.breaks=U=>!!U&&BREAKS.has(U.base);
 let next=0,last=null,held=0;/* how much may break: 1 all, .5 gentle (never more than the first stage), 0 nothing. The player decides in the settings */
 const calmer=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)');MT.glq=()=>{const g=MT.box&&MT.box.set?MT.box.set.gl:null;return g==null?(calmer&&calmer.matches?.5:1):g};MT.glOn=()=>MT.glq()!==0;
 /* U: the figure that breaks. must: a big moment that does not wait its turn */
-MT.glitch=(U,o)=>{o=o||{};const S=MT.stage,now=performance.now();if(!S||!MT.glOn()||(!o.must&&now<next))return 0;const act=o.act||(MT.run&&MT.run.act)||1,b=A.beat(),p=b?clamp(b.p<.42?b.p*2:b.p>.95?b.p/2:b.p,.4,.95):.55;let x=pick(OWN[act]);for(let i=0;i<4&&x===last;i++)x=pick(OWN[act]);last=x;const q=x[1](p),wait=b&&b.dt<.6&&!o.now?b.dt:0;A.brk(q,wait);next=now+rnd(22000,42000);
+MT.glitch=(U,o)=>{o=o||{};const S=MT.stage,now=performance.now();if(!S||!MT.glOn()||(!o.must&&(now<next||MT.words&&MT.words.singing())))return 0;const act=o.act||(MT.run&&MT.run.act)||1,b=A.beat(),p=b?clamp(b.p<.42?b.p*2:b.p>.95?b.p/2:b.p,.4,.95):.55;let x=pick(OWN[act]);for(let i=0;i<4&&x===last;i++)x=pick(OWN[act]);last=x;const q=x[1](p),wait=b&&b.dt<.6&&!o.now?b.dt:0;A.brk(q,wait);next=now+rnd(22000,42000);
   const ms=len(q)*1000,d=wait*1000;if(U&&U.gh)setTimeout(()=>{if(U.dead)return;if(!U.gh.hero)U.reveal(ms);else if(MT.sick()>=2)U.seize(.5)},d);return d+ms};
 /* the whole song sinks into a broken copy of itself and the light goes out, then one breath of nothing. hold: the song stays
    silent until MT.back() lets it slam in again, so a listening test is heard in complete quiet */
