@@ -43,11 +43,14 @@ for e in L:
     if e[1]=='gx':q.append([max(0,e[0]),e[2]])
 q.sort(key=lambda o:o[0]);json.dump(q,open('/tmp/wl_ord.json','w'));subprocess.run(['node','/home/claude/g/t/worklet.mjs','/tmp/wl_in.f32','/tmp/wl_ord.json','/tmp/wl_out.f32'],check=True);mb=np.fromfile('/tmp/wl_out.f32','<f4').reshape(-1,2)[:n]
 # ---- sounds and voices
-S=np.zeros((n,2),'f4');W=np.zeros(n,'f4');V=np.zeros(n,'f4');pile={};miss=set()
+S=np.zeros((n,2),'f4');W=np.zeros(n,'f4');V=np.zeros(n,'f4');V2=np.zeros((n,2),'f4');pile={};miss=set();VOPT=os.environ.get('VOPT') # another voice for the three lines of the last form: VOPT=/tmp/am2/o1_ (and then 1.wav, 2.wav, 3.wav)
 for i,e in enumerate(J['log']):
     t=e[0]/1000-T00
     if e[1] not in('fx','voice') or t>=T:continue
     end=cuts.get(i)
+    if VOPT and (e[1]=='fx' and str(e[2]).startswith('last_say') or e[1]=='voice' and e[2] in('st_125','st_126','st_127')):
+        if e[1]=='voice':y=dec(f=f'{VOPT}{int(e[2][3:])-124}.wav',ch=2)*float(os.environ.get('VG','.85'));k=int(t*SR);y=y[:max(0,n-k)];V2[k:k+len(y)]+=y
+        continue
     if e[1]=='fx':
         nm,o=e[2],e[3];nm=nm if nm in I else AL.get(nm)
         if not nm or nm not in I:miss.add(e[2]);continue
@@ -58,9 +61,11 @@ for i,e in enumerate(J['log']):
     else:
         pk,s,l=IX[e[2]];PK.setdefault(pk,open(f'{G}audio/{pk}.mp3','rb').read());y=dec(PK[pk][s:s+l]);r=e[3] or 1
         if abs(r-1)>.004:y=rate(y,r)
-    k=int(t*SR);y=y[:max(0,n-k)]
+    k=max(0,int(t*SR));y=y[:max(0,n-k)]
+    if not len(y):continue
     if end is not None:
         m=max(0,int((end-t)*SR));y=y[:m+220].copy();z=np.linspace(1,0,min(220,len(y)));y[len(y)-len(z):]*=z if y.ndim==1 else z[:,None]
+    if k>=n:continue # begins after the end of the film
     if not len(y):continue
     if e[1]=='voice':V[k:k+len(y)]+=y;continue
     if y.ndim==2:S[k:k+len(y)]+=y;continue
@@ -76,7 +81,7 @@ def comp(y,thr,ratio,att,rel,mk=1.):
     for i in range(m):
         t=max(0,20*np.log10(p[i]+1e-6)-thr)*(1-1/ratio);c=ca if t>s else cr;s=c*s+(1-c)*t;g[i]=s
     return y*(10**(-np.interp(np.arange(len(y)),np.arange(m)*b+b/2,g)/20))[:,None]*mk
-fxb=comp((S+wet)*.75,-14,3.2,.004,.16,1.2);vb=np.repeat(V[:,None],2,1)*1.25;db=lambda z:20*np.log10(np.sqrt((z[np.abs(z).max(1)>.01]**2).mean())+1e-6)
+fxb=comp((S+wet)*.75,-14,3.2,.004,.16,1.2);vb=np.repeat(V[:,None],2,1)*1.25+V2;db=lambda z:20*np.log10(np.sqrt((z[np.abs(z).max(1)>.01]**2).mean())+1e-6)
 mix=comp(fxb+mb+vb,-3.,12,.002,.12)[:int(T*SR)];k=int(SR*.9);mix[-k:]*=np.linspace(1,0,k)[:,None]**1.5
 mix*=10**(4.2/20);mix=comp(mix,-2.2,14,.0015,.10);print('levels dB: music %.1f sounds %.1f voice %.1f'%(db(mb),db(fxb),db(vb)),'missing',miss);mix*=.94/max(.94,np.abs(mix).max());np.save('/tmp/mix_parts.npy',np.stack([mb[:,0],fxb[:,0],vb[:,0]]).astype('f4'))
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','/tmp/mix.wav'],input=mix.astype('<f4').tobytes(),check=True)

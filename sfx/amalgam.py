@@ -301,7 +301,8 @@ def keys():return {q['t'] if q.get('t') else '':q['k'] for q in json.load(open(B
 def save(x,f,br="112k"):subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-ar',str(SR),'-ac','1','-c:a','libmp3lame','-b:a',br,'-write_xing','0','-id3v2_version','0','-map_metadata','-1',f],input=np.asarray(x,'<f4').tobytes(),check=True)
 if __name__=='__main__':
     if 'say' in sys.argv:
+        import giant as GV # the second version of the voice, once one of them was chosen
         K=keys()
         for q,t in TEXT.items():
             if t not in K:sys.exit(f'STOP: no line "{t}" in say.json, run node story.js && node need.js && node saylist.js first')
-            x=front_out(q)[0] if q in WIN else vow_out(int(q[1]));save(x,f'{B}say/{K[t]}.mp3');print('amalgam:',K[t],t,round(len(x)/SR,2),'s',[round(z,2) for _,z in syl(q)] if q in WIN else '')
+            x=(GV.mid(q) if GV.choice() else front_out(q)[0]) if q in WIN else vow_out(int(q[1]));save(x,f'{B}say/{K[t]}.mp3');print('amalgam:',K[t],t,round(len(x)/SR,2),'s',[round(z,2) for _,z in syl(q)] if q in WIN else '')
