@@ -43,8 +43,8 @@ The player's health decides how much of this there is:
 |---|---|---|---|---|
 | above two thirds | now and then | nothing | nothing | the normal ones |
 | below two thirds | often | rarely | nothing | small slips |
-| below 40% | very often | more | now and then, see-through | the AI gets into some of them |
-| below 20 HP | | | it moves and tears | |
+| below 40% | very often | more | about every two seconds several parts at once: the sick picture, and rows that slip in red and cyan | the AI gets into some of them |
+| below 20 HP | | | parts also jump out of their place and come loose | |
 | 10 HP or less | chaos | chaos | the worst version of every part | mostly horror |
 
 The settings have “Glitches and horror flashes”: normal, gentle, off. Gentle is the start value for anyone whose device asks for less motion.

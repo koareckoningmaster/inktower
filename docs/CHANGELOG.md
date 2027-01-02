@@ -6,8 +6,9 @@
 - **The hall itself has two other faces**: pillars made of people, and the thing that lives behind the throne.
 - **It speaks with everybody at once.** Fourteen voices, men and women, old and young, machines and demons, read each of its lines. Single voices at first, mouth to mouth through the hall; then all of them in the same breath. They stutter, they get stuck, they tear off, and the letters and its body tear with them. Every word can still be understood. While it only stands there, somebody in it murmurs.
 - **Your answer at the end has a new voice**, close, low and tired, in an empty hall, and it says the sentence that was missing: 미안해… 받았어야 했는데. A tap goes on.
-- **Low health shows in the whole display, and now nobody can miss it.** At two fifths of your health it gets through to your display for the first time and runs over every part of it; after that something flickers every few seconds. Below twenty points parts jump, tear and slip. At ten or less it no longer goes away.
+- **Low health shows in the whole display, and now nobody can miss it.** At two fifths of your health it gets through to your display for the first time and runs over every part of it. After that, about every two seconds, several parts at once show their other face and slip sideways in red and cyan: the steel beam, your health, your power, the piles, the cards in your hand. Below twenty points they also jump out of their place and come loose. At ten or less it no longer goes away. The words on your cards stay still.
 - The last fight has a third song: The End of Silence, the other version.
+- The song no longer stumbles while somebody speaks, and it steps further back for the lines of the giant.
 - When you turn your phone or tablet, the place changes to the painting for that direction.
 
 ## January 1, 2027 · the last fight

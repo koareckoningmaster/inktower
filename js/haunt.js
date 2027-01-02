@@ -130,7 +130,7 @@ const fr=S0.frame;S0.frame=function(t){if(this.hn)this.haunted(Math.min(110,t-th
 MT.haunt=async o=>{o=o||{};const S=MT.stage,L0=MT.sick();if(!S||!S.gl||S.low||MT.quietEyes()||S.hn||S.px||document.hidden)return false;if(MT.bt&&L0<1&&!o.force)return false;if(!o.must&&now()<next)return false;const L=twin(S);if(!L)return false;const u=L[o.n!=null?Math.min(o.n,L.length-1):Math.floor(Math.random()*L.length)],E=S.ev,B=S.bg.a;const T=await S.load(u);if(!T||!T.t||S.hn||S.ev!==E||(!E&&S.bg.a!==B))return false;next=now()+pause();
   const sd=E?null:MT.side();S.hn={url:u,k:0,a:1,s:rnd(1,60),st:act(),u:0,sd:sd?[sd[0],sd[1],.1]:null,q:o.way?(o.long?LONG:BLINK)[o.way](act()):way(o.long)};const ms=S.hn.q.reduce((a,x)=>a+x.ms,0);
   const r=E&&E.el&&E.el.getBoundingClientRect(),X=r&&r.width>4?[r.left+r.width/2,r.top+r.height/2,r.width,r.height]:sd?[S.W*(sd[0]+Math.min(1,sd[1]))/2,S.H*.4,S.W*(Math.min(1,sd[1])-sd[0]),S.H*.6]:[S.W/2,S.H*.42,S.W,S.H*.7];const go=()=>S.blocks(X[0],X[1],o.long?30:14,{w:X[2],h:X[3],s:clamp(MT.u*1.7,1,2.4)});go();setTimeout(go,ms*.45);
-  fx(o.long?'g_big':'g_scene',{v:o.long?.75:.4});A.brk(o.long?{k:'crush',dur:ms/1000}:{k:'skip',len:.07,n:Math.max(2,Math.round(ms/90)),knock:0},0);return ms};
+  fx(o.long?'g_big':'g_scene',{v:o.long?.75:.4});if(!A.now)A.brk(o.long?{k:'crush',dur:ms/1000}:{k:'skip',len:.07,n:Math.max(2,Math.round(ms/90)),knock:0},0);return ms};
 /* a beat of the story: what are the odds, by health, that the picture breaks right now? */
 MT.beat=(P,t,long)=>{if(MT.quietEyes()||Math.random()>=P[MT.sick()])return;setTimeout(()=>{if(!MT.clearEyes())MT.haunt({must:1,long})},(t||0)/(MT.spd||1))};
 /* ---------- icons: only when he is weak ---------- */

@@ -1,7 +1,8 @@
 /* infect.js : when little is left of him, the rogue AI also gets into everything he sees of himself: health, power, cards, piles, signs, the map.
    It never replaces a part. The sick picture of a part has one and the same cut as the healthy one (tools/ui.py) and lies over it like a second
    exposure: see-through, for a moment, often only in a band, in crumbs or in a strip. Nothing at all above two fifths of his health. Korean that has to be read is never touched.
-   Under two fifths of his health it shows every few seconds, under twenty points the parts also move and tear, at ten it does not go away.
+   Under two fifths of his health something flickers about every two seconds, clearly to be seen: the sick picture comes through whole, and rows of the part
+   slip sideways in red and cyan. Under twenty points the parts also jump, tear harder and come loose, at ten it does not go away.
    states: 1 2 3 w: its own metal turns into mouths | a: the face of the rogue AI | h o: hollow, black with a red and a cyan edge */
 (R=>{
 const MT=R.MT,$=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>[...(r||document).querySelectorAll(q)],now=()=>performance.now();
@@ -9,7 +10,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a),any=L=>L[Math.floor(Math.random()*L.lengt
 const url=n=>`url("${new URL('img/ui/'+n+'.webp',document.baseURI).href}")`;
 /* ---------- the parts. k: how the picture is hung: bi a stretched frame, bg a plain picture, pile a card back, top the steel beam ---------- */
 const PARTS=[
- {n:'bar',q:'.foe.me .bar',k:'bi',w:3,2:['hb1','hb2','hbh1'],3:['hb3','hbh3','hb2','hbh2']},
+ {n:'bar',q:'.foe.me .bar',k:'bi',w:3,2:['hb2','hbh1'],3:['hb3','hbh3','hb2','hbh2']},
  {n:'nrg',q:'.nrg',k:'bg',w:2,2:['en1','enh1','enh2'],3:['en2','enh4','enh3']},
  {n:'end',q:'.end',k:'bi',w:2,2:['ar2','arh1'],3:['ar3','arh3','arh2']},
  {n:'pile',q:'.pile',all:1,k:'pile',w:2,2:['cb1','cbh1','cba1'],3:['cb2','cba2','cbh3','cba1']},
@@ -38,20 +39,22 @@ const STENCIL=[
  [4,(z,ms)=>{const m='linear-gradient(#0000,#000 26%,#000 64%,#0000)',s=z.style;s.webkitMaskImage=s.maskImage=m;s.webkitMaskSize=s.maskSize='100% 58%';s.webkitMaskRepeat=s.maskRepeat='no-repeat';return z.animate([{maskPosition:'0 -140%',webkitMaskPosition:'0 -140%'},{maskPosition:'0 240%',webkitMaskPosition:'0 240%'}],{duration:ms,fill:'forwards'})}],
  [4,(z,ms)=>{const s=z.style;s.webkitMaskImage=s.maskImage=crumbs();s.webkitMaskSize=s.maskSize='120px';const P=Array.from({length:7},()=>{const v=`${Math.round(rnd(0,20))*6}px ${Math.round(rnd(0,20))*6}px`;return {maskPosition:v,webkitMaskPosition:v,easing:'steps(1)'}});return z.animate(P,{duration:ms,fill:'forwards'})}],
  [3,(z,ms)=>z.animate(Array.from({length:6},()=>{const a=rnd(0,66),b=Math.max(0,100-a-rnd(18,46));return {clipPath:`inset(${a.toFixed(0)}% -30% ${b.toFixed(0)}% -30%)`,translate:`${rnd(-7,7).toFixed(0)}px 0`,easing:'steps(1)'}}),{duration:ms,fill:'forwards'})]];
+/* at two fifths it has to be recognized: mostly whole or in strips */const CLEAR=[0,0,0,0,3,3,3,1,2];
 const SUM=STENCIL.reduce((a,x)=>a+x[0],0),stencil=(z,ms,n)=>{const s=z.style;for(const k of ['maskImage','maskSize','maskRepeat'])s[k]=s['webkit'+k[0].toUpperCase()+k.slice(1)]='';let r=Math.random()*SUM,f=STENCIL[0][1];if(n!=null)f=STENCIL[n][1];else for(const [w,g] of STENCIL)if((r-=w)<0){f=g;break}return f(z,ms)};
 /* lay the sick picture over the healthy one: it swells up, drops, swells up again and is gone. stay: how much of it remains */
 const expose=(z,ms,top,stay,n)=>{if(!z.animate)return;if(z.za)for(const a of z.za)a.cancel();const s0=z.zs||0,hold=stay||0;z.zs=hold;z.style.opacity=String(hold);z.style.mixBlendMode=hold?'normal':any(['normal','normal','normal','hard-light']);
   const m=hold?null:stencil(z,ms,n),j=()=>top*rnd(.55,1),a=z.animate([{opacity:s0},{opacity:j(),offset:.13},{opacity:top*rnd(.12,.3),offset:.25},{opacity:top,offset:.38},{opacity:j(),offset:.55},{opacity:top*.85,offset:.74},{opacity:hold}],{duration:ms,easing:'linear'});z.za=[a,m].filter(Boolean);z.zt=now()+ms;a.finished.then(()=>{if(m)m.cancel();stencil(z,0,0)},()=>0);return a};
 const fade=(z,ms)=>{if(!z||!(z.zs>0))return;const s=z.zs;z.zs=0;z.style.opacity='0';if(z.animate)z.za=[z.animate([{opacity:s},{opacity:s*.3,offset:.3},{opacity:s*.7,offset:.45},{opacity:0}],{duration:ms||600})]};
 /* L 2 or 3. o: top how strong at most, stay how much remains, ms, n which stencil, v which picture */
-const flick=(p,e,L,o)=>{o=o||{};L=clamp(L,2,3);if(e.zl&&e.zl.zt>now()&&!o.now)return false;const pool=p[L].filter(v=>ready(p,v));if(!pool.length)return false;const z=layer(e,p),v=o.v||draw(pool);hang(z,p,v);expose(z,o.ms||rnd(360,720)+(L-2)*60,o.top||(L>=3?rnd(.72,.96):rnd(.62,.86)),o.stay,o.n);
+const flick=(p,e,L,o)=>{o=o||{};L=clamp(L,2,3);if(e.zl&&e.zl.zt>now()&&!o.now)return false;const pool=p[L].filter(v=>ready(p,v));if(!pool.length)return false;const z=layer(e,p),v=o.v||draw(pool);hang(z,p,v);expose(z,o.ms||(L>=3?rnd(420,780):rnd(540,920)),o.top||(L>=3?rnd(.72,.96):rnd(.88,1)),o.stay,o.n!=null?o.n:L<3&&!o.stay?any(CLEAR):null);
+  if(L<3&&OWN.has(p.n)&&!o.calm)rip(e,rnd(170,330),p.n==='top'?rnd(.6,.85):rnd(.42,.68));
   const S=MT.stage;if(L>=3&&S&&S.blocks&&!S.low&&OWN.has(p.n)&&p.n!=='top'&&Math.random()<.5){const r=e.getBoundingClientRect();S.blocks(r.left+r.width/2,r.top+r.height/2,5,{w:r.width*1.2,h:r.height*1.15,s:clamp(MT.u*1.5,.9,2)})}return true};
 const list=p=>p.all?$$(p.q):[$(p.q)].filter(Boolean);
 const live=()=>PARTS.map(p=>[p,list(p).filter(e=>seen(e)&&!e.closest('[aria-hidden=true]')&&!(e.zl&&e.zl.zt>now()))]).filter(x=>x[1].length);
 /* ---------- the cards in his hand. What he holds or looks at closely stays whole ---------- */
 const hand=()=>$$('#hand .card').filter(e=>e.v&&!e.v.big&&e.c);
 const skins=(c,L)=>{const d=MT.def(c),b=MT.frame(d);return b.startsWith('frame_curse')?[MT.face(d,c),MT.face(d,c),b+'_w',b+'_o']:(L>=3?['_a','_w','_a','_o']:['_w','_a','_o']).map(z=>b+z)};
-const card=(e,L,o)=>{o=o||{};if(!e.c||e.zl&&e.zl.zt>now()&&!o.now)return false;const pool=skins(e.c,L).filter(need);if(!pool.length)return false;let z=e.zl;if(!z){z=e.zl=document.createElement('z-l');z.className='zl fr';z.setAttribute('aria-hidden','true')}if(z.parentNode!==e){const f=$('.fr',e);if(!f)return false;f.after(z)}z.style.backgroundImage=url(o.v||draw(pool));expose(z,o.ms||rnd(320,680),o.top||(L>=3?rnd(.62,.9):rnd(.42,.6)),o.stay,o.n);return true};
+const card=(e,L,o)=>{o=o||{};if(!e.c||e.zl&&e.zl.zt>now()&&!o.now)return false;const pool=skins(e.c,L).filter(need);if(!pool.length)return false;let z=e.zl;if(!z){z=e.zl=document.createElement('z-l');z.className='zl fr';z.setAttribute('aria-hidden','true')}if(z.parentNode!==e){const f=$('.fr',e);if(!f)return false;f.after(z)}z.style.backgroundImage=url(o.v||draw(pool));expose(z,o.ms||(L>=3?rnd(320,680):rnd(480,820)),o.top||(L>=3?rnd(.62,.9):rnd(.72,.92)),o.stay,o.n!=null?o.n:L<3&&!o.stay?any(CLEAR):null);if(L<3)rip(e,rnd(150,280),rnd(.4,.6));return true};
 /* ---------- below twenty points his display comes loose: parts jump out of their place, rows of them slip sideways and the colors come apart.
    It is done with a filter, so the whole part tears, numbers included. On a card only picture and frame tear, the words stand still ---------- */
 const NS='http://www.w3.org/2000/svg';let RIP=null,ripN=0;
@@ -71,6 +74,11 @@ const loose=(L,rd)=>{const E=live().filter(x=>OWN.has(x[0].n)).flatMap(([p,l])=>
   /* at the very end the whole display lurches */
   if(hard&&!rd&&Math.random()<.3)for(const q of ['#bt','#hand','#top']){const e=$(q);if(e)e.animate([{translate:`${(rnd(8,17)*(Math.random()<.5?-1:1)*MT.u).toFixed(0)}px 0`,easing:'steps(1)'},{translate:`${(rnd(-7,7)*MT.u).toFixed(0)}px 0`,easing:'steps(1)'},{translate:'0 0'}],{duration:rnd(90,170)})}
   fx('g_slip',{v:hard?.3:.2,r:rnd(.8,1.25)})};
+/* two fifths, in a fight: never one little thing alone. It runs through the whole display, or through his hand, or through two or three parts at once */
+const wave=(S,H)=>{const own=S.filter(x=>OWN.has(x[0].n)),at=e=>e.getBoundingClientRect().left,go=(f,d)=>setTimeout(()=>{if(MT.sick()===2&&!off()&&!MT.clearEyes())f()},d),P=own.flatMap(([p,l])=>l.map(e=>[p,e])),r=Math.random();
+  if(r<.3){const A=[...P.filter(x=>x[0].n!=='top').map(([p,e])=>[at(e),()=>flick(p,e,2)]),...H.map(e=>[at(e),()=>card(e,2)])].sort((a,b)=>a[0]-b[0]),b=Math.random()<.5;if(b)A.reverse();const d=rnd(34,62);A.forEach((x,i)=>go(x[1],i*d));const t=own.find(x=>x[0].n==='top');if(t&&Math.random()<.6)go(()=>flick(t[0],t[1][0],2),rnd(60,300))}
+  else if(H.length&&r<.64){const n=Math.min(H.length,2+Math.floor(Math.random()*3)),i=Math.floor(Math.random()*(H.length-n+1));H.slice(i,i+n).forEach((e,k)=>go(()=>card(e,2),k*rnd(30,80)));const q=P.filter(x=>x[0].n!=='pile');if(q.length){const [p,e]=any(q);go(()=>flick(p,e,2),rnd(40,200))}}
+  else{const Q=P.slice().sort(()=>Math.random()-.5),n=2+(Math.random()<.55);Q.slice(0,n).forEach(([p,e],i)=>go(()=>flick(p,e,2),i*rnd(20,110)))}};
 let nextR=now()+6000;
 /* the plan of the district shows what lies under it */
 MT.hauntMap=(L,ms)=>{const bx=$('#map'),sh=$('#map .sh'),n=L>=3?'mpa':'mpw';if(!sh||!need(n))return false;let e=$('.mpz',sh);if(!e){e=document.createElement('z-l');e.className='mpz';sh.insertBefore(e,sh.firstChild)}if(e.zt>now())return false;const w=sh.clientWidth,h=w*1.5,y=clamp(bx.scrollTop+bx.clientHeight/2-h/2,0,Math.max(0,sh.clientHeight-h));e.style.top=y+'px';e.style.height=h+'px';e.style.backgroundImage=url(n);const top=L>=3?rnd(.5,.85):rnd(.22,.4);e.zt=now()+ms;e.animate([{opacity:0},{opacity:top*.7,offset:.15},{opacity:top*.2,offset:.28},{opacity:top,offset:.45},{opacity:top*.8,offset:.75},{opacity:0}],{duration:ms});return true};
@@ -87,7 +95,7 @@ const ans=MT.A.ans;if(ans)MT.A.ans=function(ok,...a){if(!ok&&!off()&&MT.sick()>=
 let was=0,wasD=false,next=now()+9000,hpWas=null,zal=0;const T=new WeakMap();
 const calmAll=ms=>{for(const p of PARTS)for(const e of list(p))fade(e.zl,ms);for(const e of $$('#hand .card'))fade(e.zl,ms)};
 /* his health crosses a line */
-const change=(L,o)=>{fetchTo(Math.min(3,L+1));if(L<3)calmAll(900);if(L===2&&o<2){/* two fifths: the first time it gets through to his own display. It runs over every part once, and the picture slips */next=now()+rnd(2200,3600);const go=(k=0)=>{if(MT.sick()!==2||k>20)return;if(!PARTS[0][2].some(v=>ready(PARTS[0],v)))return setTimeout(go,150,k+1);let d=0;for(const [p,E] of live().filter(x=>OWN.has(x[0].n)))for(const e of E){setTimeout(()=>{if(MT.sick()===2)flick(p,e,2,{ms:rnd(520,820),top:rnd(.8,1),now:1})},d);d+=85}if($('#bt')){fx('g_big',{v:.42,r:1.15});if(MT.post)MT.post({must:1,mute:1,L:2,ms:360})}};setTimeout(go,380)}
+const change=(L,o)=>{fetchTo(Math.min(3,L+1));if(L<3)calmAll(900);if(L===2&&o<2){/* two fifths: the first time it gets through to his own display. It runs over every part once, and the picture slips */next=now()+rnd(1900,2800);const go=(k=0)=>{if(MT.sick()!==2||k>20)return;if(!PARTS[0][2].some(v=>ready(PARTS[0],v)))return setTimeout(go,150,k+1);let d=0;for(const [p,E] of live().filter(x=>OWN.has(x[0].n)))for(const e of E){setTimeout(()=>{if(MT.sick()===2)flick(p,e,2,{ms:rnd(760,1150),top:1,n:0,now:1})},d);d+=70}hand().forEach((e,i)=>setTimeout(()=>{if(MT.sick()===2)card(e,2,{ms:rnd(620,900),top:1,n:0,now:1})},140+i*60));if($('#bt')){fx('g_big',{v:.42,r:1.15});if(MT.post)MT.post({must:1,mute:1,L:2,ms:360})}};setTimeout(go,380)}
   if(L===3){/* ten points or less: it takes hold of everything, one after the other */let d=0;for(const [p,E] of live().filter(x=>OWN.has(x[0].n)))for(const e of E){setTimeout(()=>{if(MT.sick()===3)flick(p,e,3,{ms:rnd(700,1100),top:1,stay:rnd(.45,.75),now:1})},d);d+=90}hand().forEach((e,i)=>setTimeout(()=>{if(MT.sick()===3)card(e,3,{ms:rnd(500,900),top:1})},160+i*70));fx('g_big',{v:.7});if(MT.post)MT.post({must:1,ms:620})}};
 /* he lost health: the blow goes through his eyes as well */
 MT.struck=n=>{const L=MT.sick();if(off()||!(n>0)||L<2)return;if(dire()){const k=L>=3?1.5:1.1;for(const [p,E] of live())if(OWN.has(p.n))for(const e of E){rip(e,rnd(220,420),k);if(p.n!=='top')jolt(e,rnd(240,420),k)}}const r=MT.run,f=r?n/r.maxHp:0;fetchTo(L);for(const [p,E] of live()){if(!OWN.has(p.n)||p.n!=='bar'&&(L<3||Math.random()>.35+f))continue;for(const e of E)flick(p,e,L,{ms:260+900*Math.min(.4,f),stay:e.zl&&e.zl.zs||0,now:1})}if(L>=3)for(const e of hand())if(Math.random()<.35)card(e,3,{ms:rnd(240,420)})};
@@ -101,14 +109,14 @@ const tick=()=>{if(document.hidden)return;const L=MT.run?MT.sick():0,t=now();if(
     for(const [p,E] of live()){if(!OWN.has(p.n))continue;for(const e of E){if(t<(T.get(e)||0))continue;T.set(e,t+rnd(420,1900));flick(p,e,3,{ms:rnd(300,820),stay:Math.random()<.1?0:rnd(.45,.92)})}}
     for(const e of hand()){if(t<(T.get(e)||0))continue;T.set(e,t+rnd(900,3400));card(e,3,{ms:rnd(320,760),stay:Math.random()<.4?rnd(.3,.6):0})}
     if(t>zal){zal=t+rnd(2200,5600);sign(rnd(220,520),.8)}}
-  if(t<next)return;next=t+(L===2?rnd(1700,4300)*(rd?1.6:1):rnd(1600,4200));
+  if(t<next)return;next=t+(L===2?rnd(1150,2900)*(rd?2:1):rnd(1600,4200));
   /* what only flashes by. While a question is open, the page itself stays clean */
   const S=live().filter(x=>!(L===3&&OWN.has(x[0].n))&&!(rd&&/^(btn|li|rib)$/.test(x[0].n))),H=hand();
-  if(H.length&&L===2&&Math.random()<.42){card(any(H),2);if(Math.random()<.3)setTimeout(()=>{const q=hand();if(q.length)card(any(q),2)},rnd(80,260))}
-  else if(S.length){let s=0;for(const [p] of S)s+=p.w;let q=Math.random()*s,j=0;for(;j<S.length-1&&(q-=S[j][0].w)>=0;j++);flick(S[j][0],any(S[j][1]),L);if(L===2&&!rd&&Math.random()<.45){const q=any(S.filter(x=>x!==S[j]).concat([S[0]]));setTimeout(()=>{if(MT.sick()===2)flick(q[0],any(q[1]),2)},rnd(60,300))}}
+  if(L===2&&!rd&&$('#bt'))wave(S,H);
+  else if(S.length){let s=0;for(const [p] of S)s+=p.w;let q=Math.random()*s,j=0;for(;j<S.length-1&&(q-=S[j][0].w)>=0;j++);flick(S[j][0],any(S[j][1]),L);if(L===2&&!rd)for(const c of [.62,.3])if(Math.random()<c){const q=any(S.filter(x=>x!==S[j]).concat([S[0]]));setTimeout(()=>{if(MT.sick()===2)flick(q[0],any(q[1]),2)},rnd(50,280))}}
   if($('#map .sh')&&Math.random()<(L===3?.7:.35))MT.hauntMap(L,rnd(420,800));
   if(L===2&&Math.random()<.14)sign(rnd(140,300),.5);
-  fx('g_tick',{v:L===3?.3:.18,r:rnd(.85,1.2)})};
+  if(L===3||Math.random()<.7)fx('g_tick',{v:L===3?.3:.2,r:rnd(.85,1.2)})};
 setInterval(tick,140);
 /* a panel that opens while he is weak opens with the other face first */
 const open=new MutationObserver(M=>{if(off())return;const L=MT.sick();if(L<2||Math.random()>[0,0,.3,.8][L])return;for(const m of M)for(const n of m.addedNodes){if(n.nodeType!==1)continue;const e=n.matches('.sheet,.board')?n:n.querySelector&&n.querySelector('.sheet,.board');if(e){setTimeout(()=>{if(e.isConnected)panel(e,L,{ms:460+160*(L-2)})},300);return}}});
