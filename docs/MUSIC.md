@@ -18,7 +18,4 @@ No Signal (title) · Rules of the Alley · Broken Umbrella · Unlit Alleys (both
 - Hearts on Suno do not count as a choice.
 - Variation is good, but there has to be one clear line through everything.
 - A full track plays and then fades into the next one. Only important moments own a single song.
-
-## Open
-
-- Three titles with old words, see WORLD.md, section 13.
+- All song titles stay as they are, also the three with old words (January 2, 2027).

@@ -9,7 +9,6 @@
 - **Two devices at the same time on a slow line** were never tried with two real phones.
 - **A new version waits until the title screen.** Somebody who never goes back there keeps playing the old one. Closing and opening the game helps.
 - **Very old phones** show fewer effects and stills instead of moving paintings.
-- **Three song titles on the screen still use old-world words** (see WORLD.md, section 13). Waiting for the owner.
 - **The CHANGELOG of older days uses the words of its time.** It is history, do not rewrite it.
 
 ## It looks wrong, but it is meant to be so
@@ -28,7 +27,7 @@
 | Paintings of helpers and the light seller move once and then stand still for a while | Wanted by the owner. They must not loop |
 | The same song title twice, once with "Alt. Ver." | Two takes that take turns, so long sessions stay fresh |
 | A song goes on after the fight is over | Songs play to their end and then blend |
-| 회로 부적, 말 없는 궁 | Allowed words, see WORLD.md |
+| 회로 부적, 말 없는 궁, and the song titles 묵왕, 꼬리 아홉, 밤의 보부상 | Allowed words, see WORLD.md |
 | Proverbs and folk tales in the study texts | TOPIK content is never changed for the story |
 | The hero's name is 한이름 | It means "one name" and stands there until the player types his own |
 | The voice of the last form falls apart between its words | Words and glitches come one after the other, on purpose: a glitch under a word hides both |

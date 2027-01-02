@@ -227,7 +227,7 @@ All **[GAME]**. They show people who still share, and people who do not.
 
 The choir sings: 우리 여기 있어 (We are here) · 이름을 불러 줘 (Call our names) · 잊지 마 (Don't forget) · 침묵은 끝났어 (The silence is over).
 
-The line 미안해… 받았어야 했는데 was added without being asked for. The owner has been told that it can go and has not answered. **[OPEN]**
+The line 미안해… 받았어야 했는데 was added while the ending was written, because it answers the boss's question about the call. The owner decided that it stays. **[OWNER]**
 
 **[OPEN]:** whether the old man on the throne is a human being whom the AI uses or a body it made. The file calls him an infected person and the game calls him an empty shell. The brief says he is the engineer who built the tower. **[BRIEF]**
 
@@ -356,8 +356,7 @@ Names of enemies, acts and places that were replaced stand in the last column of
 - 궁 in 말 없는 궁: the server hall is called a palace
 - Korean words that are study material (proverbs, grammar stories, the word list). What TOPIK teaches is never changed for the story
 - file names, ids and code (`en_egg`, `ink`, `mukwang`, `sp_mountain`), the web address, the repository name and the name of the save file
-
-**Still in the game and not decided [OPEN]:** three song titles that appear on the screen keep old words: 묵왕 (The King of Silence), 꼬리 아홉 (Nine Tails) for the Virtual Idol, 밤의 보부상 (The Night Peddler). The owner chose the songs under these names, so they were left alone.
+- three song titles that appear on the screen: 묵왕 (The King of Silence), 꼬리 아홉 (Nine Tails) for the Virtual Idol, 밤의 보부상 (The Night Peddler). "song titles are fine leave them as is" **[OWNER]**
 
 ## 14. Every story decision of the owner
 
@@ -398,6 +397,7 @@ In the order in which they were made. Short quotes are the owner's own words.
 | Jan 1 | "잊지 않을게" has to be serious and dramatic |
 | Jan 2 | The boss's attack sounds are quieter than the song and the voices |
 | Jan 2 | The voice of the last form is **Broken Radio**, "100%". The people who come through are what makes it work |
+| Jan 2 | The hero's line 미안해… 받았어야 했는데 stays, and so do all song titles |
 
 **Not decided by the owner, only accepted by silence:** the hero's trade, the little brother, the missed call, the tape, the three helpers, all enemy stories, the prologue and the ending. They were written because of "You can expand as necessary". The owner has seen them in the game and in films and has not objected, which is not the same as deciding.
 
@@ -418,7 +418,5 @@ the year 2091 · the blackout three years ago · implants that also kept the voi
 7. Who are the helpers and the light seller? Do they know each other?
 8. Where does the tower stand, and what does it send?
 9. What does it mean in the story that the hero climbs again after he fell?
-10. Should 미안해… 받았어야 했는데 stay?
-11. Should the three old song titles change?
-12. Which parts of the brief are true?
-13. Will there be a second hero or another ending?
+10. Which parts of the brief are true?
+11. Will there be a second hero or another ending?

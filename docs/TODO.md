@@ -2,7 +2,7 @@
 
 Nothing here stops anyone from playing. In order of use:
 
-- [ ] the owner's answers to the open questions of the story ([WORLD.md](WORLD.md), section 16). Two of them are quick: does 미안해… 받았어야 했는데 stay, and do three song titles with old words change?
+- [ ] the owner's answers to the open questions of the story ([WORLD.md](WORLD.md), section 16).
 - [ ] offered, not answered: record the hero's eight memories again with the actor who speaks his last words, so that he has one voice
 - [ ] "너도 들어와" in the voice of the last form could be clearer
 - [ ] listen on a real phone and a real computer. The sounds were only judged by measuring them and by a machine listener
