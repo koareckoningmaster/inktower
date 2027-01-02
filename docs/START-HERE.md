@@ -4,10 +4,13 @@ Notes for whoever works on 신호 없음 No Signal next, person or AI (until Dec
 
 | Page | What is in it |
 |---|---|
+| [WORLD.md](WORLD.md) | **the story bible**: world, hero, enemies, bosses, helpers, ending, tone, words to use, banned words, what the owner decided and what is still open. Read it before you write a single line |
 | [DESIGN.md](DESIGN.md) | the world, the hero, how Korean powers the cards, picture, screen and sound rules |
 | [STUDY.md](STUDY.md) | what is taught, in which order, where every sentence comes from, what was checked and corrected |
 | [BALANCE.md](BALANCE.md) | targets, Slay the Spire 2 reference numbers, measurements, how to measure again |
 | [TODO.md](TODO.md) | what is still open |
+| [KNOWN.md](KNOWN.md) | known problems, things that look wrong but are intended, lessons that cost time |
+| [MUSIC.md](MUSIC.md) | the songs the owner chose, and his notes |
 | [CHANGELOG.md](CHANGELOG.md) | what changed and why |
 
 ## Rules that never change
@@ -19,7 +22,8 @@ Notes for whoever works on 신호 없음 No Signal next, person or AI (until Dec
 5. **What has to be read stays whole.** Glitches tear pictures, frames and signs, never a Korean sentence, a card text or a question. How much breaks depends on the hero's health and on the setting.
 6. **Songs play to the end** and then blend into the next one. Only the big moments own a single song; everything else has a pool.
 7. **Phone first.** Every screen works with one thumb, on a slow connection and without internet.
-8. **Never reorder or delete words in `data/study.json`.** Saves remember words by their position. Add new ones at the end.
+8. **Nobody invents story.** What [WORLD.md](WORLD.md) marks as OPEN is the owner's to decide. Every new decision goes into it the same day.
+9. **Never reorder or delete words in `data/study.json`.** Saves remember words by their position. Add new ones at the end.
 
 ## Where things are
 

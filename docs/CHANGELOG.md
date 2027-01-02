@@ -1,5 +1,9 @@
 # Changelog
 
+## January 2, 2027 · the story bible
+
+- New pages for whoever works on this next: [WORLD.md](WORLD.md) with everything that is true in this world and who decided it, [KNOWN.md](KNOWN.md) with known problems and things that only look wrong, [MUSIC.md](MUSIC.md) with the chosen songs. Nothing changes in the game.
+
 ## January 1, 2027 · the giant
 
 - **The last form is gigantic.** When it lands, the camera draws back and back: the same hall, the same throne, the same wet floor, only now you see how large the hall is and how small you are in it. You stand on the same slab as before, at less than half your size, and it towers over you. The old man who shows for a blink is as small as you are. Floor, throne and people shrink by exactly the same measure on every screen.
