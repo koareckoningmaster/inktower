@@ -7,14 +7,14 @@ N=len(glob.glob(D+'*.jpg'));T=N/fps;n=int(T*SR)+SR;x=np.arange(n)/SR;rng=np.rand
 def dec(data=None,f=None,ch=1):
     r=subprocess.run(['ffmpeg','-v','error','-i',f or '-','-f','f32le','-ac',str(ch),'-ar',str(SR),'-'],input=data,capture_output=True);y=np.frombuffer(r.stdout,'<f4');return y.reshape(-1,ch) if ch>1 else y
 tab=[e[2] for e in L if e[1]=='tables'][0];WET,TONE,AL=tab['WET'],set(tab['TONE']),tab['AL']
-I=json.load(open(G+'data/sfx.json'));B=open(G+'audio/sfx.mp3','rb').read();C={};last={};STEREO=('last_film','last_land','last_fall')
+I=json.load(open(G+'data/sfx.json'));B=open(G+'audio/sfx.mp3','rb').read();C={};last={};STEREO={n for n in I if n.startswith(('last_film','last_land','last_fall','last_say','last_vow','last_wide'))}
 AUD=json.load(open(G+'data/aud.json'));IX={k:(p,s,l) for p in AUD for k,s,l in AUD[p]};PK={}
 def take(nm):
     k=int(rng.integers(len(I[nm])))
     if len(I[nm])>1 and last.get(nm)==k:k=(k+1)%len(I[nm])
     last[nm]=k
     if (nm,k) not in C:
-        s,l=I[nm][k];y=dec(B[s:s+l],ch=2 if nm in STEREO else 1);m=y if y.ndim==1 else y[:,0];o=int(np.argmax(np.abs(m)>=np.abs(m).max()*.02));C[(nm,k)]=y[max(0,o-66):]
+        s,l=I[nm][k];y=dec(B[s:s+l],ch=2 if nm in STEREO else 1);m=y if y.ndim==1 else y[:,0];o=int(np.argmax(np.abs(m)>=np.abs(m).max()*.02));C[(nm,k)]=y if nm.startswith(('last_say','last_vow')) else y[max(0,o-66):]
     return C[(nm,k)]
 def rate(y,r):
     if abs(r-1)<.002:return y
@@ -36,7 +36,7 @@ for i,(a,s) in enumerate(seg):
 on=idx>=0;ii=np.clip(idx*SR,0,len(M)-2);a=ii.astype(int);mus=(M[a]+(M[a+1]-M[a])*(ii-a)[:,None])*(on*fade)[:,None]
 mus*=glide([(e[0],e[2],e[3]) for e in L if e[1]=='soft'],1.,.9)[:,None]
 far=glide([(e[0],float(e[2]),.25 if e[2] else .6) for e in L if e[1]=='far'],0.,.25)[:,None];low=sosfilt(butter(2,3200,'low',fs=SR,output='sos'),mus,axis=0);mus=mus*(1-far)+low*far
-mus*=glide([(e[0],.3 if e[2] else 1.,.05 if e[2] else .35) for e in L if e[1]=='duck'],1.,.3)[:,None]
+mus*=glide([(e[0],(.17 if e[2]>1 else .3) if e[2] else 1.,.05 if e[2] else .35) for e in L if e[1]=='duck'],1.,.3)[:,None]
 mus=(mus*MUS*.7).astype('<f4');mus.tofile('/tmp/wl_in.f32');q=[]
 for e in L:
     if e[1]=='brk':q.append([max(0,e[0]),{**e[2],'at':e[0]+(e[3] or 0)}])

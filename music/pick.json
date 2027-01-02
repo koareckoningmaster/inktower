@@ -299,6 +299,14 @@
   "th": 1,
   "fav": 2
  },
+ "machine2": {
+  "id": "af6e1ed9",
+  "p": "final",
+  "ko": "침묵의 끝",
+  "en": "The End of Silence",
+  "th": 1,
+  "alt": "machine"
+ },
  "silence": {
   "id": "8bcdb446",
   "p": "final",

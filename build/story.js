@@ -24,6 +24,6 @@ strs(pages.slice(pages.indexOf('const HTX='),pages.indexOf('const heroPage=')),/
 // the old man without his axes
 add('이 중에서 하나를 가져가거라.','mountain');
 // the last administrator: many voices at once (many.py lays them over each other). And what the hero answers
-const last=src('last');strs(last.slice(last.indexOf('const SAYS='),last.indexOf('/*says*/')),/\['([^']+)','/g).forEach(t=>add(t,'admin'));add('잊지 않을게.','hero');
+const last=src('last');strs(last.slice(last.indexOf('const SAYS='),last.indexOf('/*says*/')),/\['([^']+)','/g).forEach(t=>add(t,'admin'));strs(last.slice(last.indexOf('const VOW='),last.indexOf('/*vow*/')),/\['([^']+)','/g).forEach(t=>add(t,'hero'));
 fs.writeFileSync('story.json',JSON.stringify(L,null,0));fs.writeFileSync('/home/claude/g/app/data/lines.json',JSON.stringify(Object.fromEntries([...seen])));
 console.log(L.length,'lines',L.reduce((a,l)=>(a[l.who]=(a[l.who]||0)+1,a),{}));

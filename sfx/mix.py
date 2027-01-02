@@ -314,6 +314,12 @@ put('last_crack',-16,[mix((fade(c4('l_rip1',a,a+.34),.002,.18),0,0),(filt(bd(i),
 put('last_voice',-14.5,FS.voices());put('last_idle',-27,FS.idle());put('last_ash',-23,FS.ash())
 # whole scenes, cut to the picture, in two channels
 for n,x in(('last_film',FS.master(FS.film())),('last_land',FS.master(FS.land(),-14.)),('last_fall',FS.master(FS.fall(),-15.5))):OUT[n]=[x]
+# the last form speaks, he answers, and the camera draws back (amalgam.py)
+import amalgam as AM
+for i in(1,2,3):OUT[f'last_say{i}']=[AM.over_out(i,AM.LEVEL[i])]
+for k in(1,2):OUT[f'last_vow{k}']=[AM.vow_mix(k)]
+OUT['last_wide']=[AM.master(AM.wide(),-15.5)]
+MAX.update(last_idle=3.2,last_voice=2.3);put('last_idle',-26,FS.idle()+AM.murmur());put('last_voice',-14.5,FS.voices()+AM.roars())
 if __name__=='__main__':
     import glob
     for f in glob.glob(D+'out/*'):os.remove(f)
