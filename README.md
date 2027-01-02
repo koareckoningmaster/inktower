@@ -21,7 +21,7 @@ The game used to be called 묵탑 Ink Tower. The address stayed the same, and so
 | Game code, cards, enemies, scenes, foundation steps | written for this game | all rights reserved |
 | Grammar stories, question types, word list | from the [TOPIK II Picture Book](https://github.com/koareckoningmaster/topik) app | see that project |
 | Korean voices | synthesized with Supertonic 3, Supertone Inc. They are not recordings of people. | BigScience Open RAIL-M |
-| Voice of the last form, and the answer at the end | generated with ElevenLabs from library voices (Azrak, Ma Hyeon, Matthew Schmitz, Lord Nyx, Felix, Seolyeon, Sungbae, Minjun, Lisa, Miranda, Chaemong, Seulki, Sigma Centauri, Eva, Freaky Robot), cut and mixed by hand | ElevenLabs terms, paid plan |
+| Voice of the last form, and the answer at the end | generated with ElevenLabs from library voices (Azrak, Ma Hyeon, Matthew Schmitz, Lord Nyx, Felix, Seolyeon, Sungbae, Minjun, Lisa, Miranda, Chaemong, Seulki, Sigma Centauri, Eva, Freaky Robot, Bartholomeus, Ancient Beast, Raging Rex, Alien, Gorex, Grumble) and the boss's own voice made with Supertonic, cut and mixed by hand | ElevenLabs terms, paid plan |
 | Music | made with Suno | |
 | Sound effects | recorded with ElevenLabs (elevenlabs.io), mixed for this game by `sfx/mix.py` | |
 | Pictures | painted with Seedream through Higgsfield, then cut out and assembled by hand-written tools | |
