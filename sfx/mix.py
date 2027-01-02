@@ -307,6 +307,13 @@ put('v_painter',-24,[mix((V('dark',a,1.0,1.42,.12,.5),0,0),(filt(fade(c4('u_spra
 put('v_bulgasari',-17.5,[V4('boar',1.14,1.05,.9,.01,.2),mix((V4('boar',2.42,.5,.8,.01,.2),0,0),(V('wrestler',.2,.8,.6,.04,.4),-6,40)),mix((V4('boar',.66,.52,.84,.03,.15),0,0),(V4('boar',2.5,.42,.74,.02,.2),0,420))])
 put('v_gangcheori',-19.5,[mix((V4('welder',a,.34,.8,.03,.1),-1,0),(filt(V('wrestler',b,1.3,.86,.03,.6),None,1900),0,420),(fade(c4('ax_flame',.33,1.1),.02,.5),-11,460)) for a,b in ((1.24,.10),(2.50,3.0))])
 put('v_mukwang',-16.5,[room(mix((V4('king',a,2.3,r,.08,1.0),0,0),(V4('chorus',1.6,2.0,.7,.2,.8),-9,100)),.2,1.2) for a,r in ((0,1),(1.9,.88))])
+# ---------- the last form of the last boss (recordings l_*)
+MAX.update(last_voice=2.3,last_crack=1.0,last_idle=1.6,last_ash=3.4)
+import filmsound as FS
+put('last_crack',-16,[mix((fade(c4('l_rip1',a,a+.34),.002,.18),0,0),(filt(bd(i),None,260),-6,4)) for i,a in enumerate((2.66,2.84,3.10,3.28))])
+put('last_voice',-14.5,FS.voices());put('last_idle',-27,FS.idle());put('last_ash',-23,FS.ash())
+# whole scenes, cut to the picture, in two channels
+for n,x in(('last_film',FS.master(FS.film())),('last_land',FS.master(FS.land(),-14.)),('last_fall',FS.master(FS.fall(),-15.5))):OUT[n]=[x]
 if __name__=='__main__':
     import glob
     for f in glob.glob(D+'out/*'):os.remove(f)
@@ -314,8 +321,8 @@ if __name__=='__main__':
     for n,L in OUT.items():
         I[n]=[]
         for i,x in enumerate(L):
-            br='80k' if n.startswith('v_') or len(x)/SR<=.9 else '96k'
-            r=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a',br,'-write_xing','0','-id3v2_version','0','-map_metadata','-1','-f','mp3','-'],input=x.astype('float32').tobytes(),capture_output=True);I[n].append([len(blob),len(r.stdout)]);blob+=r.stdout
-        P.append((n,len(L),round(max(len(x) for x in L)/SR,2),round(np.mean([loud(x) for x in L]),1),round(max(np.abs(x).max() for x in L),2)))
+            ch=x.ndim;br='128k' if ch==2 else '80k' if n.startswith('v_') or len(x)/SR<=.9 else '96k'
+            r=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac',str(ch),'-i','-','-c:a','libmp3lame','-b:a',br,'-write_xing','0','-id3v2_version','0','-map_metadata','-1','-f','mp3','-'],input=x.astype('float32').tobytes(),capture_output=True);I[n].append([len(blob),len(r.stdout)]);blob+=r.stdout
+        P.append((n,len(L),round(max(len(x) for x in L)/SR,2),round(np.mean([loud(x if x.ndim==1 else x.mean(1)) for x in L]),1),round(max(np.abs(x).max() for x in L),2)))
     open('/home/claude/g/app/audio/sfx.mp3','wb').write(blob);json.dump(I,open('/home/claude/g/app/data/sfx.json','w'),separators=(',',':'))
     print(len(I),'sounds',sum(map(len,I.values())),'takes',len(blob)//1024,'KB');print(' '.join(f'{n}:{c}x{l}s/{v}/{p}' for n,c,l,v,p in P))

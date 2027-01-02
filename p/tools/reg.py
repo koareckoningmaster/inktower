@@ -8,7 +8,7 @@ for n in [k for k in N if k.endswith('_die')]: # the first drawing of the fall i
     d=N[n];f=list(d['f'][0]);f[6]=200;N[n[:-4]+'_hurt']={'sw':d['sw'],'sh':d['sh'],'b':d['b'],'f':[f],'k':1,'u':n}
 json.dump(N,open(A+'data/anim.json','w'),separators=(',',':'))
 base=[f[:-4] for f in os.listdir('/home/claude/g/p/raw/real')]
-keep=set(base)|{f'g{k}_{b}' for b in base for k in (1,2)}
+keep=set(base)|{f'g{k}_{b}' for b in base for k in (1,2)}|{n for n in U if n[0]=='m' and n[1:2].isdigit() or n.startswith('boss_last')}
 U={k:v for k,v in U.items() if k in keep};M={k:v for k,v in M.items() if k in U}
 gone=0
 for f in os.listdir(A+'img/u'):
@@ -16,7 +16,7 @@ for f in os.listdir(A+'img/u'):
 for f in os.listdir(A+'img/a'):
     n=f[:-5]
     if n.endswith('_hurt'):continue
-    if n not in N and not(n.startswith('g_') and N.get(n[2:],{}).get('g')):os.remove(A+'img/a/'+f);gone+=1
+    if n not in N and not(n[:2] in('g_','m_') and N.get(n[2:],{}).get(n[0])):os.remove(A+'img/a/'+f);gone+=1
 json.dump(U,open(A+'img/units.json','w'),separators=(',',':'));json.dump(M,open(A+'img/masks.json','w'),separators=(',',':'))
 def lst(d):return sorted(f[:-5] for f in os.listdir(A+'img/'+d) if f.endswith('.webp'))
 for k in ('ui','c','bg','ev'):R[k]=lst(k)
@@ -27,9 +27,9 @@ def tone(n):
     if W.sum()<1e-3:return [.6,.62,.7]
     r=(c[::3]*W[:,None]).sum(0)/W.sum();r=r/r.max();g=r.mean();r=np.clip(g+(r-g)*1.35,0.06,1);return [round(float(v),2) for v in r]
 OWN=json.load(open('/home/claude/g/p/tools/tone.json')) if os.path.exists('/home/claude/g/p/tools/tone.json') else {}
-R['tone']={n:OWN.get(n) or tone(n) for n in sorted(base)};R['pose']={};B={}
+R['tone']={n:OWN.get(n) or tone(n) for n in sorted(base)};R['tone']['boss_last']=R['tone']['boss_mukwang'];R['pose']={};B={}
 for n,m in U.items():
-    if n.startswith('g'):continue
+    if n.startswith('g') or n[0]=='m':continue
     im=np.asarray(Image.open(A+f'img/u/{n}.webp').convert('RGBA'))[...,3]/255.;H,W=im.shape;pb=max(0,(m[3] or 0)-1);B[n]=core(im,m[2],H-pb,m[1])
 R['box']=B;json.dump(R,open(A+'data/art.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(U),'figures',gone,'old files gone',{k:len(R[k]) for k in ('ui','c','bg','ev')});print(R['tone']);print(B)

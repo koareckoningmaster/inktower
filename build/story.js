@@ -2,7 +2,7 @@
 const fs=require('fs'),A='/home/claude/g/app/js/';const src=f=>fs.readFileSync(A+f+'.js','utf8');
 const items=src('items'),rooms=src('rooms'),pages=src('pages');const L=[],seen=new Map();
 // v voice, s speed, p pitch, r room, w what it comes out of: tel an old payphone
-const CAST={n:{v:'F2',s:.93},mountain:{v:'M5',s:.9,p:.88,r:.12},samsin:{v:'F3',s:.88,p:.87},dragon:{v:'M2',s:.92,p:.79,r:.3},peddler:{v:'M3',s:.96,p:.96},well:{v:'F5',s:.9,p:1.04,w:'tel'},tiger:{v:'M5',s:.9,p:.74,r:.1},fortune:{v:'F3',s:.9,p:.95,r:.1},hero:{v:'M1',s:.92,p:.97},gardener:{v:'M5',s:.9,p:.95,r:.06},librarian:{v:'M2',s:.95,p:1.02}};
+const CAST={n:{v:'F2',s:.93},mountain:{v:'M5',s:.9,p:.88,r:.12},samsin:{v:'F3',s:.88,p:.87},dragon:{v:'M2',s:.92,p:.79,r:.3},peddler:{v:'M3',s:.96,p:.96},well:{v:'F5',s:.9,p:1.04,w:'tel'},tiger:{v:'M5',s:.9,p:.74,r:.1},fortune:{v:'F3',s:.9,p:.95,r:.1},hero:{v:'M1',s:.92,p:.97},gardener:{v:'M5',s:.9,p:.95,r:.06},librarian:{v:'M2',s:.95,p:1.02},admin:{v:'M5',s:.9,p:.8,m:1}};
 const add=(t,who)=>{t=t.trim();if(!t||seen.has(t))return;const k='st_'+String(L.length).padStart(3,'0');seen.set(t,k);L.push({k,t,who,...CAST[who]})};
 const strs=(s,re)=>[...s.matchAll(re)].map(m=>m[1]);
 // spirits
@@ -23,5 +23,7 @@ story(true);
 strs(pages.slice(pages.indexOf('const HTX='),pages.indexOf('const heroPage=')),/\['([^']+)'/g).forEach(t=>add(t,'n'));
 // the old man without his axes
 add('이 중에서 하나를 가져가거라.','mountain');
+// the last administrator: many voices at once (many.py lays them over each other). And what the hero answers
+const last=src('last');strs(last.slice(last.indexOf('const SAYS='),last.indexOf('/*says*/')),/\['([^']+)','/g).forEach(t=>add(t,'admin'));add('잊지 않을게.','hero');
 fs.writeFileSync('story.json',JSON.stringify(L,null,0));fs.writeFileSync('/home/claude/g/app/data/lines.json',JSON.stringify(Object.fromEntries([...seen])));
 console.log(L.length,'lines',L.reduce((a,l)=>(a[l.who]=(a[l.who]||0)+1,a),{}));

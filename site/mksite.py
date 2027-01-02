@@ -19,7 +19,7 @@ for k,l in J('aud.json').items():
     if os.path.exists(f) and max(s+n for _,s,n in l)!=os.path.getsize(f):sys.exit(f'STOP: {k}.mp3 does not match aud.json')
 need|={f'audio/amb_{k}.mp3' for k in ('act1','act2','act3','rest','shop','forest','water','title')}
 if max(s+n for l in J('sfx.json').values() for s,n in l)!=os.path.getsize(os.path.join(SRC,'audio/sfx.mp3')):sys.exit('STOP: sfx.mp3 does not match sfx.json')
-A=J('anim.json');need|={f"img/a/{v.get('u') or k}.webp" for k,v in A.items()}|{f'img/a/g_{k}.webp' for k,v in A.items() if v.get('g')};R=J('art.json');need|={f'img/{d}/{n}.webp' for d in ('ui','c','bg','ev') for n in R[d]}|{'img/v/'+v['f']+'.mp4' for v in J('live.json').values()}
+A=J('anim.json');need|={f"img/a/{v.get('u') or k}.webp" for k,v in A.items()}|{f'img/a/g_{k}.webp' for k,v in A.items() if v.get('g')}|{f'img/a/m_{k}.webp' for k,v in A.items() if v.get('m')};U=J('../img/units.json');need|={f'img/u/{n}.webp' for n in U};R=J('art.json');need|={f'img/{d}/{n}.webp' for d in ('ui','c','bg','ev') for n in R[d]}|{'img/v/'+v['f']+'.mp4' for v in J('live.json').values()}
 m=sorted(need-want);
 if m:sys.exit(f'STOP: missing {m[:8]}')
 def is_core(p):

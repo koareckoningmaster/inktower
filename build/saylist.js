@@ -10,7 +10,7 @@ for(const y of [...D.e,...D.y]){const c=cast(y.id,y.ln);y.ln.forEach((l,i)=>put(
 D.x.forEach(x=>{const v=h(x.id)%2?'M1':'F1';put('rare_'+x.id+'_k',x.ko,v);put('rare_'+x.id+'_x',x.ex,v)});D.inst.forEach((x,i)=>put('rq_'+i,x[0],'F3'));
 D.v.forEach(v=>{put('va'+v.n,v.ad[0],v.n%2?'F2':'M2');put('vk'+v.n,v.k.map(x=>x[0]).join(', '),v.n%2?'F2':'M2')});
 D.w.forEach((w,i)=>{const v=h(w.l)%2?'M1':'F1';put(w.ix>=0?'w_'+w.ix:'wx_'+i,w.l,v);if(w.ex&&w.ex[2]&&/^sx_|^wx/.test(w.ex[2]))put(w.ex[2],w.ex[0],h(w.ex[2])%2?M[(h(w.ex[2])>>>2)%3]:F[(h(w.ex[2])>>>2)%3])});
-for(const l of require('./story.json'))T[l.k]={k:l.k,t:clean(l.t),v:l.v,p:l.p,r:l.r,w:l.w,st:1};
+for(const l of require('./story.json'))T[l.k]={k:l.k,t:clean(l.t),v:l.v,p:l.p,r:l.r,w:l.w,m:l.m,st:1};
 const all=[...new Set(Object.values(N).flat())],miss=all.filter(k=>!T[k]);const L=all.filter(k=>T[k]).map(k=>T[k]);
 /* lessons and listening first, then the words in the order in which they are met */
 fs.writeFileSync('say.json',JSON.stringify(L));const vc={};L.forEach(x=>vc[x.v]=(vc[x.v]||0)+1);console.log(L.length,'lines, without text',miss.length,miss.slice(0,12).join(' '),vc);console.log(L.filter(x=>x.gap||x.full).slice(0,6));const sp=new Set();for(const k of ['b','h','g','u','vl','s'])for(const x of D[k])for(const r of x.r)if(r.ln)r.ln.forEach(l=>sp.add(l[0]));for(const y of [...D.e,...D.y])y.ln.forEach(l=>sp.add(l[0]));console.log([...sp].join(' | '));

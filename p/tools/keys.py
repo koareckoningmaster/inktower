@@ -71,16 +71,18 @@ def build(clip,quiet=0):
     unit,mv=clip.rsplit('_',1);right=unit=='hero';d=dict(S.get(clip,P.get(mv,ONE)));N=d.pop('n',6);air=d.pop('air',{});mode=d.pop('m','bbbbbb');T=d.pop('t');um=U['hero_idle' if right else unit];hr,ar,_=ref(unit)
     a=tidy(load(R+f'anim/{clip}.png'),unit);own=split(a);solid=a[...,3]>128;B=[bbox((own==i)&solid) for i in range(N)];m0=(own==0)&solid;h0=B[0][3]-B[0][1]
     r=np.sqrt(m0.sum()/ar) if (right or mv in('die','run')) else h0/hr;r*=FIX.get(clip,1);b=um[1]/um[4]*r
-    # the horror layer painted on the same drawings
-    G=None;gf=R+f'anim/{clip}_g.png'
-    if unit in AI and mv!='die' and unit not in OWN and os.path.exists(gf):
+    # the layers painted on the same drawings: g_ the machine, m_ the last boss with the look of the hero
+    LAY={}
+    for tag in 'gm':
+        gf=R+f'anim/{clip}_{tag}.png'
+        if not(unit in AI and mv!='die' and unit not in OWN and os.path.exists(gf)):continue
         G=load(gf);gs=G[...,3].astype('float32')/255;G[...,3]=np.where(gs<.04,0,G[...,3]);gown=split(G);O=np.zeros_like(G)
         for i in range(N):
             hm=(own==i)&solid;gm=(gown==i)&(G[...,3]>128);dx,dy=shift(hm,gm);M=np.float32([[1,0,dx],[0,1,dy]]);q=G.copy();q[gown!=i]=0;q=q.astype('float32');q[...,:3]*=q[...,3:]/255;q=cv2.warpAffine(q,M,(G.shape[1],G.shape[0]));w=q[...,3:]>O[...,3:];O=np.where(w,np.dstack([np.clip(q[...,:3]*255/np.maximum(q[...,3:],1),0,255),q[...,3]]).astype('uint8'),O)
             gm2=q[...,3]>40
             if gm2.any():bb=bbox(gm2);B[i]=(min(B[i][0],bb[0]),min(B[i][1],bb[1]),max(B[i][2],bb[2]),max(B[i][3],bb[3]))
-            G_own=gown
-        G=O;gmask=split(G)
+        LAY[tag]=(O,split(O))
+    gf=R+f'anim/{clip}_g.png'
     F=[];rects=[];a1,k1,_=feet(m0,b,right);x1=np.where(m0)[1].mean()
     for i in range(N):
         m=(own==i)&solid;c,k,y1=feet(m,b,right);w=mode[i] if i<len(mode) else 'b';ax=c if w=='c' else np.where(m)[1].mean()-(x1-a1) if w=='m' else k-(k1-a1);p=5;x0,y0,xx,yy=B[i];x0=max(0,x0-p);y0=max(0,y0-p);xx=min(a.shape[1],xx+p);yy=min(a.shape[0],yy+p);lift=air.get(i,0)*b;gy=y1+lift
@@ -97,8 +99,8 @@ def build(clip,quiet=0):
             q=src[y0:yy,x0:xx].copy();q[(ow[y0:yy,x0:xx]!=i)&(ow[y0:yy,x0:xx]>=0)]=0;O[y:y+f[3],x:x+f[2]]=q;f[0],f[1]=int(x),int(y)
         Image.fromarray(O).save(A+f'img/a/{name}.webp',quality=86,method=5,alpha_quality=90);return os.path.getsize(A+f'img/a/{name}.webp')//1024
     kb=[sheet(a,own,clip)];J=dict(sw=int(W),sh=int(Hh),b=round(float(b),1),f=F,k=1,**d)
-    if G is not None:kb.append(sheet(G,gmask,'g_'+clip));J['g']=1
-    elif unit in OWN and mv!='die' and os.path.exists(gf):J['g']=other(clip,unit,um,N,T,air);kb.append('own')
+    for tag,(G,gmask) in LAY.items():kb.append(sheet(G,gmask,f'{tag}_{clip}'));J[tag]=1
+    if 'g' not in LAY and unit in OWN and mv!='die' and os.path.exists(gf):J['g']=other(clip,unit,um,N,T,air);kb.append('own')
     if not quiet:print(clip,'r',round(float(r),3),'b',J['b'],(W,Hh),kb)
     return J
 def other(clip,unit,um,N,T,air):
